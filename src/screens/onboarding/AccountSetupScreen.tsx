@@ -8,7 +8,7 @@
  * last 30 days of payments into Review.
  */
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, TextInput } from '../../components/Typography';
@@ -43,6 +43,8 @@ interface Draft {
     amount: string;
     fromSms: boolean;
     include: boolean;
+    /** Set when an earlier Continue already saved this draft as an account. */
+    savedId?: string;
 }
 
 const num = (s: string) => {
@@ -54,13 +56,23 @@ export function AccountSetupScreen() {
     const insets = useSafeAreaInsets();
     const { currentStep, goToStep, preview, data } = useOnboarding();
     const { prefs } = usePrefs();
-    const { activeAccounts, addAccount, updateAccount, deleteAccount } = useAccounts();
+    const { activeAccounts, isLoading: accountsLoading, addAccount, updateAccount, deleteAccount } = useAccounts();
     const { formatAmount } = useCurrency();
     const [showAddModal, setShowAddModal] = useState(false);
     const [accountToEdit, setAccountToEdit] = useState<Account | null>(null);
     const [saving, setSaving] = useState(false);
 
-    const initial = useMemo<Draft[]>(() => {
+    // The saved account a draft stands for, if Continue already saved it once
+    // (the user went Back from Security). Matching keeps a second Continue from
+    // saving the same account twice, and keeps it out of the total twice.
+    const savedFor = (d: Draft, saved: Account[]): Account | undefined =>
+        d.savedId
+            ? saved.find((a) => a.id === d.savedId)
+            : d.sender && d.last4
+                ? saved.find((a) => a.smsSender === d.sender && a.last4 === d.last4)
+                : undefined;
+
+    const buildDrafts = (saved: Account[]): Draft[] => {
         const found: Draft[] = (preview?.accounts ?? []).map((a) => ({
             key: `${a.sender}|${a.last4}`,
             name: a.kind === 'credit' ? `${a.bank} card` : `${a.bank} Savings`,
@@ -71,27 +83,50 @@ export function AccountSetupScreen() {
             fromSms: true,
             include: true,
         }));
-        return [...found, { key: 'cash', name: 'Cash', type: 'cash', amount: '', fromSms: false, include: true }];
-    }, [preview]);
-    const [drafts, setDrafts] = useState<Draft[]>(initial);
-    useEffect(() => setDrafts(initial), [initial]);
+        const all: Draft[] = [...found, { key: 'cash', name: 'Cash', type: 'cash', amount: '', fromSms: false, include: true }];
+        // Show what was saved last time, not the SMS guess again.
+        return all.map((d) => {
+            const s = d.type === 'cash' ? saved.find((a) => a.type === 'cash' && !a.smsSender) : savedFor(d, saved);
+            return s ? { ...d, savedId: s.id, name: s.name, amount: String(s.balance) } : d;
+        });
+    };
+    const [drafts, setDrafts] = useState<Draft[]>(() => buildDrafts(activeAccounts));
+    // Rebuild when the SMS preview changes, or once saved accounts finish loading
+    // (setup can now reopen straight on this step).
+    useEffect(() => setDrafts(buildDrafts(activeAccounts)), [preview, accountsLoading]);
 
     const patch = (key: string, d: Partial<Draft>) => setDrafts((all) => all.map((x) => (x.key === key ? { ...x, ...d } : x)));
 
     const included = drafts.filter((d) => d.include && (d.type !== 'cash' || num(d.amount) > 0));
+    // Saved accounts that a draft already stands for are shown and counted through the draft.
+    const matched = new Set(drafts.map((d) => savedFor(d, activeAccounts)?.id).filter(Boolean));
+    const others = activeAccounts.filter((a) => !matched.has(a.id));
     const inAccounts =
         included.filter((d) => d.type !== 'credit').reduce((s, d) => s + num(d.amount), 0) +
-        activeAccounts.filter((a) => a.type !== 'credit').reduce((s, a) => s + a.balance, 0);
+        others.filter((a) => a.type !== 'credit').reduce((s, a) => s + a.balance, 0);
     const owed =
         included.filter((d) => d.type === 'credit').reduce((s, d) => s + num(d.amount), 0) +
-        activeAccounts.filter((a) => a.type === 'credit').reduce((s, a) => s + a.balance, 0);
-    const canContinue = included.length > 0 || activeAccounts.length > 0;
+        others.filter((a) => a.type === 'credit').reduce((s, a) => s + a.balance, 0);
+    const canContinue = included.length > 0 || others.length > 0;
 
     const save = async () => {
         setSaving(true);
         try {
-            for (const d of included) {
+            for (const d of drafts) {
+                const existing = savedFor(d, activeAccounts);
+                if (!included.includes(d)) {
+                    // Saved on an earlier Continue, then unticked or cleared: take it back out.
+                    if (existing) await deleteAccount(existing.id);
+                    continue;
+                }
                 const pair = getCategoryColors(d.type);
+                if (existing) {
+                    await updateAccount(existing.id, {
+                        name: d.name.trim() || (d.type === 'cash' ? 'Cash' : 'Account'),
+                        balance: num(d.amount),
+                    });
+                    continue;
+                }
                 await addAccount({
                     name: d.name.trim() || (d.type === 'cash' ? 'Cash' : 'Account'),
                     type: d.type,
@@ -189,7 +224,7 @@ export function AccountSetupScreen() {
                         );
                     })}
 
-                    {activeAccounts.map((account) => {
+                    {others.map((account) => {
                         const pair = getCategoryColors(account.type);
                         return (
                             <TouchableOpacity
