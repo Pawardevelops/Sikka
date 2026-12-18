@@ -8,7 +8,7 @@
  */
 
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import { View, StyleSheet, TouchableOpacity, Platform, ScrollView, PermissionsAndroid, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Platform, ScrollView, PermissionsAndroid, ActivityIndicator, AppState, type AppStateStatus, Linking } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
     interpolate,
@@ -68,7 +68,14 @@ export default function NotifyActionCenterScreen() {
 
     useEffect(() => {
         if (Platform.OS !== 'android') return;
-        PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.RECEIVE_SMS).then(setSmsAllowed).catch(() => setSmsAllowed(false));
+        const check = () =>
+            PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.RECEIVE_SMS).then(setSmsAllowed).catch(() => setSmsAllowed(false));
+        check();
+        // Check again when the user comes back from system settings.
+        const sub = AppState.addEventListener('change', (state: AppStateStatus) => {
+            if (state === 'active') void check();
+        });
+        return () => sub.remove();
     }, []);
 
     const requestSms = async () => {
@@ -79,6 +86,8 @@ export default function NotifyActionCenterScreen() {
             buttonNegative: 'Not now',
         });
         setSmsAllowed(result === PermissionsAndroid.RESULTS.GRANTED);
+        // Android won't show its prompt any more: send the user to the app's settings.
+        if (result === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) void Linking.openSettings();
     };
 
     const pending = useMemo(

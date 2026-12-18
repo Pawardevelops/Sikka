@@ -7,8 +7,8 @@
  * permission prompt, as Google Play requires for SMS-based money management.
  */
 
-import React, { useState } from 'react';
-import { StyleSheet, View, TouchableOpacity, ScrollView, Platform, PermissionsAndroid } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, View, TouchableOpacity, ScrollView, Platform, PermissionsAndroid, Linking, AppState, type AppStateStatus } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '../../components/Typography';
 import { Icon, IconName } from '../../components/Icon';
@@ -25,6 +25,25 @@ export function AutoCaptureScreen() {
     const [choice, setChoice] = useState<AiMode>(prefs.aiMode ?? 'local');
     const [asking, setAsking] = useState(false);
     const [denied, setDenied] = useState(false);
+    /** Android won't show its prompt again ("Don't ask again", or denied twice). */
+    const [blocked, setBlocked] = useState(false);
+
+    // Coming back from system settings: if SMS access is on now, clear the message.
+    useEffect(() => {
+        if (Platform.OS !== 'android' || !denied) return;
+        const sub = AppState.addEventListener('change', async (state: AppStateStatus) => {
+            if (state !== 'active') return;
+            const [receive, read] = await Promise.all([
+                PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.RECEIVE_SMS),
+                PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_SMS),
+            ]).catch(() => [false, false]);
+            if (receive && read) {
+                setDenied(false);
+                setBlocked(false);
+            }
+        });
+        return () => sub.remove();
+    }, [denied]);
 
     const onContinue = async () => {
         if (choice === 'none') {
@@ -42,6 +61,7 @@ export function AutoCaptureScreen() {
                 const ok = Object.values(result).every((r) => r === PermissionsAndroid.RESULTS.GRANTED);
                 if (!ok) {
                     setDenied(true);
+                    setBlocked(Object.values(result).some((r) => r === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN));
                     return;
                 }
                 await askNotificationPermission().catch(() => false);
@@ -104,8 +124,13 @@ export function AutoCaptureScreen() {
             )}
             {denied && (
                 <Text style={styles.denied} accessibilityLiveRegion="polite">
-                    Android said no to SMS access. Allow it to use the AI, or pick "No AI".
+                    {blocked
+                        ? 'Android won\'t ask again. Turn on SMS in Settings, or pick "No AI".'
+                        : 'Android said no to SMS access. Allow it to use the AI, or pick "No AI".'}
                 </Text>
+            )}
+            {denied && blocked && (
+                <Button label="Open settings" variant="soft" icon={null} onPress={() => void Linking.openSettings()} />
             )}
             <Button
                 label={choice === 'local' ? 'Continue · Android asks next' : 'Continue'}
