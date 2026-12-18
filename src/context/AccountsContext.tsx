@@ -178,6 +178,29 @@ export function AccountsProvider({ children }: AccountsProviderProps) {
         try {
             await database.write(async () => {
                 const accountsCollection = database.get<Account>('accounts');
+
+                // An account found in SMS is the same account when sender + last 4 match.
+                // Update it instead of creating a second copy (e.g. Back then Continue in setup).
+                if (accountData.smsSender && accountData.last4) {
+                    const existing = await accountsCollection
+                        .query(
+                            Q.where('sms_sender', accountData.smsSender),
+                            Q.where('last4', accountData.last4),
+                            Q.where('is_deleted', false),
+                        )
+                        .fetch();
+                    if (existing.length > 0) {
+                        await existing[0].update(rec => {
+                            rec.name = accountData.name;
+                            rec.type = accountData.type;
+                            rec.balance = accountData.balance;
+                            rec.icon = accountData.icon;
+                            rec.color = accountData.color;
+                        });
+                        return;
+                    }
+                }
+
                 const newAccount = await accountsCollection.create(account => {
                     account.name = accountData.name;
                     account.type = accountData.type;

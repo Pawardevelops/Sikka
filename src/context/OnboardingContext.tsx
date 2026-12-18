@@ -4,6 +4,7 @@
  */
 
 import React, { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { OnboardingData, OnboardingStep, Language, NumberSystem } from '../types';
 import database from '../database';
 import User from '../database/models/User';
@@ -39,6 +40,18 @@ export interface SmsPreview {
     toCheck: number;
     places: { name: string; count: number; total: number; category: string }[];
     accounts: import('../services/sms/extract').DetectedAccount[];
+}
+
+/**
+ * Setup progress lives only in memory until completeOnboarding writes the user.
+ * Keep the step and what was typed so far here, so a closed app (Back on the
+ * first screens, or Android killing it) picks up where the user left off.
+ */
+const PROGRESS_KEY = 'sikka.onboarding.progress';
+interface SavedProgress {
+    step: OnboardingStep;
+    data: OnboardingData;
+    preview: SmsPreview | null;
 }
 
 // ==================== CONTEXT TYPE ====================
@@ -96,7 +109,17 @@ export function OnboardingProvider({ children }: OnboardingProviderProps) {
                             ...user.preferences,
                             userName: user.name,
                         });
+                        return;
                     }
+                }
+
+                // Setup not finished: pick up where the user left off.
+                const raw = await AsyncStorage.getItem(PROGRESS_KEY);
+                if (raw) {
+                    const saved: SavedProgress = JSON.parse(raw);
+                    if (saved.step >= 1 && saved.step <= ONBOARDING_STEPS) setCurrentStep(saved.step);
+                    if (saved.data) setData({ ...DEFAULT_ONBOARDING_DATA, ...saved.data });
+                    if (saved.preview) setPreview(saved.preview);
                 }
             } catch (error) {
                 console.error('Error loading onboarding status:', error);
@@ -106,6 +129,15 @@ export function OnboardingProvider({ children }: OnboardingProviderProps) {
         };
         loadOnboardingStatus();
     }, []);
+
+    // Save setup progress after each change, until setup is done.
+    useEffect(() => {
+        if (isLoading || isOnboardingComplete) return;
+        const progress: SavedProgress = { step: currentStep, data, preview };
+        AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)).catch((error) => {
+            console.warn('Failed to save onboarding progress:', error);
+        });
+    }, [isLoading, isOnboardingComplete, currentStep, data, preview]);
 
     // Navigate to next step
     const goNext = useCallback(() => {
@@ -179,6 +211,7 @@ export function OnboardingProvider({ children }: OnboardingProviderProps) {
                 }
             });
             setIsOnboardingComplete(true);
+            await AsyncStorage.removeItem(PROGRESS_KEY).catch(() => undefined);
         } catch (error) {
             console.error('Error completing onboarding:', error);
             throw error;
@@ -200,9 +233,11 @@ export function OnboardingProvider({ children }: OnboardingProviderProps) {
                     });
                 }
             });
+            await AsyncStorage.removeItem(PROGRESS_KEY).catch(() => undefined);
             setIsOnboardingComplete(false);
             setCurrentStep(1);
             setData(DEFAULT_ONBOARDING_DATA);
+            setPreview(null);
         } catch (error) {
             console.error('Error resetting onboarding:', error);
         }

@@ -33,7 +33,7 @@ import { SubscriptionsProvider, useSubscriptions } from './src/context/Subscript
 import { SecurityProvider, useSecurity } from './src/context/SecurityContext';
 import { OnboardingProvider, useOnboarding } from './src/context/OnboardingContext';
 import { NavigationContext, useNavigation, Route } from './src/context/NavigationContext';
-import { PrefsProvider } from './src/context/PrefsContext';
+import { PrefsProvider, usePrefs } from './src/context/PrefsContext';
 import { ToastProvider } from './src/components/ui';
 import { RouteScreen } from './src/screens/RouteScreen';
 import { AssetsHub } from './src/screens/v3/PlanScreens';
@@ -74,7 +74,29 @@ import { FirstLookScreen } from './src/screens/onboarding/FirstLookScreen';
 
 // ==================== ONBOARDING FLOW ====================
 function OnboardingFlow() {
-  const { currentStep } = useOnboarding();
+  const { currentStep, goToStep } = useOnboarding();
+  const { prefs } = usePrefs();
+
+  // Android Back goes to the previous setup step, the same place each screen's
+  // own Back button goes. On the first screen it leaves the app as usual;
+  // progress is saved, so setup reopens where it was.
+  useEffect(() => {
+    const previous: Partial<Record<number, 1 | 2 | 3 | 4 | 5 | 6>> = {
+      2: 1,
+      3: 2,
+      4: 3,
+      5: 4,
+      6: prefs.aiMode === 'local' ? 5 : 3,
+      7: 6,
+    };
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      const to = previous[currentStep];
+      if (!to) return false;
+      goToStep(to);
+      return true;
+    });
+    return () => sub.remove();
+  }, [currentStep, goToStep, prefs.aiMode]);
 
   switch (currentStep) {
     case 1:
