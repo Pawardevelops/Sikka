@@ -45,7 +45,7 @@ const SWIPE_OUT = 120;
 export default function NotifyActionCenterScreen() {
     const insets = useSafeAreaInsets();
     const { closeNotifyCenter } = useNavigation();
-    const { transactions, todayTransactions, approveTransaction, ignoreTransaction, restoreTransaction, editTransaction } = useTransactions();
+    const { transactions, todayTransactions, approveTransaction, ignoreTransaction, restoreTransaction, reopenTransaction, editTransaction } = useTransactions();
     const { openScreen } = useNavigationCtx();
     const { prefs, bumpStreak } = usePrefs();
     const toast = useToast();
@@ -114,9 +114,21 @@ export default function NotifyActionCenterScreen() {
     /** "Sure ones": named by a rule, or read with a known payee. New senders still get a look. */
     const sure = pending.filter((t) => !!t.ruleId || (t.merchant !== 'UNKNOWN' && !t.merchant.includes('@') && !!t.readBy && t.readBy !== 'you'));
     const approveSure = async () => {
-        for (const tx of sure) await approveTransaction(tx.id);
-        setReviewedCount((n) => n + sure.length);
-        toast.show({ message: `${sure.length} approved`, icon: 'done-all' });
+        const ids: string[] = sure.map((t: Transaction) => t.id);
+        for (const id of ids) await approveTransaction(id);
+        setReviewedCount((n) => n + ids.length);
+        toast.show({
+            message: `${ids.length} approved`,
+            icon: 'done-all',
+            // One tap files many payments; Undo puts them all back in Review.
+            action: {
+                label: 'Undo',
+                onPress: () => {
+                    void Promise.all(ids.map((id) => reopenTransaction(id)));
+                    setReviewedCount((n) => Math.max(0, n - ids.length));
+                },
+            },
+        });
     };
 
     // A cleared deck counts toward the daily review streak.
