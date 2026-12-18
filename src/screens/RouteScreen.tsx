@@ -12,6 +12,7 @@ import { ModelPickScreen } from './onboarding/ModelPickScreen';
 import { CaptureSettingsScreen, VoiceSettingsScreen, BackupScreen } from './v3/SettingsScreens';
 import { RecapScreen } from './v3/RecapScreen';
 import { PlanEditScreen, PlanDetailScreen, PlanChangeScreen, DueScreen, IssuesScreen, PlanFoundScreen } from './v3/PlanScreens';
+import { ModelFailedScreen, SmsOffScreen, BackupFailedScreen } from './v3/ProblemScreens';
 import { NameSenderScreen, RuleSavedScreen, FixTagScreen, ModelHealthScreen, SavedRulesScreen, RuleDetailScreen } from './v3/RuleScreens';
 
 export function RouteScreen({ route }: { route: Route }): React.ReactElement | null {
@@ -59,6 +60,12 @@ export function RouteScreen({ route }: { route: Route }): React.ReactElement | n
             return <IssuesScreen />;
         case 'planFound':
             return <PlanFoundScreen messageId={route.messageId} />;
+        case 'modelFailed':
+            return <ModelFailedScreen />;
+        case 'smsOff':
+            return <SmsOffScreen />;
+        case 'backupFailed':
+            return <BackupFailedScreen />;
         case 'help':
             return null;
         default:

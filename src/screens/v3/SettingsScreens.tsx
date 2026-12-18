@@ -21,6 +21,7 @@ import { loadLearnedFormats } from '../../services/sms/learned';
 import { scheduleNightlyReview } from '../../services/notify';
 import { voiceModelState, downloadVoiceModel, VoiceModelState, VOICE_MODEL_MB } from '../../services/voice';
 import { TransactionCategory } from '../../types';
+import { getBackupFailure } from '../../services/problems';
 import { Frame, frameStyles } from './Frame';
 
 // ─── Auto-capture settings ────────────────────────────────────────────
@@ -242,7 +243,15 @@ export function BackupScreen() {
     const [modal, setModal] = useState<{ title: string; message: string; type?: ModalType; actions: ModalAction[] } | null>(null);
     const showModal = (title: string, message: string, actions: ModalAction[], type: ModalType = 'default') =>
         setModal({ title, message, type, actions: actions.map((a) => ({ ...a, onPress: () => { setModal(null); a.onPress?.(); } })) });
-    const { user, lastBackup, autoBackupEnabled, toggleDriveBackup, manualBackup, restoreBackup, exportLocalBackup, isSyncing } = useBackup({ showModal });
+    const { openScreen } = useNavigation();
+    const [failed, setFailed] = useState(false);
+    const { user, lastBackup, autoBackupEnabled, toggleDriveBackup, manualBackup, restoreBackup, exportLocalBackup, isSyncing } = useBackup({
+        showModal,
+        onFailed: () => openScreen({ name: 'backupFailed' }),
+    });
+    useEffect(() => {
+        if (!isSyncing) getBackupFailure().then((f) => setFailed(!!f));
+    }, [isSyncing]);
     const payments = transactions.filter((t) => !t.isDeleted).length;
     const onDrive = !!user && autoBackupEnabled;
 
@@ -261,6 +270,10 @@ export function BackupScreen() {
                     </Text>
                 </View>
             </View>
+
+            {failed && (
+                <Button label="Last backup didn't finish · see why" variant="soft" icon="cloud-off" onPress={() => openScreen({ name: 'backupFailed' })} />
+            )}
 
             {!onDrive && (
                 <View style={styles.drive}>

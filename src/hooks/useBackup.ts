@@ -8,6 +8,7 @@ import Setting from '../database/models/Setting';
 import { Q } from '@nozbe/watermelondb';
 import { ModalAction, ModalType } from '../components/CustomModal';
 import type { IconName } from '../components/Icon';
+import { recordBackupFailure, clearBackupFailure } from '../services/problems';
 
 
 /**
@@ -26,10 +27,12 @@ export function driveErrorMessage(error: any, fallback: string): string {
 
 export interface UseBackupOptions {
     showModal?: (title: string, message: string, actions: ModalAction[], type?: ModalType, icon?: IconName) => void;
+    /** Called instead of the error modal when a backup fails (e.g. to open the "Backup didn't finish" screen). */
+    onFailed?: () => void;
 }
 
 export function useBackup(options?: UseBackupOptions) {
-    const { showModal } = options || {};
+    const { showModal, onFailed } = options || {};
     const { data, updateData } = useOnboarding();
     const { resetApp } = useAppLifecycle();
     const [isSyncing, setIsSyncing] = useState(false);
@@ -121,6 +124,7 @@ export function useBackup(options?: UseBackupOptions) {
                 setIsSyncing(true);
                 const success = await BackupService.createBackup();
                 if (success) {
+                    await clearBackupFailure();
                     const now = new Date();
                     setLastBackup(now.toLocaleString());
 
@@ -146,7 +150,10 @@ export function useBackup(options?: UseBackupOptions) {
                 }
             } catch (error: any) {
                 console.error('Manual backup error:', error);
-                if (showModal) {
+                await recordBackupFailure(error);
+                if (onFailed) {
+                    onFailed();
+                } else if (showModal) {
                     showModal('Backup Failed', driveErrorMessage(error, 'Could not upload to Google Drive. Please try again.'), [{ text: 'OK', style: 'primary', onPress: () => {} }], 'error');
                 }
             } finally {

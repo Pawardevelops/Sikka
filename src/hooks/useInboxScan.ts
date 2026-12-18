@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Linking, PermissionsAndroid, Platform } from 'react-native';
+import { PermissionsAndroid, Platform } from 'react-native';
 import { useTransactions } from '../context/TransactionsContext';
 import { useOnboarding } from '../context/OnboardingContext';
 import { scanInbox } from '../services/sms';
@@ -36,7 +36,7 @@ export function useInboxScan() {
             });
             if (result === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
                 setMessage('SMS access is off. Turn it on in Settings > Apps > Sikka > Permissions.');
-                Linking.openSettings();
+                openScreen({ name: 'smsOff' });
                 return;
             }
             if (result !== PermissionsAndroid.RESULTS.GRANTED) {

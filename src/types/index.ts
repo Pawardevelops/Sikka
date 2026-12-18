@@ -91,6 +91,14 @@ export interface Transaction {
     planId?: string;         // SIP / EMI / subscription it pays
     readBy?: string;         // pattern name, model id, 'rule' or 'you'
     tags?: string[];         // #rahul, #work
+    items?: TransactionItem[]; // what one payment was split into (voice note)
+}
+
+/** One part of a split payment, e.g. Shirt 600. Amounts are positive. */
+export interface TransactionItem {
+    name: string;
+    amount: number;
+    category: TransactionCategory;
 }
 
 // ==================== SUBSCRIPTIONS ====================
