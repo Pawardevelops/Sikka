@@ -11,7 +11,7 @@
  * Buttons open the app; App.tsx applies them (see handleNotificationAction).
  */
 import { Platform } from 'react-native';
-import type { Captured } from './sms/store';
+import { topCategoryFor, type Captured } from './sms/store';
 import { getPrefs, Prefs } from '../context/PrefsContext';
 
 type NotificationsModule = typeof import('expo-notifications');
@@ -62,6 +62,9 @@ export async function setUpNotifications() {
         ...ALERT_CATEGORIES.slice(0, 2).map((c) => ({ identifier: `cat:${c.id}`, buttonTitle: c.title })),
         { identifier: 'notmine', buttonTitle: 'Not mine' },
     ]);
+    await n.setNotificationCategoryAsync('savedas', [
+        { identifier: 'undo', buttonTitle: 'Undo' },
+    ]);
     await n.setNotificationCategoryAsync('autofiled', [
         { identifier: 'ok', buttonTitle: 'Looks right', options: { opensAppToForeground: false } },
         { identifier: 'change', buttonTitle: 'Change' },
@@ -100,17 +103,70 @@ export async function notifyCaptured(c: Captured, prefs?: Prefs) {
         }
         if (p.quietSmall && Math.abs(c.amount) < p.quietUnder) return;
         if (p.remindMode !== 'now') return;
+        if (p.aiMode === 'none') return; // canvas "09": no alert when you picked No AI
+        // Three buttons (Android's limit): best guess · your top category for this payee · Not mine.
+        const guess = (c.category || 'other').toLowerCase();
+        const top = await topCategoryFor(c.merchant, c.id);
+        const second = top && top !== guess
+            ? top
+            : ALERT_CATEGORIES.map((x) => x.id as string).find((id) => id !== guess) ?? 'other';
+        const categoryId = `captured_${guess}_${second}`;
+        await n.setNotificationCategoryAsync(categoryId, [
+            { identifier: `cat:${guess}`, buttonTitle: label(guess) },
+            { identifier: `cat:${second}`, buttonTitle: label(second) },
+            { identifier: 'notmine', buttonTitle: 'Not mine' },
+        ]);
         await n.scheduleNotificationAsync({
             content: {
-                title: `Captured · ${c.merchant} · ${rupees(c.amount)}`,
-                body: `${c.accountName}. What was it? Skipped? It waits in tonight's review.`,
-                categoryIdentifier: 'captured',
+                title: `${c.merchant} · ${rupees(c.amount)}`,
+                body: `${c.accountName}. What was it? Tap to open it, with the mic. Skipped? It waits in tonight's review.`,
+                categoryIdentifier: categoryId,
                 data: { txId: c.id, kind: 'captured' },
             },
             trigger: { channelId: CHANNEL } as any,
         });
     } catch (e) {
         console.warn('[Sikka] alert failed', e);
+    }
+}
+
+/** After a button tap on an alert: "Uber ₹186 saved as Transport", with Undo. */
+export async function notifySavedAs(txId: string, merchant: string, amount: number, category: string, previousCategory?: string) {
+    const n = N();
+    if (!n) return;
+    try {
+        await setUpNotifications();
+        await n.scheduleNotificationAsync({
+            identifier: `saved-${txId}`,
+            content: {
+                title: `${merchant} ${rupees(amount)} saved as ${label(category)}`,
+                body: 'Tap Undo if that was wrong.',
+                categoryIdentifier: 'savedas',
+                data: { txId, kind: 'savedas', previousCategory: previousCategory ?? '' },
+            },
+            trigger: { channelId: CHANNEL } as any,
+        });
+    } catch (e) {
+        console.warn('[Sikka] saved-as alert failed', e);
+    }
+}
+
+/** Canvas "52": the AI model didn't download. Sent once; known banks still work. */
+export async function notifyModelFailed(modelName: string) {
+    const n = N();
+    if (!n) return;
+    try {
+        await setUpNotifications();
+        await n.scheduleNotificationAsync({
+            content: {
+                title: `The ${modelName} AI model didn't download`,
+                body: 'Known banks still work. Tap to see why and retry.',
+                data: { kind: 'modelFailed' },
+            },
+            trigger: { channelId: CHANNEL } as any,
+        });
+    } catch (e) {
+        console.warn('[Sikka] model alert failed', e);
     }
 }
 
@@ -150,6 +206,8 @@ export interface NotificationAction {
     txId?: string;
     kind?: string;
     action: string;
+    /** Saved-as alerts: the category before the tap, for Undo. */
+    previousCategory?: string;
 }
 
 /** Subscribes to taps on alerts. Returns an unsubscribe function. */
@@ -165,7 +223,7 @@ export function onNotificationAction(cb: (a: NotificationAction) => void): () =>
         handled.add(key);
         n.clearLastNotificationResponseAsync?.().catch(() => undefined);
         const data = r?.notification?.request?.content?.data ?? {};
-        cb({ txId: data.txId, kind: data.kind, action: r.actionIdentifier });
+        cb({ txId: data.txId, kind: data.kind, action: r.actionIdentifier, previousCategory: data.previousCategory || undefined });
     };
     n.getLastNotificationResponseAsync().then((r) => r && handle(r)).catch(() => undefined);
     const sub = n.addNotificationResponseReceivedListener(handle);

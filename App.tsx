@@ -3,7 +3,7 @@
  * Clean architecture with separated concerns
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { StyleSheet, View, BackHandler } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
@@ -37,7 +37,7 @@ import { PrefsProvider, usePrefs } from './src/context/PrefsContext';
 import { ToastProvider } from './src/components/ui';
 import { RouteScreen } from './src/screens/RouteScreen';
 import { AssetsHub } from './src/screens/v3/PlanScreens';
-import { setUpNotifications, onNotificationAction } from './src/services/notify';
+import { setUpNotifications, onNotificationAction, notifySavedAs } from './src/services/notify';
 import { GoogleDriveService } from './src/services/GoogleDriveService';
 import { AppLifecycleProvider } from './src/context/AppLifecycleContext';
 
@@ -156,30 +156,44 @@ function MainApp() {
   const pendingReviewCount = transactions.filter(t => t.status === 'pending' && !t.isDeleted).length;
   useSmsCapture();
   const { addSubscription } = useSubscriptions();
-  const { approveTransaction, ignoreTransaction } = useTransactions();
+  const { approveTransaction, ignoreTransaction, reopenTransaction } = useTransactions();
+  // Alert taps read the payment as it is now, without re-subscribing on every change.
+  const txRef = useRef(transactions);
+  txRef.current = transactions;
 
   // Payment alert buttons (see services/notify.ts).
   useEffect(() => {
     void setUpNotifications();
-    return onNotificationAction(async ({ txId, kind, action }) => {
+    return onNotificationAction(async ({ txId, kind, action, previousCategory }) => {
       if (!txId) {
         if (kind === 'nightly') setShowNotifyCenter(true);
+        else if (kind === 'modelFailed') openScreen({ name: 'modelFailed' });
         return;
       }
       if (action.startsWith('cat:')) {
-        await editTransaction(txId, { category: action.slice(4) as TransactionCategory });
+        const before = txRef.current.find((t) => t.id === txId);
+        const category = action.slice(4) as TransactionCategory;
+        await editTransaction(txId, { category });
         await approveTransaction(txId);
+        if (before) void notifySavedAs(txId, before.merchant, Math.abs(before.amount), category, before.category);
+      } else if (action === 'undo') {
+        // "Saved as … · Undo": back to Review with the old category.
+        if (previousCategory) await editTransaction(txId, { category: previousCategory as TransactionCategory });
+        await reopenTransaction(txId);
+      } else if (kind === 'savedas') {
+        openScreen({ name: 'paymentStory', txId });
       } else if (action === 'notmine') {
         await ignoreTransaction(txId);
       } else if (action === 'change') {
         openScreen({ name: 'fixTag', txId });
       } else if (action !== 'ok') {
         // Tapped the alert itself.
+        // Canvas "46 One payment": the alert opens just that payment, with the mic.
         if (kind === 'autofiled') openScreen({ name: 'paymentStory', txId });
-        else setShowNotifyCenter(true);
+        else openScreen({ name: 'justPaid', txId });
       }
     });
-  }, [approveTransaction, ignoreTransaction, editTransaction, openScreen]);
+  }, [approveTransaction, ignoreTransaction, editTransaction, reopenTransaction, openScreen]);
 
   // Screen transitions: remounting the container on a screen change replays `sk-rise`.
   const screenKey = [

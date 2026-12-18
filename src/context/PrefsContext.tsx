@@ -50,7 +50,8 @@ export const DEFAULT_PREFS: Prefs = {
     },
     quietSmall: true,
     quietUnder: 100,
-    remindMode: 'night',
+    // Canvas "09 Payment alert": the default is right after you pay; "At night" is a setting.
+    remindMode: 'now',
     nightlyAt: '21:30',
     sureness: 'balanced',
     lockAfter: 0,

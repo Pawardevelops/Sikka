@@ -21,7 +21,7 @@ import { loadLearnedFormats } from '../../services/sms/learned';
 import { scheduleNightlyReview } from '../../services/notify';
 import { voiceModelState, downloadVoiceModel, VoiceModelState, VOICE_MODEL_MB } from '../../services/voice';
 import { TransactionCategory } from '../../types';
-import { getBackupFailure } from '../../services/problems';
+import { getBackupFailure, getBackupFrequency, setBackupFrequency, BackupFrequency } from '../../services/problems';
 import { Frame, frameStyles } from './Frame';
 
 // ─── Auto-capture settings ────────────────────────────────────────────
@@ -85,20 +85,20 @@ export function CaptureSettingsScreen() {
             </View>
 
             <View style={{ gap: SPACING.sm }}>
-                <Text style={frameStyles.over}>WHEN TO REMIND ME TO REVIEW</Text>
+                <Text style={frameStyles.over}>ASK “WHAT WAS IT?”</Text>
                 <Segmented
-                    label="When to remind me to review"
+                    label="When to ask what a payment was"
                     options={[
-                        { value: 'now', label: 'Right away' },
+                        { value: 'now', label: 'After I pay' },
                         { value: 'night', label: 'At night' },
-                        { value: 'app', label: 'Only in app' },
+                        { value: 'app', label: 'In app only' },
                     ]}
                     value={prefs.remindMode}
                     onChange={setRemind}
                 />
                 <Text style={frameStyles.muted}>
                     {prefs.remindMode === 'now'
-                        ? 'An alert for each payment, with quick category buttons.'
+                        ? `Default for everyone. The alert comes seconds after you pay; tap it to open just that payment. Night = one reminder at ${prefs.nightlyAt}.`
                         : prefs.remindMode === 'night'
                             ? `One reminder at ${prefs.nightlyAt} for everything waiting.`
                             : 'No alerts. Payments wait in Review.'}
@@ -245,6 +245,8 @@ export function BackupScreen() {
         setModal({ title, message, type, actions: actions.map((a) => ({ ...a, onPress: () => { setModal(null); a.onPress?.(); } })) });
     const { openScreen } = useNavigation();
     const [failed, setFailed] = useState(false);
+    const [freq, setFreq] = useState<BackupFrequency>('daily');
+    useEffect(() => { getBackupFrequency().then(setFreq); }, []);
     const { user, lastBackup, autoBackupEnabled, toggleDriveBackup, manualBackup, restoreBackup, exportLocalBackup, isSyncing } = useBackup({
         showModal,
         onFailed: () => openScreen({ name: 'backupFailed' }),
@@ -288,6 +290,17 @@ export function BackupScreen() {
                 <View style={styles.group}>
                     <SwitchRow title="Auto backup" sub="At night, on Wi-Fi, while charging" value={!!data.autoBackupEnabled} onChange={(v) => toggleDriveBackup(v)} last />
                 </View>
+            )}
+            {onDrive && !!data.autoBackupEnabled && (
+                <Segmented
+                    label="How often to back up"
+                    options={[
+                        { value: 'daily', label: 'Daily' },
+                        { value: 'weekly', label: 'Weekly' },
+                    ]}
+                    value={freq}
+                    onChange={(f: BackupFrequency) => { setFreq(f); void setBackupFrequency(f); }}
+                />
             )}
 
             <Text style={frameStyles.muted}>Your backup is encrypted. Keep your Google account safe; it's the way back in.</Text>

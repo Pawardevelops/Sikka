@@ -8,14 +8,15 @@ import { StyleSheet, View, Linking, AppState } from 'react-native';
 import { getFreeDiskStorageAsync } from 'expo-file-system/legacy';
 import { Text } from '../../components/Typography';
 import { Icon, IconName } from '../../components/Icon';
-import { Button } from '../../components/ui';
+import { Button, Toggle } from '../../components/ui';
 import { COLORS, SPACING, CATEGORY_PALETTE } from '../../constants/theme';
 import { useNavigation } from '../../context/NavigationContext';
 import { useTransactions } from '../../context/TransactionsContext';
 import { useAccounts } from '../../context/AccountsContext';
 import { useBackup, driveErrorMessage } from '../../hooks/useBackup';
 import { SMS_MODELS, getSmsModel } from '../../services/sms/models';
-import { onBackgroundDownload, startBackgroundDownload, DownloadState } from '../../services/sms/modelManager';
+import { onBackgroundDownload, startBackgroundDownload, DownloadState, getWifiOnly, setWifiOnly } from '../../services/sms/modelManager';
+import { unreadBankSms } from '../../services/sms';
 import { smsAccessState, getBackupFailure, BackupFailure, modelErrorReason } from '../../services/problems';
 import { Frame, frameStyles } from './Frame';
 
@@ -50,7 +51,13 @@ export function ModelFailedScreen() {
     const [state, setState] = useState<DownloadState | null>(null);
     const [freeMb, setFreeMb] = useState<number | null>(null);
 
+    const [wifiOnly, setWifi] = useState(true);
+    const [waiting, setWaiting] = useState(0);
     useEffect(() => onBackgroundDownload(setState), []);
+    useEffect(() => {
+        getWifiOnly().then(setWifi);
+        unreadBankSms().then((m) => setWaiting(m.length)).catch(() => undefined);
+    }, []);
     useEffect(() => {
         getFreeDiskStorageAsync().then((b) => setFreeMb(b / 1e6)).catch(() => setFreeMb(null));
     }, [state?.status]);
@@ -88,7 +95,7 @@ export function ModelFailedScreen() {
                 <View style={styles.alertIcon}><Icon name={running ? 'downloading' : 'error-outline'} size={26} color={CATEGORY_PALETTE.dining.fg} /></View>
                 <Text style={styles.headline}>{running ? 'Downloading again' : 'Download stopped'}</Text>
                 <Text style={frameStyles.muted}>
-                    {model.name} model · {running ? `${Math.round((state?.progress ?? 0) * 100)}% of ${model.sizeMb} MB` : `${model.sizeMb} MB`}
+                    {model.name} model · {running ? `${Math.round((state?.progress ?? 0) * 100)}% of ${model.sizeMb} MB` : (state?.progress ?? 0) > 0 ? `stopped at ${Math.round((state?.progress ?? 0) * 100)}% of ${model.sizeMb} MB` : `${model.sizeMb} MB`}
                 </Text>
                 {!running && <Why text={why} />}
                 {!running && (
@@ -111,9 +118,16 @@ export function ModelFailedScreen() {
             <Text style={frameStyles.over}>UNTIL IT'S READY</Text>
             <View style={frameStyles.card}>
                 <Row icon="check" title="Known banks still work." sub="HDFC, ICICI, SBI and Axis SMS are read as before." />
-                <Row icon="schedule" title="New-format SMS wait." sub="They are read as soon as the model is ready." />
+                <Row icon="schedule" title={waiting > 0 ? `${waiting} new-format SMS ${waiting === 1 ? 'is' : 'are'} waiting.` : 'New-format SMS wait.'} sub="They are read as soon as the model is ready." />
             </View>
-            <Text style={frameStyles.muted}>Nothing leaves your phone while it downloads.</Text>
+            <View style={[frameStyles.card, styles.switchRow]}>
+                <View style={{ flex: 1 }}>
+                    <Text style={styles.rowTitle}>Download on Wi-Fi only</Text>
+                    <Text style={frameStyles.muted}>{wifiOnly ? 'Retries by itself when on Wi-Fi' : 'Retry by hand with the button above'}</Text>
+                </View>
+                <Toggle value={wifiOnly} onValueChange={(v: boolean) => { setWifi(v); void setWifiOnly(v); }} label="Download on Wi-Fi only" />
+            </View>
+            <Text style={frameStyles.muted}>You also see this on Home and in one alert, sent once. Nothing leaves your phone while it downloads.</Text>
         </Frame>
     );
 }
@@ -259,4 +273,5 @@ const styles = StyleSheet.create({
     row: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, minHeight: 44 },
     rowIcon: { width: 32, height: 32, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
     rowTitle: { fontSize: 15, fontWeight: '800', color: COLORS.text },
+    switchRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
 });

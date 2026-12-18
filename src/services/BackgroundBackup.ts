@@ -7,7 +7,7 @@ import database from '../database';
 import User from '../database/models/User';
 import Setting from '../database/models/Setting';
 import { Q } from '@nozbe/watermelondb';
-import { recordBackupFailure, clearBackupFailure } from './problems';
+import { recordBackupFailure, clearBackupFailure, getBackupFrequency } from './problems';
 
 const BACKGROUND_BACKUP_TASK = 'BACKGROUND_BACKUP_TASK';
 
@@ -29,6 +29,13 @@ TaskManager.defineTask(BACKGROUND_BACKUP_TASK, async () => {
         // preferences is a JSON object handled by WatermelonDB decorator
         const prefs = currentUserProfile.preferences || {};
         if (!prefs.autoBackupEnabled) return BackgroundFetch.BackgroundFetchResult.NoData;
+
+        // Weekly: skip until a week has passed since the last good backup.
+        if ((await getBackupFrequency()) === 'weekly') {
+            const rec = await database.get<Setting>('settings').query(Q.where('key', 'last_backup')).fetch();
+            const last = rec.length ? new Date(JSON.parse(rec[0].value)).getTime() : 0;
+            if (Date.now() - last < 6.5 * 24 * 60 * 60 * 1000) return BackgroundFetch.BackgroundFetchResult.NoData;
+        }
 
         // 3. Attempt Backup
         // We need to be signed in. GoogleSignin silently signs in if previously authorized.
