@@ -16,8 +16,8 @@ import { useTransactions, CATEGORY_LABELS } from '../../context/TransactionsCont
 import { useCurrency } from '../../context/CurrencyContext';
 import { usePrefs } from '../../context/PrefsContext';
 import { TransactionCategory, TransactionItem } from '../../types';
-import { speech, VOICE_LOCALE, voiceModelState, categoryFromWords, tagsFromNote, itemsFromNote } from '../../services/voice';
-import { PulseHalo } from '../../motion';
+import { speech, voiceLocale, voiceModelState, categoryFromWords, tagsFromNote, itemsFromNote } from '../../services/voice';
+import { PulseHalo, haptic } from '../../motion';
 import { allowSystemDialog } from '../../context/SecurityContext';
 import { Frame } from './Frame';
 
@@ -35,7 +35,7 @@ const newKey = () => `it${++keySeq}`;
 function withLeftover(items: Draft[], total: number, category: TransactionCategory): Draft[] {
     const spoken = items.filter((i) => !i.leftover);
     const rest = Math.round((total - spoken.reduce((s, i) => s + i.amount, 0)) * 100) / 100;
-    if (spoken.length < 2 || rest <= 0) return spoken;
+    if (spoken.length < 1 || rest <= 0) return spoken;
     const old = items.find((i) => i.leftover);
     return [...spoken, { key: old?.key ?? newKey(), name: 'Other', amount: rest, category: old?.category ?? category, leftover: true }];
 }
@@ -44,7 +44,10 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
     const { closeScreen } = useNavigation();
     const { transactions, editTransaction, approveTransaction, ignoreTransaction, restoreTransaction } = useTransactions();
     const { formatAmount } = useCurrency();
-    const { prefs } = usePrefs();
+    const { prefs, update: updatePrefs } = usePrefs();
+    // listen() runs from a press handler; read the language as it is now.
+    const prefsRef = useRef(prefs);
+    prefsRef.current = prefs;
     const toast = useToast();
     const tx = transactions.find((t) => t.id === txId);
     const total = Math.abs(tx?.amount ?? 0);
@@ -62,6 +65,8 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
     const [onDevice, setOnDevice] = useState(false);
     const [editing, setEditing] = useState<Draft | null>(null);
     const [saving, setSaving] = useState(false);
+    /** "Say again" tapped: point at the mic. */
+    const [prompt, setPrompt] = useState(false);
 
     const timer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
     const committed = useRef('');
@@ -69,13 +74,20 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
     const before = useRef('');
     const startX = useRef(0);
     const cancelled = useRef(false);
+    /** The thumb is on the mic right now. */
+    const holding = useRef(false);
     /** Items fixed by hand are not re-read from the note when it is edited. */
     const itemsTouched = useRef((tx?.items?.length ?? 0) > 0);
 
-    /** Reads items from what was said; keeps the note when there are fewer than two amounts. */
+    /**
+     * Reads items from what was said. No amount, or one amount that is the whole
+     * payment ("it was a shirt"), keeps the words as a note. One smaller amount
+     * ("₹100 shirt" on ₹216.9) splits into that item + Other.
+     */
     const splitFrom = (said: string) => {
         const spoken = itemsFromNote(said);
-        if (spoken.length < 2) {
+        const one = spoken.length === 1 ? spoken[0].amount : 0;
+        if (spoken.length === 0 || (spoken.length === 1 && (one >= total || one <= 0))) {
             setItems([]);
             return;
         }
@@ -95,7 +107,7 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
     };
 
     useEffect(() => {
-        voiceModelState().then((s) => setOnDevice(s === 'installed'));
+        voiceModelState(voiceLocale(prefs.voiceScript)).then((s) => setOnDevice(s === 'installed'));
         const m = speech();
         if (!m) return;
         const r = m.ExpoSpeechRecognitionModule;
@@ -155,6 +167,12 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
             setError('Allow the microphone to speak a note. Or type it.');
             return;
         }
+        // Let go already (e.g. while the permission prompt was up): don't record.
+        if (!holding.current) {
+            setError(null);
+            return;
+        }
+        haptic.hold();
         before.current = text;
         itemsTouched.current = false;
         committed.current = '';
@@ -170,7 +188,7 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
             });
         }, 1000);
         r.start({
-            lang: VOICE_LOCALE,
+            lang: voiceLocale(prefsRef.current.voiceScript),
             interimResults: true,
             continuous: true,
             requiresOnDeviceRecognition: Platform.OS === 'android' && onDevice,
@@ -179,11 +197,13 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
     };
 
     const stop = () => {
+        haptic.hold();
         try { speech()?.ExpoSpeechRecognitionModule.stop(); } catch { /* not running */ }
         clearInterval(timer.current);
     };
 
     const cancel = () => {
+        haptic.hold();
         cancelled.current = true;
         try { speech()?.ExpoSpeechRecognitionModule.abort(); } catch { /* not running */ }
         stopTimer();
@@ -193,6 +213,7 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
     // Hold to speak: press starts, release saves, sliding left past CANCEL_SLIDE cancels.
     const onPressIn = (e: GestureResponderEvent) => {
         startX.current = e.nativeEvent.pageX;
+        holding.current = true;
         if (!listening) listen();
     };
     const onTouchMove = (e: GestureResponderEvent) => {
@@ -200,6 +221,7 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
         setCancelArmed(e.nativeEvent.pageX - startX.current < -CANCEL_SLIDE);
     };
     const onPressOut = () => {
+        holding.current = false;
         if (!listening) return;
         if (cancelArmed) cancel();
         else stop();
@@ -263,25 +285,86 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
 
     const fmt = (n: number) => formatAmount(n, true);
 
+    const roman = prefs.voiceScript !== 'devanagari';
+    const engine = `${roman ? 'English · Hinglish' : 'हिन्दी'} · ${onDevice ? 'on this phone' : 'phone speech engine'}`;
+    /** "Say again" can't start the mic for you (it records only while held), so it points at it. */
+    const sayAgain = () => {
+        setItems([]);
+        setError(null);
+        setPrompt(true);
+    };
+
+    // The mic stays one element in one place, so a hold is never cut by a re-render.
+    const mic = (
+        <View style={styles.micSlot}>
+            {listening && <PulseHalo size={124} color={cancelArmed ? CATEGORY_PALETTE.shopping.bg : CATEGORY_PALETTE.groceries.bg} />}
+            <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={listening ? 'Listening. Let go to save. Slide left to cancel.' : 'Hold to speak'}
+                accessibilityHint="Hold to speak, let go to save"
+                accessibilityActions={[{ name: 'activate', label: listening ? 'Stop and save' : 'Start speaking' }]}
+                onAccessibilityAction={() => {
+                    if (listening) { holding.current = false; stop(); }
+                    else { holding.current = true; listen(); }
+                }}
+                onPressIn={(e) => { setPrompt(false); onPressIn(e); }}
+                onPressOut={onPressOut}
+                onTouchMove={onTouchMove}
+                style={[styles.mic, listening ? styles.micLive : null, listening && cancelArmed ? { backgroundColor: CATEGORY_PALETTE.shopping.fg } : null]}
+            >
+                <Icon name={cancelArmed ? 'close' : 'mic'} size={listening ? 38 : 28} color={listening ? COLORS.brand : COLORS.onBrand} />
+            </Pressable>
+        </View>
+    );
+
     return (
         <Frame
-            title="Voice note"
+            title={approve ? 'Just paid' : 'Voice note'}
             bottom={
-                <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
-                    {tx.status === 'pending' && (
-                        <Button label="Not mine" variant="soft" icon="close" onPress={notMine} disabled={listening} />
-                    )}
-                    {over ? (
-                        <Button label="Approve, no items" icon="check" onPress={() => save(false)} loading={saving} disabled={listening} style={{ flex: 1 }} />
+                <View style={{ gap: SPACING.sm }}>
+                    {listening ? (
+                        <Text style={styles.holdHint} accessibilityLiveRegion="polite">
+                            {cancelArmed ? 'Let go to cancel' : 'Let go to save · '}
+                            {!cancelArmed && <Text style={{ color: CATEGORY_PALETTE.shopping.fg }}>slide left to cancel</Text>}
+                        </Text>
                     ) : (
-                        <Button label="Approve" icon="check" onPress={() => save(true)} loading={saving} disabled={listening || (!text.trim() && !isSplit)} style={{ flex: 1 }} />
+                        <Text style={[styles.holdHint, prompt && { color: COLORS.text }]}>
+                            {prompt ? 'Hold the mic and say it again' : 'Hold the mic to speak · let go to save'}
+                        </Text>
                     )}
+                    <View style={[styles.bar, listening && styles.barLive]}>
+                        <View style={styles.side}>
+                            {listening ? (
+                                <View style={styles.cancelSide} importantForAccessibility="no-hide-descendants">
+                                    <View style={styles.cancelDot}><Icon name="close" size={18} color={CATEGORY_PALETTE.shopping.fg} /></View>
+                                    <Icon name="keyboard-double-arrow-left" size={22} color={CATEGORY_PALETTE.shopping.fg} />
+                                </View>
+                            ) : tx.status === 'pending' ? (
+                                <Button label="Not mine" variant="soft" icon="close" onPress={notMine} />
+                            ) : null}
+                        </View>
+                        {mic}
+                        <View style={[styles.side, { alignItems: 'flex-end' }]}>
+                            {listening ? (
+                                <Text style={styles.timer} accessibilityLiveRegion="polite">
+                                    0:{String(seconds).padStart(2, '0')}<Text style={styles.timerMax}> / 1:00</Text>
+                                </Text>
+                            ) : over ? (
+                                <Button label="Approve, no items" icon="check" onPress={() => save(false)} loading={saving} />
+                            ) : (
+                                <Button label="Approve" icon="check" onPress={() => save(true)} loading={saving} disabled={!text.trim() && !isSplit} />
+                            )}
+                        </View>
+                    </View>
                 </View>
             }
         >
             <View style={styles.tx}>
+                <View style={[styles.txIcon, { backgroundColor: CATEGORY_PALETTE[getPaletteKey(tx.category)].bg }]}>
+                    <Icon name="sell" size={20} color={CATEGORY_PALETTE[getPaletteKey(tx.category)].fg} />
+                </View>
                 <View style={{ flex: 1 }}>
-                    <Text style={styles.txName}>{tx.merchant}</Text>
+                    <Text style={styles.txName} numberOfLines={1}>{tx.merchant}</Text>
                     <Text style={styles.txMeta}>
                         {CATEGORY_LABELS[tx.category] ?? tx.category} · {new Date(tx.timestamp).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}
                     </Text>
@@ -292,9 +375,39 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
                 </View>
             </View>
 
+            {/* Canvas "47": listening, the language, then the words live */}
+            <View style={styles.statusRow}>
+                {listening ? (
+                    <View style={styles.liveChip}>
+                        <View style={styles.liveDot} />
+                        <Text style={styles.liveText}>Listening</Text>
+                    </View>
+                ) : (
+                    <View style={styles.langRow} accessibilityRole="radiogroup" accessibilityLabel="Language you speak">
+                        <Chip label="English · Hinglish" selected={roman} tone={roman ? 'night' : 'surface'} onPress={() => updatePrefs({ voiceScript: 'roman' })} />
+                        <Chip label="हिन्दी" selected={!roman} tone={!roman ? 'night' : 'surface'} onPress={() => updatePrefs({ voiceScript: 'devanagari' })} />
+                    </View>
+                )}
+                {listening && <Text style={styles.engineChip}>{engine}</Text>}
+            </View>
+
+            {listening && (
+                <Text style={styles.liveWords} accessibilityLiveRegion="polite">
+                    {text || 'Say it like “a shirt for 600 and socks for 400”…'}
+                </Text>
+            )}
+
             {listening && liveItems.length > 0 && (
                 <View style={styles.chips} accessibilityLabel="Items heard so far">
                     {liveItems.map((i, k) => <Chip key={k} label={`${i.name} · ${fmt(i.amount)}`} palette={getPaletteKey(baseCategory)} />)}
+                </View>
+            )}
+
+            {!listening && !isSplit && text.trim() === '' && (
+                <View style={styles.card}>
+                    <Text style={styles.noteQuote}>Hold the mic and say it.</Text>
+                    <Text style={styles.infoBody}>A note, or the items: “a shirt for 600 and socks for 400”. Speak in English, Hinglish or हिन्दी; pick the one above so the words come out right.</Text>
+                    <Text style={styles.hint}>{engine}</Text>
                 </View>
             )}
 
@@ -335,7 +448,7 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
                             </Text>
                             <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
                                 {flagged && <Button label={`Fix ${flagged.name}`} icon={null} onPress={() => setEditing(flagged)} style={{ flex: 1 }} />}
-                                <Button label="Say again" variant="soft" icon={null} onPress={() => { setItems([]); listen(); }} style={{ flex: 1 }} />
+                                <Button label="Say again" variant="soft" icon={null} onPress={sayAgain} style={{ flex: 1 }} />
                             </View>
                         </View>
                     ) : (
@@ -353,7 +466,7 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
                     <Text style={styles.heardText}>
                         <Text style={{ fontWeight: '800', color: COLORS.textSecondary }}>Heard: </Text>“{text.trim()}”
                     </Text>
-                    <TouchableOpacity onPress={() => { setItems([]); listen(); }} accessibilityRole="button" hitSlop={10}>
+                    <TouchableOpacity onPress={sayAgain} accessibilityRole="button" hitSlop={10}>
                         <Text style={styles.sayAgain}>Say again</Text>
                     </TouchableOpacity>
                 </View>
@@ -371,62 +484,38 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
                         <Text style={styles.infoBody}>No amounts were heard, so your words are kept as a note on the whole {fmt(total)}.</Text>
                         <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
                             <Button label="Add items by hand" icon={null} onPress={addByHand} style={{ flex: 1 }} />
-                            <Button label="Say amounts" variant="soft" icon={null} onPress={listen} style={{ flex: 1 }} />
+                            <Button label="Say amounts" variant="soft" icon={null} onPress={sayAgain} style={{ flex: 1 }} />
                         </View>
                     </View>
-                    <Text style={styles.hint}>One thing, one amount? “It was a shirt” names the whole payment. Say two or more items with amounts to split it.</Text>
+                    <Text style={styles.hint}>One thing, one amount? “It was a shirt” names the whole payment. Say an item with its amount to split it.</Text>
                 </View>
             )}
 
-            <View style={styles.micWrap}>
-                {listening && <PulseHalo size={132} color={cancelArmed ? CATEGORY_PALETTE.shopping.bg : CATEGORY_PALETTE.dining.bg} />}
-                <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={listening ? 'Listening. Let go to save. Slide left to cancel.' : 'Hold to speak'}
-                    accessibilityHint="Hold to speak, let go to save"
-                    accessibilityActions={[{ name: 'activate', label: listening ? 'Stop and save' : 'Start speaking' }]}
-                    onAccessibilityAction={() => (listening ? stop() : listen())}
-                    onPressIn={onPressIn}
-                    onPressOut={onPressOut}
-                    onTouchMove={onTouchMove}
-                    style={[styles.mic, listening && { backgroundColor: cancelArmed ? CATEGORY_PALETTE.shopping.fg : COLORS.night }]}
-                >
-                    <Icon name={cancelArmed ? 'close' : 'mic'} size={44} color={listening ? COLORS.brand : COLORS.onBrand} />
-                </Pressable>
-                <Text style={styles.status} accessibilityLiveRegion="polite">
-                    {listening
-                        ? cancelArmed
-                            ? 'Let go to cancel'
-                            : `Listening · 0:${String(seconds).padStart(2, '0')} / 1:00`
-                        : 'Hold to speak'}
-                </Text>
-                <Text style={styles.engine}>
-                    {listening ? 'Let go to save · slide left to cancel' : `Hinglish · ${onDevice ? 'on this phone' : 'phone speech engine'}`}
-                </Text>
-            </View>
-
-            <TextInput
-                value={text}
-                onChangeText={setText}
-                onEndEditing={() => { if (!itemsTouched.current) splitFrom(text); }}
-                multiline
-                editable={!listening}
-                placeholder='e.g. "a shirt for 600 and socks for 400"'
-                accessibilityLabel="Note"
-                style={styles.note}
-            />
+            {!listening && (
+                <TextInput
+                    value={text}
+                    onChangeText={setText}
+                    onEndEditing={() => { if (!itemsTouched.current) splitFrom(text); }}
+                    multiline
+                    placeholder='Or type it: "a shirt for 600 and socks for 400"'
+                    accessibilityLabel="Note"
+                    style={styles.note}
+                />
+            )}
             {error && <Text style={styles.error}>{error}</Text>}
 
-            {!isSplit && (
+            {!isSplit && !listening && (
                 <View style={styles.chips}>
                     <Chip label={CATEGORY_LABELS[category] ?? category} palette={getPaletteKey(category)} icon={suggested && suggested === category && tx.category === 'other' ? 'auto-awesome' : undefined} />
                 </View>
             )}
 
-            <View style={styles.moodCard}>
-                <Text style={styles.label}>HOW DID IT FEEL? · optional</Text>
-                <MoodPicker value={mood} onChange={setMood} />
-            </View>
+            {!listening && (
+                <View style={styles.moodCard}>
+                    <Text style={styles.label}>HOW DID IT FEEL? · optional</Text>
+                    <MoodPicker value={mood} onChange={setMood} />
+                </View>
+            )}
 
             <ItemSheet
                 item={editing}
@@ -538,7 +627,15 @@ function ItemSheet({
 }
 
 const styles = StyleSheet.create({
-    tx: { flexDirection: 'row', alignItems: 'center', backgroundColor: COLORS.surface, borderRadius: 24, padding: SPACING.lg, ...SHADOWS.sm },
+    tx: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, backgroundColor: COLORS.surface, borderRadius: 24, padding: SPACING.md, ...SHADOWS.sm },
+    txIcon: { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+    statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: SPACING.sm, flexWrap: 'wrap' },
+    langRow: { flexDirection: 'row', gap: SPACING.sm },
+    liveChip: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: CATEGORY_PALETTE.dining.bg, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12 },
+    liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#FF7A3D' },
+    liveText: { fontSize: 13, fontWeight: '800', color: CATEGORY_PALETTE.dining.fg },
+    engineChip: { fontSize: 12, fontWeight: '800', color: COLORS.textSecondary, backgroundColor: COLORS.surface, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12, overflow: 'hidden' },
+    liveWords: { fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.5, color: COLORS.text },
     txName: { fontSize: 18, fontWeight: '800', color: COLORS.text },
     txMeta: { fontSize: 12, fontWeight: '700', color: COLORS.textSecondary },
     txAmount: { fontSize: 24, fontWeight: '800', color: COLORS.text },
@@ -564,10 +661,17 @@ const styles = StyleSheet.create({
     heardText: { flex: 1, fontSize: 14, lineHeight: 20, fontWeight: '600', color: COLORS.text },
     sayAgain: { fontSize: 13, fontWeight: '800', color: CATEGORY_PALETTE.groceries.fg, textDecorationLine: 'underline' },
     hint: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: COLORS.textSecondary },
-    micWrap: { alignItems: 'center', justifyContent: 'center', gap: SPACING.sm, paddingVertical: SPACING.md },
-    mic: { width: 112, height: 112, borderRadius: 56, backgroundColor: COLORS.brand, alignItems: 'center', justifyContent: 'center', ...SHADOWS.md },
-    status: { fontSize: 16, fontWeight: '800', color: COLORS.text, marginTop: SPACING.sm },
-    engine: { fontSize: 13, fontWeight: '600', color: COLORS.textSecondary },
+    holdHint: { textAlign: 'center', fontSize: 14, fontWeight: '800', color: CATEGORY_PALETTE.groceries.fg },
+    bar: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm, minHeight: 72 },
+    barLive: { minHeight: 104, backgroundColor: COLORS.surface, borderRadius: 52, paddingHorizontal: SPACING.sm },
+    side: { flex: 1, justifyContent: 'center' },
+    micSlot: { width: 104, height: 104, alignItems: 'center', justifyContent: 'center' },
+    mic: { width: 72, height: 72, borderRadius: 36, backgroundColor: COLORS.brand, alignItems: 'center', justifyContent: 'center', ...SHADOWS.md },
+    micLive: { width: 96, height: 96, borderRadius: 48, backgroundColor: COLORS.night },
+    cancelSide: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+    cancelDot: { width: 44, height: 44, borderRadius: 22, backgroundColor: CATEGORY_PALETTE.shopping.bg, alignItems: 'center', justifyContent: 'center' },
+    timer: { fontSize: 22, fontWeight: '800', color: COLORS.text },
+    timerMax: { fontSize: 13, fontWeight: '700', color: COLORS.textSecondary },
     note: { minHeight: 80, backgroundColor: COLORS.surface, borderRadius: 22, padding: SPACING.lg, fontSize: 17, lineHeight: 24, fontWeight: '700', color: COLORS.text, textAlignVertical: 'top' },
     error: { fontSize: 14, fontWeight: '800', color: COLORS.error },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm },

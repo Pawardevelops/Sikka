@@ -226,6 +226,8 @@ export const haptic = {
     select: () => { void H()?.selectionAsync().catch(() => undefined); },
     /** A card committed (approve / not mine), a sheet snapped home. */
     commit: () => { const h = H(); void h?.impactAsync(h.ImpactFeedbackStyle.Light).catch(() => undefined); },
+    /** Hold-to-speak: recording started or stopped. Firm enough to feel under a held thumb. */
+    hold: () => { const h = H(); void h?.impactAsync(h.ImpactFeedbackStyle.Heavy).catch(() => undefined); },
     /** Something finished well: deck cleared, rule learned. */
     success: () => { const h = H(); void h?.notificationAsync(h.NotificationFeedbackType.Success).catch(() => undefined); },
 };
