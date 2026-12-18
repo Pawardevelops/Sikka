@@ -7,7 +7,7 @@ import React, { useState } from 'react';
 import { StyleSheet, View, TouchableOpacity } from 'react-native';
 import { Text } from '../../components/Typography';
 import { Icon, IconName } from '../../components/Icon';
-import { Chip, ConfirmSheet, useToast } from '../../components/ui';
+import { Button, Chip, ConfirmSheet, useToast } from '../../components/ui';
 import { MoodFace, MOODS } from '../../components/ui/MoodFace';
 import { COLORS, SPACING, SHADOWS, CATEGORY_PALETTE, getCategoryColors } from '../../constants/theme';
 import { useNavigation } from '../../context/NavigationContext';
@@ -75,6 +75,24 @@ export function PaymentStoryScreen({ txId }: { txId: string }) {
                     {tx.amount < 0 ? '−' : '+'}{formatAmount(Math.abs(tx.amount), true)}
                 </Text>
             </View>
+
+            <Button
+                label={tx.items?.length ? `Split into ${tx.items.length} items · change by voice` : tx.notes ? 'Change voice note' : 'Voice note · say what it was'}
+                variant="lime"
+                icon="mic"
+                onPress={() => openScreen({ name: 'voiceNote', txId: tx.id })}
+            />
+
+            {!!tx.items?.length && (
+                <View style={styles.items}>
+                    {tx.items.map((it, i) => (
+                        <View key={i} style={styles.itemRow}>
+                            <Text style={styles.factValue}>{it.name}</Text>
+                            <Text style={styles.factValue}>{formatAmount(it.amount, true)}</Text>
+                        </View>
+                    ))}
+                </View>
+            )}
 
             <View style={styles.facts}>
                 <Fact label="FELT">
@@ -170,6 +188,8 @@ const styles = StyleSheet.create({
     when: { fontSize: 14, fontWeight: '700' },
     amount: { fontSize: 40, lineHeight: 44, fontWeight: '800', color: COLORS.text, letterSpacing: -1, marginTop: SPACING.sm },
     facts: { flexDirection: 'row', gap: SPACING.sm },
+    items: { backgroundColor: COLORS.surface, borderRadius: 22, padding: SPACING.md, gap: 6 },
+    itemRow: { flexDirection: 'row', justifyContent: 'space-between' },
     fact: { flex: 1, backgroundColor: COLORS.surface, borderRadius: 20, padding: 14, gap: 4, ...SHADOWS.sm },
     factLabel: { fontSize: 12, fontWeight: '800', letterSpacing: 0.6, color: COLORS.textSecondary },
     factValue: { fontSize: 16, fontWeight: '800', color: COLORS.text },

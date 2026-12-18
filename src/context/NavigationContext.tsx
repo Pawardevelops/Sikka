@@ -22,7 +22,8 @@ export type Route =
     | { name: 'nameSender'; txId: string }
     | { name: 'ruleSaved'; ruleId: string; txId?: string }
     | { name: 'fixTag'; txId: string }
-    | { name: 'voiceNote'; txId: string }
+    /** `approve`: opened from Review, so saving the note also approves the payment. */
+    | { name: 'voiceNote'; txId: string; approve?: boolean }
     | { name: 'paymentStory'; txId: string }
     | { name: 'plan'; id: string }
     | { name: 'planEdit'; id?: string; kind?: string; foundMessageId?: string; linkPast?: boolean }

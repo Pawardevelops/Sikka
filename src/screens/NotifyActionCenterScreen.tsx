@@ -275,6 +275,14 @@ export default function NotifyActionCenterScreen() {
                     <Icon name="edit" size={22} color={COLORS.text} />
                 </TouchableOpacity>
                 <TouchableOpacity
+                    style={[styles.actionBtn, { width: 60, height: 60, backgroundColor: COLORS.brand }]}
+                    onPress={() => openScreen({ name: 'voiceNote', txId: top.id, approve: true })}
+                    accessibilityRole="button"
+                    accessibilityLabel="Voice note: say what it was"
+                >
+                    <Icon name="mic" size={26} color={COLORS.onBrand} />
+                </TouchableOpacity>
+                <TouchableOpacity
                     style={[styles.actionBtn, styles.approveBtn]}
                     onPress={() => deckRef.current?.fling(1)}
                     accessibilityRole="button"
