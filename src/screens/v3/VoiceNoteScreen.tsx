@@ -41,7 +41,7 @@ function withLeftover(items: Draft[], total: number, category: TransactionCatego
 
 export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boolean }) {
     const { closeScreen } = useNavigation();
-    const { transactions, editTransaction, approveTransaction } = useTransactions();
+    const { transactions, editTransaction, approveTransaction, ignoreTransaction, restoreTransaction } = useTransactions();
     const { formatAmount } = useCurrency();
     const { prefs } = usePrefs();
     const toast = useToast();
@@ -203,6 +203,8 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
 
     const spokenSum = useMemo(() => items.reduce((s, i) => s + i.amount, 0), [items]);
     const isSplit = items.length >= 2;
+    // Canvas "47": items appear as chips while you speak.
+    const liveItems = useMemo(() => (listening ? itemsFromNote(text) : []), [listening, text]);
     const over = isSplit && spokenSum > total + 0.001;
 
     if (!tx) return <Frame title="Voice note"><Text>Payment not found.</Text></Frame>;
@@ -232,6 +234,13 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
         }
     };
 
+    // Canvas "48": Not mine saves no items.
+    const notMine = async () => {
+        await ignoreTransaction(tx.id);
+        toast.show({ message: `${tx.merchant} ${fmt(total)} marked not mine`, action: { label: 'Undo', onPress: () => restoreTransaction(tx.id) } });
+        closeScreen();
+    };
+
     const saveItem = (d: Draft) => {
         const next = items.some((i) => i.key === d.key)
             ? items.map((i) => (i.key === d.key ? { ...d, leftover: false, check: false } : i))
@@ -255,6 +264,9 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
             title="Voice note"
             bottom={
                 <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
+                    {tx.status === 'pending' && (
+                        <Button label="Not mine" variant="soft" icon="close" onPress={notMine} disabled={listening} />
+                    )}
                     {over ? (
                         <Button label="Approve, no items" icon="check" onPress={() => save(false)} loading={saving} disabled={listening} style={{ flex: 1 }} />
                     ) : (
@@ -275,6 +287,12 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
                     <Text style={styles.txMeta}>Total from bank SMS</Text>
                 </View>
             </View>
+
+            {listening && liveItems.length > 0 && (
+                <View style={styles.chips} accessibilityLabel="Items heard so far">
+                    {liveItems.map((i, k) => <Chip key={k} label={`${i.name} · ${fmt(i.amount)}`} palette={getPaletteKey(baseCategory)} />)}
+                </View>
+            )}
 
             {isSplit && !listening && (
                 <View style={styles.card}>
@@ -322,6 +340,18 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
                             <Text style={styles.sumText}>{items.map((i) => (i.leftover ? `Other ${fmt(i.amount)}` : fmt(i.amount))).join(' + ')} = {fmt(total)}</Text>
                         </View>
                     )}
+                </View>
+            )}
+
+            {isSplit && !listening && text.trim() !== '' && (
+                <View style={styles.heard}>
+                    <Icon name="format-quote" size={18} color={COLORS.textSecondary} />
+                    <Text style={styles.heardText}>
+                        <Text style={{ fontWeight: '800', color: COLORS.textSecondary }}>Heard: </Text>“{text.trim()}”
+                    </Text>
+                    <TouchableOpacity onPress={() => { setItems([]); listen(); }} accessibilityRole="button" hitSlop={10}>
+                        <Text style={styles.sayAgain}>Say again</Text>
+                    </TouchableOpacity>
                 </View>
             )}
 
@@ -526,6 +556,9 @@ const styles = StyleSheet.create({
     infoBox: { backgroundColor: COLORS.background, borderRadius: 20, padding: SPACING.md, gap: SPACING.sm },
     infoTitle: { fontSize: 15, fontWeight: '800', color: COLORS.text },
     infoBody: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: COLORS.textSecondary },
+    heard: { flexDirection: 'row', alignItems: 'flex-start', gap: SPACING.sm, paddingHorizontal: 6 },
+    heardText: { flex: 1, fontSize: 14, lineHeight: 20, fontWeight: '600', color: COLORS.text },
+    sayAgain: { fontSize: 13, fontWeight: '800', color: CATEGORY_PALETTE.groceries.fg, textDecorationLine: 'underline' },
     hint: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: COLORS.textSecondary },
     micWrap: { alignItems: 'center', justifyContent: 'center', gap: SPACING.sm, paddingVertical: SPACING.md },
     mic: { width: 112, height: 112, borderRadius: 56, backgroundColor: COLORS.brand, alignItems: 'center', justifyContent: 'center', ...SHADOWS.md },

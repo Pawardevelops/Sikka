@@ -65,6 +65,19 @@ export async function clearBackupFailure() {
     await AsyncStorage.removeItem(BACKUP_FAILURE).catch(() => undefined);
 }
 
+// ==================== BACKUP FREQUENCY ====================
+
+const BACKUP_FREQ = 'sikka.backup.frequency';
+export type BackupFrequency = 'daily' | 'weekly';
+
+export async function getBackupFrequency(): Promise<BackupFrequency> {
+    return (await AsyncStorage.getItem(BACKUP_FREQ).catch(() => null)) === 'weekly' ? 'weekly' : 'daily';
+}
+
+export async function setBackupFrequency(f: BackupFrequency) {
+    await AsyncStorage.setItem(BACKUP_FREQ, f).catch(() => undefined);
+}
+
 // ==================== MODEL DOWNLOAD ====================
 
 /** Turns a model download error into a reason a person can act on. */

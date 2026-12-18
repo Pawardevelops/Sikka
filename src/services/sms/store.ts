@@ -39,6 +39,28 @@ export interface Captured {
     planName?: string;
 }
 
+/**
+ * The category you used most for this payee before (canvas "09 Payment alert":
+ * the second button is "your top category for this payee"). Lower case, or undefined.
+ */
+export async function topCategoryFor(merchant: string, exceptId?: string): Promise<string | undefined> {
+    try {
+        const past = await database
+            .get<Transaction>('transactions')
+            .query(Q.where('merchant', merchant), Q.where('is_deleted', Q.notEq(true)), Q.sortBy('timestamp', Q.desc), Q.take(40))
+            .fetch();
+        const counts: Record<string, number> = {};
+        for (const t of past) {
+            if (t.id === exceptId) continue;
+            const name = (await t.category.fetch().catch(() => null))?.name?.toLowerCase();
+            if (name) counts[name] = (counts[name] ?? 0) + 1;
+        }
+        return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0];
+    } catch {
+        return undefined;
+    }
+}
+
 /** 'duplicate' = already in Sikka; null = nothing saved (no account yet). */
 export type CaptureOutcome = Captured | 'duplicate' | null;
 

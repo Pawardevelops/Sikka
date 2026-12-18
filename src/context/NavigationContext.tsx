@@ -25,6 +25,8 @@ export type Route =
     /** `approve`: opened from Review, so saving the note also approves the payment. */
     | { name: 'voiceNote'; txId: string; approve?: boolean }
     | { name: 'paymentStory'; txId: string }
+    /** Canvas "46 One payment": opened from a payment alert. */
+    | { name: 'justPaid'; txId: string }
     | { name: 'plan'; id: string }
     | { name: 'planEdit'; id?: string; kind?: string; foundMessageId?: string; linkPast?: boolean }
     | { name: 'planChange'; id: string }

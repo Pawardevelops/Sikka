@@ -106,14 +106,65 @@ export function startBackgroundDownload(m: SmsModel, onDone?: () => void) {
     })
         .then(async () => {
             await setActiveModel(m.id);
+            await clearModelFailAlert();
             bg = { modelId: m.id, progress: 1, status: 'done' };
             emit();
             onDone?.();
         })
         .catch((e: any) => {
-            bg = { modelId: m.id, progress: 0, status: 'failed', error: e?.message };
+            // Keep where it stopped (canvas "52": "stopped at 41% of 353 MB").
+            bg = { modelId: m.id, progress: last, status: 'failed', error: e?.message };
             emit();
+            void onDownloadFailed(m, e?.message, onDone);
         });
+}
+
+// ==================== WI-FI ONLY + RETRY BY ITSELF ====================
+
+const WIFI_ONLY = 'sikka.smsModel.wifiOnly';
+const FAIL_ALERTED = 'sikka.smsModel.failAlerted';
+let retryUnsub: (() => void) | null = null;
+
+/** "Download on Wi-Fi only" (on by default): retries by itself when Wi-Fi is back. */
+export async function getWifiOnly(): Promise<boolean> {
+    return (await AsyncStorage.getItem(WIFI_ONLY)) !== '0';
+}
+
+export async function setWifiOnly(on: boolean) {
+    await AsyncStorage.setItem(WIFI_ONLY, on ? '1' : '0');
+}
+
+async function onDownloadFailed(m: SmsModel, error: string | undefined, onDone?: () => void) {
+    // One alert, sent once per failed model.
+    try {
+        if ((await AsyncStorage.getItem(FAIL_ALERTED)) !== m.id) {
+            await AsyncStorage.setItem(FAIL_ALERTED, m.id);
+            const { notifyModelFailed } = await import('../notify');
+            await notifyModelFailed(m.name);
+        }
+    } catch { /* alerts are best effort */ }
+
+    // Storage problems don't fix themselves; network ones do.
+    if (/ENOSPC|no space|storage/i.test(error ?? '') || !(await getWifiOnly())) return;
+    try {
+        const NetInfo = (await import('@react-native-community/netinfo')).default;
+        retryUnsub?.();
+        let wasOff = true;
+        retryUnsub = NetInfo.addEventListener((s) => {
+            const onWifi = s.type === 'wifi' && !!s.isConnected;
+            if (onWifi && wasOff && bg?.status === 'failed' && bg.modelId === m.id) {
+                retryUnsub?.();
+                retryUnsub = null;
+                startBackgroundDownload(m, onDone);
+            }
+            wasOff = !onWifi;
+        });
+    } catch { /* no NetInfo: Retry stays on the screen */ }
+}
+
+/** A finished download clears the "sent once" mark, so a later failure alerts again. */
+export async function clearModelFailAlert() {
+    await AsyncStorage.removeItem(FAIL_ALERTED).catch(() => undefined);
 }
 
 /** Which model fits a phone with this much RAM (bytes). */

@@ -9,7 +9,6 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View, ScrollView, TouchableOpacity, AppState } from 'react-native';
-import Svg, { Polyline, Circle } from 'react-native-svg';
 import Animated from 'react-native-reanimated';
 import { Rise, growY, popIn, useFirstVisit } from '../motion';
 import { Text } from '../components/Typography';
@@ -19,14 +18,20 @@ import { useTransactions } from '../context/TransactionsContext';
 import { usePrefs } from '../context/PrefsContext';
 import { useOnboarding } from '../context/OnboardingContext';
 import { useNavigation } from '../context/NavigationContext';
-import { COLORS, SPACING, SHADOWS, CATEGORY_PALETTE, getCategoryColors } from '../constants/theme';
+import { COLORS, SPACING, SHADOWS, CATEGORY_PALETTE } from '../constants/theme';
 
 import { useSafeTop } from '../components/SafeScreen';
 import { Icon } from '../components/Icon';
 import { Sikku, IconButton } from '../components/ui';
 import { TransactionRow } from '../components/TransactionRow';
-import { Transaction } from '../types';
 import { smsAccessState, getBackupFailure } from '../services/problems';
+import { upcoming, shortfalls, isLive } from '../services/plans';
+import { useSubscriptions } from '../context/SubscriptionsContext';
+
+/** A bank or wallet under this counts as "low" on Home. */
+const LOW_BALANCE = 1000;
+/** Height of the week chart's bars area. */
+const BAR_H = 60;
 import { onBackgroundDownload } from '../services/sms/modelManager';
 import type { IconName } from '../components/Icon';
 
@@ -64,45 +69,6 @@ function ProblemBanner({ icon, title, body, onPress }: { icon: IconName; title: 
 const DAY = 86400000;
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
-/** Net worth at the end of each of the last `n` months, derived from transactions. */
-function netWorthSeries(netWorth: number, txs: Transaction[], n = 6) {
-    const now = new Date();
-    const points: number[] = [];
-    for (let k = n - 1; k >= 0; k--) {
-        const monthEnd = k === 0 ? Date.now() : new Date(now.getFullYear(), now.getMonth() - k + 1, 1).getTime();
-        const after = txs.filter((t) => t.timestamp >= monthEnd).reduce((s, t) => s + t.amount, 0);
-        points.push(netWorth - after);
-    }
-    return points;
-}
-
-function Sparkline({ values, width = 130, height = 44 }: { values: number[]; width?: number; height?: number }) {
-    const min = Math.min(...values);
-    const max = Math.max(...values);
-    const span = max - min || 1;
-    const pts = values.map((v, i) => {
-        const x = 2 + (i / (values.length - 1)) * (width - 6);
-        const y = height - 4 - ((v - min) / span) * (height - 10);
-        return [x, y];
-    });
-    const last = pts[pts.length - 1];
-    const rising = values[values.length - 1] >= values[0];
-
-    return (
-        <Svg width={width} height={height} accessibilityLabel={`Money in your accounts ${rising ? 'rising' : 'falling'} over 6 months`}>
-            <Polyline
-                points={pts.map((p) => p.join(',')).join(' ')}
-                fill="none"
-                stroke={COLORS.onBrand}
-                strokeWidth={3.5}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-            />
-            <Circle cx={last[0]} cy={last[1]} r={5} fill={COLORS.onBrand} />
-        </Svg>
-    );
-}
-
 export function DashboardScreen() {
     const { formatAmount, balancesVisible, toggleBalancesVisible } = useCurrency();
     const { activeAccounts } = useAccounts();
@@ -115,7 +81,8 @@ export function DashboardScreen() {
     const { todayTransactions, transactions } = useTransactions();
     const { data: onboardingData } = useOnboarding();
     const safeTop = useSafeTop();
-    const { openAllTransactions, openNotifyCenter, openScreen, goToTab, openAddTransactionModal } = useNavigation();
+    const { openAllTransactions, openNotifyCenter, openScreen, goToTab, openAddTransactionModal, selectAccount } = useNavigation();
+    const { subscriptions } = useSubscriptions();
 
     const live = useMemo(() => transactions.filter((t) => !t.isDeleted && t.status !== 'pending' && t.status !== 'ignored'), [transactions]);
     const pending = transactions.filter((t) => t.status === 'pending' && !t.isDeleted).length;
@@ -124,17 +91,12 @@ export function DashboardScreen() {
     const now = new Date();
     const monthStart = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
     const monthTx = live.filter((t) => t.timestamp >= monthStart);
-    const monthNet = monthTx.reduce((s, t) => s + t.amount, 0);
     const monthSpent = Math.abs(monthTx.filter((t) => t.amount < 0 && t.category !== 'transfer').reduce((s, t) => s + t.amount, 0));
     const todaySpent = Math.abs(todayTransactions.filter((t) => t.amount < 0 && t.category !== 'transfer').reduce((s, t) => s + t.amount, 0));
     const limit = onboardingData.monthlySpendLimit ?? 30000;
     const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-    const daysLeft = daysInMonth - now.getDate() + 1;
-    const perDayLeft = Math.max(0, (limit - monthSpent) / daysLeft);
     const overBy = monthSpent - limit;
-    const series = useMemo(() => netWorthSeries(inAccounts, live.filter((t) => activeAccounts.find((a) => a.id === t.accountId)?.type !== 'credit')), [inAccounts, live, activeAccounts]);
     const weekBudget = Math.round((limit * 7) / daysInMonth);
-    const pendingAmount = transactions.filter((t) => t.status === 'pending' && !t.isDeleted).reduce((s, t) => s + Math.abs(t.amount), 0);
     // Day 7 nudge: data only on this phone and no Drive backup yet.
     const daysSinceStart = Math.floor((Date.now() - prefs.firstOpenedAt) / DAY);
     const showBackupNudge = daysSinceStart >= 7 && !onboardingData.autoBackupEnabled && !prefs.backupNudgeDismissedAt;
@@ -158,7 +120,27 @@ export function DashboardScreen() {
             };
         });
     }, [live]);
-    const weekMax = Math.max(1, ...week.map((d) => d.total));
+    // ── Hero (canvas "18 Home"): change since the 1st, accounts row, card due, free after dues ──
+    const dailyLimit = Math.round(limit / daysInMonth);
+    const weekMax = Math.max(1, dailyLimit * 1.6, ...week.map((d) => d.total));
+    const daysOver = week.filter((d) => d.total > dailyLimit).length;
+    const weekLeft = weekBudget - week.reduce((s2, d) => s2 + d.total, 0);
+    const bankAccounts = activeAccounts.filter((a) => a.type !== 'credit');
+    const bankIds = new Set(bankAccounts.map((a) => a.id));
+    const sinceFirst = monthTx.filter((t) => bankIds.has(t.accountId)).reduce((s, t) => s + t.amount, 0);
+    const monthName = now.toLocaleDateString('en-IN', { month: 'short' });
+    const dues = useMemo(() => upcoming(subscriptions.filter(isLive), activeAccounts, 14), [subscriptions, activeAccounts]);
+    const shorts = useMemo(() => shortfalls(dues, activeAccounts), [dues, activeAccounts]);
+    const lowIds = new Set([
+        ...Object.keys(shorts),
+        ...bankAccounts.filter((a) => a.type !== 'investment' && a.type !== 'bitcoin' && a.balance >= 0 && a.balance < LOW_BALANCE).map((a) => a.id),
+    ]);
+    const nextCard = dues.find((u) => u.card);
+    const firstCard = activeAccounts.find((a) => a.type === 'credit' && a.balance !== 0);
+    const cardDueText = nextCard?.card
+        ? `${nextCard.card.name.split(' ')[0]} · due ${nextCard.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`
+        : firstCard ? firstCard.name : '';
+    const freeAfterDues = inAccounts - dues.reduce((s, u) => s + u.amount, 0);
 
     const hour = now.getHours();
     const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
@@ -178,87 +160,134 @@ export function DashboardScreen() {
                     <IconButton icon="tune" label="Settings" onPress={() => goToTab('settings')} size={48} />
                 </Rise>
 
-                {/* Net worth hero */}
+                {/* Money in your accounts (canvas "18 Home") */}
                 <Rise skip={!firstVisit} index={1} style={styles.hero}>
-                    <View style={styles.heroNight} pointerEvents="none"><Text style={styles.heroRupee}>₹</Text></View>
-                    <View style={styles.heroDot} pointerEvents="none" />
+                    <View style={styles.heroBlob} pointerEvents="none" />
                     <View style={styles.heroTop}>
-                        <Text style={styles.heroLabel}>In your accounts</Text>
+                        <View style={{ flex: 1 }}>
+                            <Text style={styles.heroLabel}>In your accounts</Text>
+                            <Text style={styles.heroValue} numberOfLines={1} adjustsFontSizeToFit>{formatAmount(inAccounts)}</Text>
+                            {balancesVisible && (
+                                <View style={styles.heroDelta}>
+                                    <View style={styles.heroDeltaIcon}>
+                                        <Icon name={sinceFirst >= 0 ? 'north-east' : 'south-east'} size={13} color={COLORS.brand} />
+                                    </View>
+                                    <Text style={styles.heroDeltaText}>
+                                        {formatAmount(Math.abs(sinceFirst))} {sinceFirst >= 0 ? 'more' : 'less'} than on 1 {monthName}
+                                    </Text>
+                                </View>
+                            )}
+                        </View>
+                        <TouchableOpacity
+                            onPress={toggleBalancesVisible}
+                            accessibilityRole="button"
+                            accessibilityLabel={balancesVisible ? 'Hide balances' : 'Show balances'}
+                            style={styles.heroEye}
+                            activeOpacity={0.8}
+                        >
+                            <Icon name={balancesVisible ? 'visibility' : 'visibility-off'} size={20} color={COLORS.text} />
+                        </TouchableOpacity>
                     </View>
+
                     <TouchableOpacity
-                        onPress={toggleBalancesVisible}
+                        style={styles.accRow}
+                        onPress={() => goToTab('assets')}
                         accessibilityRole="button"
-                        accessibilityLabel={balancesVisible ? 'Hide balances' : 'Show balances'}
-                        activeOpacity={0.8}
+                        accessibilityLabel={`${bankAccounts.length} accounts${lowIds.size ? `, ${lowIds.size} running low on money` : ''}. Opens Assets`}
+                        activeOpacity={0.85}
                     >
-                        <Text style={styles.heroValue} numberOfLines={1} adjustsFontSizeToFit>{formatAmount(inAccounts)}</Text>
-                    </TouchableOpacity>
-                    <View style={styles.heroBottom}>
-                        {cardOwed > 0 ? (
-                            <TouchableOpacity style={styles.heroChip} onPress={() => goToTab('assets')} accessibilityRole="button">
-                                <Text style={styles.heroChipText}>Card owed {formatAmount(cardOwed)}</Text>
-                            </TouchableOpacity>
-                        ) : (
-                            <View style={styles.heroChip}>
-                                <Text style={styles.heroChipText}>
-                                    {monthNet >= 0 ? '+' : ''}{formatAmount(monthNet)} this month
-                                </Text>
-                            </View>
+                        <View style={styles.badges} importantForAccessibility="no-hide-descendants">
+                            {bankAccounts.slice(0, 3).map((a, i) => (
+                                <View
+                                    key={a.id}
+                                    style={[styles.badge, i > 0 && { marginLeft: -8 }, { backgroundColor: a.type === 'cash' ? CATEGORY_PALETTE.dining.fg : i === 0 ? COLORS.night : COLORS.surface }]}
+                                >
+                                    <Text style={[styles.badgeText, { color: i === 0 && a.type !== 'cash' ? COLORS.brand : a.type === 'cash' ? COLORS.surface : COLORS.text }]}>
+                                        {a.type === 'cash' ? '₹' : a.name.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || '··'}
+                                    </Text>
+                                </View>
+                            ))}
+                            {bankAccounts.length > 3 && (
+                                <View style={[styles.badge, { marginLeft: -8, backgroundColor: COLORS.surface }]}>
+                                    <Text style={styles.badgeText}>+{bankAccounts.length - 3}</Text>
+                                </View>
+                            )}
+                        </View>
+                        <Text style={styles.accCount}>{bankAccounts.length} {bankAccounts.length === 1 ? 'account' : 'accounts'}</Text>
+                        {lowIds.size > 0 && (
+                            <View style={styles.lowChip}><Text style={styles.lowText}>{lowIds.size} low</Text></View>
                         )}
-                        {balancesVisible && new Set(series).size > 1 && <Sparkline values={series} />}
+                        <Icon name="chevron-right" size={20} color={COLORS.text} />
+                    </TouchableOpacity>
+
+                    <View style={styles.heroGrid}>
+                        <TouchableOpacity
+                            style={styles.owedTile}
+                            onPress={() => (firstCard ? selectAccount(firstCard) : goToTab('assets'))}
+                            accessibilityRole="button"
+                            activeOpacity={0.85}
+                        >
+                            <Text style={styles.tileSmallOver}>Card owed</Text>
+                            <Text style={styles.tileSmallValue} numberOfLines={1} adjustsFontSizeToFit>{formatAmount(cardOwed)}</Text>
+                            <Text style={[styles.tileSmallSub, { color: CATEGORY_PALETTE.shopping.fg }]} numberOfLines={1}>
+                                {cardOwed > 0 ? cardDueText : 'No card dues'}
+                            </Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            style={styles.freeTile}
+                            onPress={() => openScreen({ name: 'due' })}
+                            accessibilityRole="button"
+                            activeOpacity={0.85}
+                        >
+                            <Text style={[styles.tileSmallOver, { color: COLORS.brand }]}>Free after dues</Text>
+                            <Text style={[styles.tileSmallValue, { color: COLORS.onNight }]} numberOfLines={1} adjustsFontSizeToFit>{formatAmount(freeAfterDues)}</Text>
+                            <Text style={[styles.tileSmallSub, { color: '#D9D1C1' }]} numberOfLines={1}>
+                                {dues.length} {dues.length === 1 ? 'debit' : 'debits'} in 14 days
+                            </Text>
+                        </TouchableOpacity>
                     </View>
                 </Rise>
 
-                {/* Bento */}
-                <View style={styles.bento}>
+                {/* Three tiles: review, streak, spent today */}
+                <View style={styles.tiles}>
                     <Rise skip={!firstVisit} index={2} style={{ flex: 1 }}>
                         <TouchableOpacity
-                            style={styles.reviewTile}
+                            style={[styles.tile, { backgroundColor: CATEGORY_PALETTE.dining.bg }]}
                             onPress={openNotifyCenter}
                             activeOpacity={0.85}
                             accessibilityRole="button"
                             accessibilityLabel={pending ? `Review, ${pending} waiting` : 'Review inbox, all clear'}
                         >
+                            <View style={styles.tileIcon}><Icon name="move-to-inbox" size={18} color={CATEGORY_PALETTE.dining.fg} /></View>
                             <View>
-                                <Text style={[styles.tileOver, { color: CATEGORY_PALETTE.dining.fg }]}>REVIEW</Text>
                                 <Animated.View key={pending} entering={popIn()}>
-                                    <Text style={styles.reviewValue}>{pending ? `${pending} waiting` : 'All clear'}</Text>
+                                    <Text style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>{pending ? `${pending} waiting` : 'All clear'}</Text>
                                 </Animated.View>
-                                {pending > 0 && <Text style={[styles.reviewAmount]}>{formatAmount(pendingAmount)}</Text>}
+                                <Text style={[styles.tileLabel, { color: CATEGORY_PALETTE.dining.fg }]}>{pending ? 'to review' : 'nothing to review'}</Text>
                             </View>
-                            <View style={styles.miniDeck} importantForAccessibility="no-hide-descendants">
-                                <View style={styles.miniDeckBack} />
-                                <View style={styles.miniDeckTop}>
-                                    <View style={styles.miniDeckIcon} />
-                                    <View style={styles.miniDeckLine} />
-                                </View>
-                            </View>
-                            <View style={styles.reviewGo}><Icon name="arrow-forward" size={18} color={COLORS.onNight} /></View>
                         </TouchableOpacity>
                     </Rise>
-                    <View style={styles.bentoCol}>
-                        <Rise skip={!firstVisit} index={3}>
-                            <View style={[styles.smallTile, { backgroundColor: CATEGORY_PALETTE.fun.bg }]}>
-                                <View style={styles.smallIcon}><Icon name="local-fire-department" size={20} color={CATEGORY_PALETTE.fun.fg} /></View>
-                                <View>
-                                    <Text style={styles.smallValue}>{prefs.streak.count} {prefs.streak.count === 1 ? 'day' : 'days'}</Text>
-                                    <Text style={[styles.smallLabel, { color: CATEGORY_PALETTE.fun.fg }]}>review streak</Text>
-                                </View>
+                    <Rise skip={!firstVisit} index={3} style={{ flex: 1 }}>
+                        <View style={[styles.tile, { backgroundColor: CATEGORY_PALETTE.fun.bg }]}>
+                            <View style={styles.tileIcon}><Icon name="local-fire-department" size={18} color={CATEGORY_PALETTE.fun.fg} /></View>
+                            <View>
+                                <Text style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>{prefs.streak.count} {prefs.streak.count === 1 ? 'day' : 'days'}</Text>
+                                <Text style={[styles.tileLabel, { color: CATEGORY_PALETTE.fun.fg }]}>review streak</Text>
                             </View>
-                        </Rise>
-                        <Rise skip={!firstVisit} index={3}>
-                            <View style={[styles.smallTile, { backgroundColor: CATEGORY_PALETTE.bills.bg }]}>
-                                <View style={styles.smallIcon}><Icon name="schedule" size={20} color={CATEGORY_PALETTE.bills.fg} /></View>
-                                <View style={{ flexShrink: 1 }}>
-                                    <Text style={styles.smallValue} numberOfLines={1} adjustsFontSizeToFit>{formatAmount(todaySpent)}</Text>
-                                    <Text style={[styles.smallLabel, { color: CATEGORY_PALETTE.bills.fg }]}>spent today</Text>
-                                </View>
+                        </View>
+                    </Rise>
+                    <Rise skip={!firstVisit} index={3} style={{ flex: 1 }}>
+                        <View style={[styles.tile, { backgroundColor: CATEGORY_PALETTE.bills.bg }]}>
+                            <View style={styles.tileIcon}><Icon name="schedule" size={18} color={CATEGORY_PALETTE.bills.fg} /></View>
+                            <View>
+                                <Text style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>{formatAmount(todaySpent)}</Text>
+                                <Text style={[styles.tileLabel, { color: CATEGORY_PALETTE.bills.fg }]}>spent today</Text>
                             </View>
-                        </Rise>
-                    </View>
+                        </View>
+                    </Rise>
                 </View>
 
-                {/* This week */}
+                {/* This week: a bar per day against the daily limit */}
                 <Rise skip={!firstVisit} index={4} style={styles.weekCard}>
                     <View style={styles.weekHead}>
                         <View>
@@ -268,33 +297,48 @@ export function DashboardScreen() {
                                 <Text style={styles.weekOf}> of {formatAmount(weekBudget)}</Text>
                             </Text>
                         </View>
-                        <Text style={[styles.pace, overBy > 0 && { color: COLORS.error }]}>
-                            {overBy > 0 ? `Over limit by ${formatAmount(overBy)}` : `On pace · ${formatAmount(Math.round(perDayLeft))}/day left`}
-                        </Text>
+                        <View style={[styles.paceChip, overBy > 0 && { backgroundColor: CATEGORY_PALETTE.shopping.bg }]}>
+                            <View style={[styles.paceDot, overBy > 0 && { backgroundColor: COLORS.error }]} />
+                            <Text style={[styles.paceText, overBy > 0 && { color: CATEGORY_PALETTE.shopping.fg }]}>{overBy > 0 ? 'Over limit' : 'On pace'}</Text>
+                        </View>
                     </View>
-                    <View style={styles.bars} accessibilityLabel="Daily spending this week by category">
-                        {week.map((d, i) => (
-                            <Animated.View key={i} entering={firstVisit ? growY(i) : undefined} style={styles.barCol}>
-                                {d.total === 0 ? (
-                                    <View style={[styles.barPart, { height: 4, backgroundColor: COLORS.surfaceSunk }]} />
-                                ) : d.isToday ? (
-                                    <View style={[styles.barPart, { height: Math.max(8, (d.total / weekMax) * 64), backgroundColor: COLORS.night }]} />
-                                ) : (
-                                    d.parts.map(([cat, amt]) => (
-                                        <View
-                                            key={cat}
-                                            style={[styles.barPart, { height: Math.max(6, (amt / weekMax) * 64), backgroundColor: getCategoryColors(cat).bg }]}
-                                        />
-                                    ))
-                                )}
-                            </Animated.View>
-                        ))}
+                    <View
+                        style={styles.bars}
+                        accessible
+                        accessibilityLabel={`Daily spend this week against a ${formatAmount(dailyLimit)} a day limit. ${daysOver} ${daysOver === 1 ? 'day' : 'days'} over.`}
+                    >
+                        <View style={[styles.limitLine, { bottom: (dailyLimit / weekMax) * BAR_H }]} pointerEvents="none" />
+                        <Text style={[styles.limitLabel, { bottom: (dailyLimit / weekMax) * BAR_H + 4 }]}>{formatAmount(dailyLimit)}/day</Text>
+                        {week.map((d, i) => {
+                            const over = d.total > dailyLimit;
+                            const showTag = d.isToday || (over && d.total === Math.max(...week.map((w) => w.total)));
+                            const h = d.total === 0 ? 4 : Math.max(8, (d.total / weekMax) * BAR_H);
+                            return (
+                                <Animated.View key={i} entering={firstVisit ? growY(i) : undefined} style={styles.barCol}>
+                                    {showTag && d.total > 0 && (
+                                        <View style={styles.barTag}><Text style={styles.barTagText}>{formatAmount(d.total)}</Text></View>
+                                    )}
+                                    <View
+                                        style={[
+                                            styles.barPart,
+                                            {
+                                                height: h,
+                                                backgroundColor: d.total === 0 ? COLORS.surfaceSunk : d.isToday ? COLORS.night : over ? '#FF7A3D' : CATEGORY_PALETTE.groceries.bg,
+                                            },
+                                        ]}
+                                    />
+                                </Animated.View>
+                            );
+                        })}
                     </View>
                     <View style={styles.days}>
                         {week.map((d, i) => (
                             <Text key={i} style={[styles.day, d.isToday && { color: COLORS.text }]}>{d.label}</Text>
                         ))}
                     </View>
+                    <Text style={styles.weekFoot}>
+                        {daysOver} {daysOver === 1 ? 'day' : 'days'} over · {formatAmount(Math.abs(weekLeft))} {weekLeft >= 0 ? 'under budget' : 'over budget'}
+                    </Text>
                 </Rise>
 
                 {problems.smsOff && (
@@ -388,89 +432,48 @@ const styles = StyleSheet.create({
     greeting: { fontSize: 14, fontWeight: '600', color: COLORS.textSecondary },
     name: { fontSize: 26, fontWeight: '800', letterSpacing: -0.5, color: COLORS.text },
 
-    hero: { backgroundColor: COLORS.brand, borderRadius: 34, paddingTop: 20, paddingHorizontal: 20, paddingBottom: 16, overflow: 'hidden' },
-    heroNight: {
-        position: 'absolute',
-        right: -22,
-        top: -22,
-        width: 110,
-        height: 110,
-        borderRadius: 55,
-        backgroundColor: COLORS.night,
-        justifyContent: 'flex-end',
-        paddingLeft: 30,
-        paddingBottom: 24,
-    },
-    heroRupee: { fontSize: 34, fontWeight: '800', color: COLORS.brand },
-    heroDot: {
-        position: 'absolute',
-        right: 58,
-        top: 58,
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#FF7A3D',
-        borderWidth: 4,
-        borderColor: COLORS.brand,
-    },
-    heroTop: { flexDirection: 'row', alignItems: 'center' },
+    hero: { backgroundColor: COLORS.brand, borderRadius: 34, paddingTop: 18, paddingHorizontal: 18, paddingBottom: 16, gap: 14, overflow: 'hidden' },
+    heroBlob: { position: 'absolute', right: -46, top: -46, width: 150, height: 150, borderRadius: 75, backgroundColor: '#B8D75A' },
+    heroTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     heroLabel: { fontSize: 14, fontWeight: '700', color: CATEGORY_PALETTE.groceries.fg },
-    heroValue: { fontSize: 44, lineHeight: 50, fontWeight: '800', letterSpacing: -1.5, color: COLORS.onBrand, marginTop: 2 },
-    heroBottom: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 6, minHeight: 44 },
-    heroChip: { backgroundColor: COLORS.surface, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 12 },
-    heroChipText: { fontSize: 13, fontWeight: '800', color: COLORS.onBrand },
+    heroValue: { fontSize: 40, lineHeight: 46, fontWeight: '800', letterSpacing: -1.5, color: COLORS.onBrand, marginTop: 2 },
+    heroDelta: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
+    heroDeltaIcon: { width: 20, height: 20, borderRadius: 10, backgroundColor: COLORS.night, alignItems: 'center', justifyContent: 'center' },
+    heroDeltaText: { fontSize: 13, fontWeight: '800', color: CATEGORY_PALETTE.groceries.fg },
+    heroEye: { width: 44, height: 44, borderRadius: 22, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
+    accRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, paddingLeft: 7, paddingRight: 10, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.5)' },
+    badges: { flexDirection: 'row' },
+    badge: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: COLORS.brand, alignItems: 'center', justifyContent: 'center' },
+    badgeText: { fontSize: 12, fontWeight: '800', color: COLORS.text },
+    accCount: { flex: 1, fontSize: 15, fontWeight: '800', color: COLORS.text },
+    lowChip: { backgroundColor: CATEGORY_PALETTE.shopping.bg, borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10 },
+    lowText: { fontSize: 12, fontWeight: '800', color: CATEGORY_PALETTE.shopping.fg },
+    heroGrid: { flexDirection: 'row', gap: 8 },
+    owedTile: { flex: 1, backgroundColor: COLORS.surface, borderRadius: 20, paddingVertical: 10, paddingHorizontal: 12, gap: 2 },
+    freeTile: { flex: 1, backgroundColor: COLORS.night, borderRadius: 20, paddingVertical: 10, paddingHorizontal: 12, gap: 2 },
+    tileSmallOver: { fontSize: 12, fontWeight: '800', color: COLORS.textSecondary },
+    tileSmallValue: { fontSize: 20, lineHeight: 24, fontWeight: '800', color: COLORS.text },
+    tileSmallSub: { fontSize: 12, fontWeight: '800' },
 
-    bento: { flexDirection: 'row', gap: 10 },
-    bentoCol: { flex: 1, gap: 10 },
-    reviewTile: {
-        height: 176,
-        borderRadius: 30,
-        padding: SPACING.lg,
-        backgroundColor: CATEGORY_PALETTE.dining.bg,
-        justifyContent: 'space-between',
-        overflow: 'hidden',
-    },
-    tileOver: { fontSize: 13, fontWeight: '800', letterSpacing: 0.4 },
-    reviewValue: { fontSize: 30, lineHeight: 32, fontWeight: '800', color: COLORS.text, marginTop: 2 },
-    miniDeck: { height: 56 },
-    miniDeckBack: { position: 'absolute', left: 14, right: 22, top: 0, height: 40, borderRadius: 14, backgroundColor: '#FFBE98', transform: [{ rotate: '-4deg' }] },
-    miniDeckTop: {
-        position: 'absolute',
-        left: 0,
-        right: 30,
-        top: 10,
-        height: 44,
-        borderRadius: 14,
-        backgroundColor: COLORS.surface,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 8,
-        paddingHorizontal: 8,
-    },
-    miniDeckIcon: { width: 28, height: 28, borderRadius: 10, backgroundColor: CATEGORY_PALETTE.groceries.bg },
-    miniDeckLine: { width: 36, height: 8, borderRadius: 4, backgroundColor: COLORS.surfaceSunk },
-    reviewGo: {
-        position: 'absolute',
-        right: 12,
-        bottom: 12,
-        width: 42,
-        height: 42,
-        borderRadius: 21,
-        backgroundColor: COLORS.night,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    smallTile: { height: 83, borderRadius: 26, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
-    smallIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
-    smallValue: { fontSize: 22, lineHeight: 24, fontWeight: '800', color: COLORS.text },
-    smallLabel: { fontSize: 12, fontWeight: '700', marginTop: 2 },
+    tiles: { flexDirection: 'row', gap: 8 },
+    tile: { height: 104, borderRadius: 24, padding: 12, justifyContent: 'space-between' },
+    tileIcon: { width: 32, height: 32, borderRadius: 16, backgroundColor: COLORS.surface, alignItems: 'center', justifyContent: 'center' },
+    tileValue: { fontSize: 18, lineHeight: 21, fontWeight: '800', color: COLORS.text },
+    tileLabel: { fontSize: 12, fontWeight: '700', marginTop: 2 },
 
     weekCard: { backgroundColor: COLORS.surface, borderRadius: 30, paddingVertical: SPACING.lg, paddingHorizontal: 18, gap: 10, ...SHADOWS.md },
     weekHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: SPACING.sm },
     weekTitle: { fontSize: 22, fontWeight: '800', color: COLORS.text },
-    pace: { fontSize: 13, fontWeight: '800', color: COLORS.primary, flexShrink: 1, textAlign: 'right' },
-    bars: { flexDirection: 'row', gap: 8, alignItems: 'flex-end', height: 72 },
-    barCol: { flex: 1, gap: 3, justifyContent: 'flex-end', transformOrigin: 'bottom' },
+    paceChip: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: CATEGORY_PALETTE.groceries.bg, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 10 },
+    paceDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: CATEGORY_PALETTE.groceries.fg },
+    paceText: { fontSize: 12, fontWeight: '800', color: CATEGORY_PALETTE.groceries.fg },
+    bars: { flexDirection: 'row', gap: 6, alignItems: 'flex-end', height: BAR_H, marginTop: 18 },
+    barCol: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', transformOrigin: 'bottom' },
+    barTag: { backgroundColor: COLORS.night, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2, marginBottom: 4 },
+    barTagText: { fontSize: 11, fontWeight: '800', color: COLORS.onNight },
+    limitLine: { position: 'absolute', left: 0, right: 0, borderTopWidth: 2, borderStyle: 'dashed', borderColor: '#BDB4A3' },
+    limitLabel: { position: 'absolute', right: 0, fontSize: 12, fontWeight: '800', color: COLORS.textSecondary, backgroundColor: COLORS.surface, paddingHorizontal: 2 },
+    weekFoot: { fontSize: 13, fontWeight: '700', color: COLORS.textSecondary },
     barPart: { borderRadius: 6 },
     days: { flexDirection: 'row', gap: 8 },
     day: { flex: 1, textAlign: 'center', fontSize: 12, fontWeight: '700', color: COLORS.textSecondary },

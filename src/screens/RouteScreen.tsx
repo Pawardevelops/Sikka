@@ -8,6 +8,7 @@ import { SyncResultScreen } from './v3/SyncResultScreen';
 import { TeachMessageScreen } from './v3/TeachMessageScreen';
 import { VoiceNoteScreen } from './v3/VoiceNoteScreen';
 import { PaymentStoryScreen } from './v3/PaymentStoryScreen';
+import { JustPaidScreen } from './v3/JustPaidScreen';
 import { ModelPickScreen } from './onboarding/ModelPickScreen';
 import { CaptureSettingsScreen, VoiceSettingsScreen, BackupScreen } from './v3/SettingsScreens';
 import { RecapScreen } from './v3/RecapScreen';
@@ -24,6 +25,8 @@ export function RouteScreen({ route }: { route: Route }): React.ReactElement | n
             return <TeachMessageScreen messageId={route.messageId} />;
         case 'voiceNote':
             return <VoiceNoteScreen txId={route.txId} approve={route.approve} />;
+        case 'justPaid':
+            return <JustPaidScreen txId={route.txId} />;
         case 'paymentStory':
             return <PaymentStoryScreen txId={route.txId} />;
         case 'modelPick':
