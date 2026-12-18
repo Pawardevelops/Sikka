@@ -5,7 +5,8 @@
  *     1. keep the raw message
  *     2. known bank format?  → patterns read it → saved for review
  *     3. otherwise it waits; when the app is next opened `processQueuedSms`
- *        hands bank-looking messages to the user's downloaded model, if any.
+ *        hands bank-looking messages to the user's downloaded model, if any,
+ *        and alerts for payments from the last day like step 2 does.
  *
  * Models never run in the headless task: loading hundreds of MB while the app
  * is closed is slow and Android may kill it midway.
@@ -36,6 +37,8 @@ export type { IncomingSms } from './types';
 
 const CURSOR_KEY = 'sikka.smsModel.cursor';
 const LOOKBACK_MS = 30 * 86_400_000;
+/** Payments the model reads get the same alert as pattern ones, if the SMS is this recent. */
+const ALERT_WITHIN_MS = 86_400_000;
 
 /** Headless JS task fed by the native SmsReceiver. Runs even when the app is closed. */
 export async function smsHandler({ sender, body, timestamp }: IncomingSms) {
@@ -102,7 +105,14 @@ async function run(ownerName?: string, fromMs?: number, untilMs?: number): Promi
                 const out = await parseWithModel(model, { body: text, sender: msg.sender, ownerName });
                 if (out && out !== 'skip') {
                     const saved = await saveCapturedTransaction(out, msg.sender, msg.timestamp, text);
-                    if (isNew(saved)) captured++;
+                    if (isNew(saved)) {
+                        captured++;
+                        // Same after-payment alert as known bank formats (quiet rules apply inside).
+                        // Not for inbox scans (an explicit window) or old SMS, so a backlog doesn't flood alerts.
+                        if (fromMs === undefined && msg.timestamp > Date.now() - ALERT_WITHIN_MS) {
+                            await notifyCaptured(saved).catch(() => undefined);
+                        }
+                    }
                 }
             } catch (e) {
                 console.warn('[Sikka] Model could not read SMS:', e);
