@@ -37,6 +37,18 @@ interface SecurityContextType {
 
 const SecurityContext = createContext<SecurityContextType | undefined>(undefined);
 
+/**
+ * Sikka's own system pop-ups (microphone permission, the speech recogniser,
+ * Android settings, Google sign-in, the share sheet) send the app to the
+ * background for a moment. That isn't leaving, so it must not lock the app.
+ * Call this right before opening one.
+ */
+let systemDialogUntil = 0;
+export function allowSystemDialog(ms = 60_000) {
+    systemDialogUntil = Date.now() + ms;
+}
+const systemDialogOpen = () => Date.now() < systemDialogUntil;
+
 export function SecurityProvider({ children }: { children: React.ReactNode }) {
     const [biometricEnabled, setBiometricEnabledState] = useState(false);
     const [hasBiometricHardware, setHasBiometricHardware] = useState(false);
@@ -48,7 +60,7 @@ export function SecurityProvider({ children }: { children: React.ReactNode }) {
     useEffect(() => {
         let leftAt = 0;
         const sub = AppState.addEventListener('change', async (state) => {
-            if (state === 'background') leftAt = Date.now();
+            if (state === 'background') leftAt = systemDialogOpen() ? 0 : Date.now();
             if (state === 'active' && leftAt && biometricEnabled) {
                 const { lockAfter } = await getPrefs();
                 if (Date.now() - leftAt >= lockAfter * 1000) setIsAuthenticated(false);

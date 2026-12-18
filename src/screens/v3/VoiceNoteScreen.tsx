@@ -18,6 +18,7 @@ import { usePrefs } from '../../context/PrefsContext';
 import { TransactionCategory, TransactionItem } from '../../types';
 import { speech, VOICE_LOCALE, voiceModelState, categoryFromWords, tagsFromNote, itemsFromNote } from '../../services/voice';
 import { PulseHalo } from '../../motion';
+import { allowSystemDialog } from '../../context/SecurityContext';
 import { Frame } from './Frame';
 
 /** Longest note, in seconds. */
@@ -146,6 +147,9 @@ export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boo
         }
         setError(null);
         const r = m.ExpoSpeechRecognitionModule;
+        // The mic permission prompt and Android's speech engine briefly background
+        // the app; that must not trigger the fingerprint lock.
+        allowSystemDialog();
         const perm = await r.requestPermissionsAsync();
         if (!perm.granted) {
             setError('Allow the microphone to speak a note. Or type it.');

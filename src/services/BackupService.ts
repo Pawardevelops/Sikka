@@ -3,6 +3,7 @@ import * as Sharing from 'expo-sharing';
 import CryptoJS from 'crypto-js';
 import { GoogleDriveService } from './GoogleDriveService';
 import database from '../database';
+import { allowSystemDialog } from '../context/SecurityContext';
 
 const BACKUP_FILE_NAME = 'sikka_backup.enc';
 const TEMP_FILE_PATH = `${cacheDirectory}sikka_backup.enc`;
@@ -159,6 +160,7 @@ export class BackupService {
             // 5. Check if sharing is available and share
             const isAvailable = await Sharing.isAvailableAsync();
             if (isAvailable) {
+                allowSystemDialog();
                 await Sharing.shareAsync(fileUri, {
                     mimeType: 'application/octet-stream',
                     dialogTitle: 'Export Backup',

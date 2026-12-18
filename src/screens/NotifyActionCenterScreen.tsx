@@ -38,6 +38,7 @@ import { usePrefs } from '../context/PrefsContext';
 import { useToast } from '../components/ui';
 import { unreadBankSms } from '../services/sms';
 import { ScanRangeSheet } from '../components/ScanRangeSheet';
+import { allowSystemDialog } from '../context/SecurityContext';
 
 
 const SWIPE_OUT = 120;
@@ -79,6 +80,7 @@ export default function NotifyActionCenterScreen() {
     }, []);
 
     const requestSms = async () => {
+        allowSystemDialog();
         const result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECEIVE_SMS, {
             title: 'Let Sikka read bank SMS',
             message: 'Sikka reads payment SMS from your bank to log spends for you. Messages never leave your phone.',

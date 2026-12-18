@@ -5,6 +5,7 @@ import { useOnboarding } from '../context/OnboardingContext';
 import { scanInbox } from '../services/sms';
 import { useNavigation } from '../context/NavigationContext';
 import { usePrefs } from '../context/PrefsContext';
+import { allowSystemDialog } from '../context/SecurityContext';
 
 /**
  * "Check recent SMS": `start()` asks for SMS access and opens the range picker;
@@ -28,6 +29,7 @@ export function useInboxScan() {
         }
         const perm = PermissionsAndroid.PERMISSIONS.READ_SMS;
         if (!(await PermissionsAndroid.check(perm))) {
+            allowSystemDialog();
             const result = await PermissionsAndroid.request(perm, {
                 title: 'Check your SMS',
                 message: 'Sikka reads bank SMS on your phone to add payments it missed. Nothing leaves your phone.',
