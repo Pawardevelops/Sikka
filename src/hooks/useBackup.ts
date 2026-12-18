@@ -9,6 +9,7 @@ import { Q } from '@nozbe/watermelondb';
 import { ModalAction, ModalType } from '../components/CustomModal';
 import type { IconName } from '../components/Icon';
 import { recordBackupFailure, clearBackupFailure } from '../services/problems';
+import { allowSystemDialog } from '../context/SecurityContext';
 
 
 /**
@@ -62,6 +63,7 @@ export function useBackup(options?: UseBackupOptions) {
         if (enabled) {
             try {
                 setIsSyncing(true);
+                allowSystemDialog();
                 const userInfo = await GoogleDriveService.signIn();
                 if (userInfo) {
                     setUser(userInfo);

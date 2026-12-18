@@ -17,6 +17,7 @@ import { usePrefs, AiMode } from '../../context/PrefsContext';
 import { COLORS, SPACING, SHADOWS, CATEGORY_PALETTE, SIKKA } from '../../constants/theme';
 import { Button, IconButton, StepDots } from '../../components/ui';
 import { askNotificationPermission } from '../../services/notify';
+import { allowSystemDialog } from '../../context/SecurityContext';
 
 export function AutoCaptureScreen() {
     const insets = useSafeAreaInsets();
@@ -54,7 +55,8 @@ export function AutoCaptureScreen() {
         setAsking(true);
         try {
             if (Platform.OS === 'android') {
-                const result = await PermissionsAndroid.requestMultiple([
+                allowSystemDialog();
+        const result = await PermissionsAndroid.requestMultiple([
                     PermissionsAndroid.PERMISSIONS.RECEIVE_SMS,
                     PermissionsAndroid.PERMISSIONS.READ_SMS,
                 ]);

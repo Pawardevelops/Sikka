@@ -23,6 +23,7 @@ import { voiceModelState, downloadVoiceModel, VoiceModelState, VOICE_MODEL_MB } 
 import { TransactionCategory } from '../../types';
 import { getBackupFailure, getBackupFrequency, setBackupFrequency, BackupFrequency } from '../../services/problems';
 import { Frame, frameStyles } from './Frame';
+import { allowSystemDialog } from '../../context/SecurityContext';
 
 // ─── Auto-capture settings ────────────────────────────────────────────
 export function CaptureSettingsScreen() {
@@ -47,7 +48,8 @@ export function CaptureSettingsScreen() {
             return;
         }
         if (Platform.OS === 'android') {
-            const r = await PermissionsAndroid.requestMultiple([PermissionsAndroid.PERMISSIONS.RECEIVE_SMS, PermissionsAndroid.PERMISSIONS.READ_SMS]);
+            allowSystemDialog();
+        const r = await PermissionsAndroid.requestMultiple([PermissionsAndroid.PERMISSIONS.RECEIVE_SMS, PermissionsAndroid.PERMISSIONS.READ_SMS]);
             if (Object.values(r).some((x) => x === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN)) Linking.openSettings();
             if (!Object.values(r).every((x) => x === PermissionsAndroid.RESULTS.GRANTED)) return;
         }

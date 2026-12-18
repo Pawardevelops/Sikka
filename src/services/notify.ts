@@ -13,6 +13,7 @@
 import { Platform } from 'react-native';
 import { topCategoryFor, type Captured } from './sms/store';
 import { getPrefs, Prefs } from '../context/PrefsContext';
+import { allowSystemDialog } from '../context/SecurityContext';
 
 type NotificationsModule = typeof import('expo-notifications');
 
@@ -76,6 +77,7 @@ export async function askNotificationPermission(): Promise<boolean> {
     if (!n) return false;
     const current = await n.getPermissionsAsync();
     if (current.granted) return true;
+    allowSystemDialog();
     const asked = await n.requestPermissionsAsync();
     return asked.granted;
 }

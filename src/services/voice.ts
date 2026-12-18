@@ -4,6 +4,7 @@
  * The ~150 MB language pack is fetched by Android itself; Sikka only asks for it.
  */
 import { Platform } from 'react-native';
+import { allowSystemDialog } from '../context/SecurityContext';
 
 type Mod = typeof import('expo-speech-recognition');
 let mod: Mod | null | undefined;
@@ -40,6 +41,7 @@ export async function downloadVoiceModel(): Promise<'done' | 'dialog' | 'cancell
     const m = speech();
     if (!m || Platform.OS !== 'android') return 'unsupported';
     try {
+        allowSystemDialog();
         const r = await m.ExpoSpeechRecognitionModule.androidTriggerOfflineModelDownload({ locale: VOICE_LOCALE });
         return r.status === 'download_success' ? 'done' : r.status === 'opened_dialog' ? 'dialog' : 'cancelled';
     } catch {

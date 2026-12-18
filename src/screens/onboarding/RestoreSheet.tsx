@@ -13,6 +13,7 @@ import { GoogleDriveService } from '../../services/GoogleDriveService';
 import { BackupService } from '../../services/BackupService';
 import { useAppLifecycle } from '../../context/AppLifecycleContext';
 import { driveErrorMessage } from '../../hooks/useBackup';
+import { allowSystemDialog } from '../../context/SecurityContext';
 
 type Phase = 'idle' | 'working' | 'none' | 'error';
 
@@ -24,6 +25,7 @@ export function RestoreSheet({ visible, onClose }: { visible: boolean; onClose: 
     const restore = async () => {
         setPhase('working');
         try {
+            allowSystemDialog();
             const user = await GoogleDriveService.signIn();
             if (!user) {
                 setPhase('idle');

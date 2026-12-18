@@ -19,6 +19,7 @@ import { onBackgroundDownload, startBackgroundDownload, DownloadState, getWifiOn
 import { unreadBankSms } from '../../services/sms';
 import { smsAccessState, getBackupFailure, BackupFailure, modelErrorReason } from '../../services/problems';
 import { Frame, frameStyles } from './Frame';
+import { allowSystemDialog } from '../../context/SecurityContext';
 
 function Why({ text }: { text: string }) {
     return (
@@ -101,7 +102,7 @@ export function ModelFailedScreen() {
                 {!running && (
                     <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
                         <Button label="Retry" icon="refresh" onPress={() => startBackgroundDownload(model)} style={{ flex: 1 }} />
-                        {storage && <Button label="Free up space" variant="soft" icon="open-in-new" onPress={() => Linking.openSettings()} style={{ flex: 1 }} />}
+                        {storage && <Button label="Free up space" variant="soft" icon="open-in-new" onPress={() => { allowSystemDialog(); Linking.openSettings(); }} style={{ flex: 1 }} />}
                     </View>
                 )}
             </View>
@@ -164,7 +165,7 @@ export function SmsOffScreen() {
             big
             bottom={
                 <View style={{ gap: SPACING.sm }}>
-                    <Button label="Open settings" icon="open-in-new" onPress={() => Linking.openSettings()} />
+                    <Button label="Open settings" icon="open-in-new" onPress={() => { allowSystemDialog(); Linking.openSettings(); }} />
                     <Button label="Not now" variant="outline" icon={null} onPress={closeScreen} />
                 </View>
             }
