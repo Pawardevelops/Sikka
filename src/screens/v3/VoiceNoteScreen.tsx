@@ -39,9 +39,9 @@ function withLeftover(items: Draft[], total: number, category: TransactionCatego
     return [...spoken, { key: old?.key ?? newKey(), name: 'Other', amount: rest, category: old?.category ?? category, leftover: true }];
 }
 
-export function VoiceNoteScreen({ txId }: { txId: string }) {
+export function VoiceNoteScreen({ txId, approve }: { txId: string; approve?: boolean }) {
     const { closeScreen } = useNavigation();
-    const { transactions, editTransaction } = useTransactions();
+    const { transactions, editTransaction, approveTransaction } = useTransactions();
     const { formatAmount } = useCurrency();
     const { prefs } = usePrefs();
     const toast = useToast();
@@ -222,7 +222,10 @@ export function VoiceNoteScreen({ txId }: { txId: string }) {
                 ...(category !== tx.category ? { category } : {}),
                 ...(mood !== tx.sentimentIds?.[0] ? { sentimentIds: mood ? [mood] : [] } : {}),
             });
-            toast.show({ message: keepItems && isSplit && !over ? `Split into ${items.length} items` : 'Saved as a note', icon: 'check' });
+            // From Review: the note was the last thing it needed.
+            if (approve && tx.status === 'pending') await approveTransaction(tx.id);
+            const what = keepItems && isSplit && !over ? `Split into ${items.length} items` : 'Saved as a note';
+            toast.show({ message: approve && tx.status === 'pending' ? `${what} · approved` : what, icon: 'check' });
             closeScreen();
         } finally {
             setSaving(false);

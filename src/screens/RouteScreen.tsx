@@ -23,7 +23,7 @@ export function RouteScreen({ route }: { route: Route }): React.ReactElement | n
         case 'teach':
             return <TeachMessageScreen messageId={route.messageId} />;
         case 'voiceNote':
-            return <VoiceNoteScreen txId={route.txId} />;
+            return <VoiceNoteScreen txId={route.txId} approve={route.approve} />;
         case 'paymentStory':
             return <PaymentStoryScreen txId={route.txId} />;
         case 'modelPick':
