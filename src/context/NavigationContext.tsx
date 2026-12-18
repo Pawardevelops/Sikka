@@ -30,6 +30,9 @@ export type Route =
     | { name: 'due' }
     | { name: 'issues' }
     | { name: 'planFound'; messageId: string }
+    | { name: 'modelFailed' }
+    | { name: 'smsOff' }
+    | { name: 'backupFailed' }
     | { name: 'help'; topic?: string };
 
 // ==================== NAVIGATION CONTEXT ====================

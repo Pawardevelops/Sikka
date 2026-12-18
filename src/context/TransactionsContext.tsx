@@ -4,7 +4,7 @@
  */
 
 import React, { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
-import { Transaction as TransactionType, TransactionCategory } from '../types';
+import { Transaction as TransactionType, TransactionCategory, TransactionItem } from '../types';
 import database from '../database';
 import Transaction from '../database/models/Transaction';
 import Category from '../database/models/Category';
@@ -91,7 +91,18 @@ async function mapTransaction(tx: Transaction): Promise<TransactionType> {
         planId: tx.planId ?? undefined,
         readBy: tx.readBy ?? undefined,
         tags: tx.tags ? tx.tags.split(' ').filter(Boolean) : [],
+        items: parseItems(tx.items),
     };
+}
+
+function parseItems(raw: string | null | undefined): TransactionItem[] | undefined {
+    if (!raw) return undefined;
+    try {
+        const v = JSON.parse(raw);
+        return Array.isArray(v) && v.length ? v : undefined;
+    } catch {
+        return undefined;
+    }
 }
 
 /** Balance change a transaction makes on its account (credit cards count owed money). */
@@ -287,6 +298,7 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
                     if (updates.ruleId !== undefined) rec.ruleId = updates.ruleId || null;
                     if (updates.autoFiled !== undefined) rec.autoFiled = updates.autoFiled;
                     if (updates.planId !== undefined) rec.planId = updates.planId || null;
+                    if (updates.items !== undefined) rec.items = updates.items.length ? JSON.stringify(updates.items) : null;
                     if (newCategoryRecord) rec.category.set(newCategoryRecord);
                     if (updates.accountId && updates.accountId !== oldAccountId) {
                         rec.account.set(newAccount);

@@ -7,6 +7,7 @@ import database from '../database';
 import User from '../database/models/User';
 import Setting from '../database/models/Setting';
 import { Q } from '@nozbe/watermelondb';
+import { recordBackupFailure, clearBackupFailure } from './problems';
 
 const BACKGROUND_BACKUP_TASK = 'BACKGROUND_BACKUP_TASK';
 
@@ -32,9 +33,13 @@ TaskManager.defineTask(BACKGROUND_BACKUP_TASK, async () => {
         // 3. Attempt Backup
         // We need to be signed in. GoogleSignin silently signs in if previously authorized.
         const currentUser = await GoogleDriveService.signIn(); // Try silent sign-in
-        if (!currentUser) return BackgroundFetch.BackgroundFetchResult.Failed;
+        if (!currentUser) {
+            await recordBackupFailure(new Error('No access token'));
+            return BackgroundFetch.BackgroundFetchResult.Failed;
+        }
 
         await BackupService.createBackup();
+        await clearBackupFailure();
 
         // Save success timestamp to Settings table
         await database.write(async () => {
@@ -56,6 +61,7 @@ TaskManager.defineTask(BACKGROUND_BACKUP_TASK, async () => {
         return BackgroundFetch.BackgroundFetchResult.NewData;
     } catch (error) {
         console.error('Background backup failed:', error);
+        await recordBackupFailure(error);
         return BackgroundFetch.BackgroundFetchResult.Failed;
     }
 });

@@ -28,6 +28,12 @@ export const TRANSACTION_V2: ColumnSchema[] = [
     { name: 'tags', type: 'string', isOptional: true },
 ];
 
+// ==================== v3 ====================
+/** Items a voice note split one payment into, as JSON: [{ name, amount, category }]. */
+export const TRANSACTION_V3: ColumnSchema[] = [
+    { name: 'items', type: 'string', isOptional: true },
+];
+
 /** Subscriptions grow into payment plans: SIPs, EMIs, insurance and other autopays. */
 export const PLAN_V2: ColumnSchema[] = [
     { name: 'kind', type: 'string', isOptional: true },          // sip | subscription | emi | insurance | autopay
@@ -63,7 +69,7 @@ export const SMS_RULES: TableSchemaSpec = {
 
 
 export const mySchema = appSchema({
-    version: 2,
+    version: 3,
     tables: [
         // ==================== CORE FINANCIALS ====================
         tableSchema({
@@ -129,6 +135,7 @@ export const mySchema = appSchema({
                 { name: 'category_id', type: 'string', isIndexed: true },
                 { name: 'is_deleted', type: 'boolean' },
                 ...TRANSACTION_V2,
+                ...TRANSACTION_V3,
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ],

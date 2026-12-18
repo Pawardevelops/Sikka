@@ -7,8 +7,8 @@
  * on-pace line · today's payments.
  */
 
-import React, { useMemo } from 'react';
-import { StyleSheet, View, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useEffect, useMemo, useState } from 'react';
+import { StyleSheet, View, ScrollView, TouchableOpacity, AppState } from 'react-native';
 import Svg, { Polyline, Circle } from 'react-native-svg';
 import Animated from 'react-native-reanimated';
 import { Rise, growY, popIn, useFirstVisit } from '../motion';
@@ -26,6 +26,40 @@ import { Icon } from '../components/Icon';
 import { Sikku, IconButton } from '../components/ui';
 import { TransactionRow } from '../components/TransactionRow';
 import { Transaction } from '../types';
+import { smsAccessState, getBackupFailure } from '../services/problems';
+import { onBackgroundDownload } from '../services/sms/modelManager';
+import type { IconName } from '../components/Icon';
+
+/** Something stopped and needs one tap to fix (canvas "52-54"). */
+function useProblems() {
+    const [smsOff, setSmsOff] = useState(false);
+    const [backupFails, setBackupFails] = useState(0);
+    const [modelFailed, setModelFailed] = useState(false);
+    useEffect(() => {
+        const check = () => {
+            smsAccessState().then((s) => setSmsOff(s === 'off'));
+            getBackupFailure().then((f) => setBackupFails(f?.count ?? 0));
+        };
+        check();
+        const sub = AppState.addEventListener('change', (st) => { if (st === 'active') check(); });
+        const off = onBackgroundDownload((s) => setModelFailed(s?.status === 'failed'));
+        return () => { sub.remove(); off(); };
+    }, []);
+    return { smsOff, backupFails, modelFailed };
+}
+
+function ProblemBanner({ icon, title, body, onPress }: { icon: IconName; title: string; body: string; onPress: () => void }) {
+    return (
+        <TouchableOpacity style={[styles.nudge, { backgroundColor: CATEGORY_PALETTE.dining.bg }]} onPress={onPress} accessibilityRole="button" activeOpacity={0.85}>
+            <View style={styles.nudgeIcon}><Icon name={icon} size={22} color={CATEGORY_PALETTE.dining.fg} /></View>
+            <View style={{ flex: 1 }}>
+                <Text style={styles.nudgeTitle}>{title}</Text>
+                <Text style={styles.nudgeBody}>{body}</Text>
+            </View>
+            <Icon name="chevron-right" size={22} color={COLORS.text} />
+        </TouchableOpacity>
+    );
+}
 
 const DAY = 86400000;
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
@@ -106,6 +140,7 @@ export function DashboardScreen() {
     const showBackupNudge = daysSinceStart >= 7 && !onboardingData.autoBackupEnabled && !prefs.backupNudgeDismissedAt;
     // First days of a month: last month's recap is ready.
     const showRecap = now.getDate() <= 7 && live.some((t) => t.timestamp < monthStart);
+    const problems = useProblems();
 
     // ── This week: 7 days ending today, stacked by category ──
     const week = useMemo(() => {
@@ -262,6 +297,21 @@ export function DashboardScreen() {
                     </View>
                 </Rise>
 
+                {problems.smsOff && (
+                    <Rise skip={!firstVisit} index={5}>
+                        <ProblemBanner icon="sms-failed" title="Sikka can't read bank SMS right now" body="New payments aren't caught. Tap to turn it back on." onPress={() => openScreen({ name: 'smsOff' })} />
+                    </Rise>
+                )}
+                {problems.modelFailed && (
+                    <Rise skip={!firstVisit} index={5}>
+                        <ProblemBanner icon="error-outline" title="The AI model didn't download" body="Known banks still work. Tap to retry." onPress={() => openScreen({ name: 'modelFailed' })} />
+                    </Rise>
+                )}
+                {problems.backupFails >= 3 && (
+                    <Rise skip={!firstVisit} index={5}>
+                        <ProblemBanner icon="cloud-off" title={`Backup didn't finish ${problems.backupFails} times in a row`} body="Your last good backup is safe. Tap to fix it." onPress={() => openScreen({ name: 'backupFailed' })} />
+                    </Rise>
+                )}
                 {showBackupNudge && (
                     <Rise skip={!firstVisit} index={5}>
                         <TouchableOpacity style={styles.nudge} onPress={() => openScreen({ name: 'backup' })} accessibilityRole="button" activeOpacity={0.85}>

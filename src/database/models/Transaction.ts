@@ -30,6 +30,8 @@ export default class Transaction extends Model {
     @field('plan_id') planId!: string | null;
     @field('read_by') readBy!: string | null;
     @text('tags') tags!: string | null;
+    /** JSON list of split items, see TransactionItem. */
+    @text('items') items!: string | null;
 
     @relation('accounts', 'account_id') account!: Relation<Account>;
     @relation('categories', 'category_id') category!: Relation<Category>;
