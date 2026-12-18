@@ -12,6 +12,7 @@ import { COLORS, SPACING, CATEGORY_PALETTE } from '../../constants/theme';
 import { GoogleDriveService } from '../../services/GoogleDriveService';
 import { BackupService } from '../../services/BackupService';
 import { useAppLifecycle } from '../../context/AppLifecycleContext';
+import { driveErrorMessage } from '../../hooks/useBackup';
 
 type Phase = 'idle' | 'working' | 'none' | 'error';
 
@@ -37,7 +38,7 @@ export function RestoreSheet({ visible, onClose }: { visible: boolean; onClose: 
             onClose();
             resetApp();
         } catch (e: any) {
-            setError(e?.message || 'Could not restore.');
+            setError(driveErrorMessage(e, 'Could not restore. Please try again.'));
             setPhase('error');
         }
     };

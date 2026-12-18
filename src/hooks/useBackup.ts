@@ -2,11 +2,27 @@ import { useState, useEffect } from 'react';
 import { GoogleDriveService } from '../services/GoogleDriveService';
 import { BackupService } from '../services/BackupService';
 import { useOnboarding } from '../context/OnboardingContext';
+import { useAppLifecycle } from '../context/AppLifecycleContext';
 import database from '../database';
 import Setting from '../database/models/Setting';
 import { Q } from '@nozbe/watermelondb';
 import { ModalAction, ModalType } from '../components/CustomModal';
 import type { IconName } from '../components/Icon';
+
+
+/**
+ * Turns a Drive or backup error into words a user can act on.
+ * Raw API errors ("Google Drive API Error (List): 401 ...") mean nothing to them.
+ */
+export function driveErrorMessage(error: any, fallback: string): string {
+    const msg = String(error?.message ?? '');
+    if (/network request failed|network error|timed? ?out/i.test(msg)) return 'No internet connection. Check it and try again.';
+    if (msg === 'No access token' || /\b401\b/.test(msg)) return 'Google Drive sign-in has expired. Sign in again and try once more.';
+    if (/\b403\b/.test(msg)) return 'Google Drive refused access. Sign in again and allow Drive access.';
+    if (msg === 'No backup found') return 'No Sikka backup was found in this Google Drive.';
+    if (msg === 'Decryption failed') return 'This backup could not be opened. It may belong to another Google account.';
+    return fallback;
+}
 
 export interface UseBackupOptions {
     showModal?: (title: string, message: string, actions: ModalAction[], type?: ModalType, icon?: IconName) => void;
@@ -15,6 +31,7 @@ export interface UseBackupOptions {
 export function useBackup(options?: UseBackupOptions) {
     const { showModal } = options || {};
     const { data, updateData } = useOnboarding();
+    const { resetApp } = useAppLifecycle();
     const [isSyncing, setIsSyncing] = useState(false);
     const [lastBackup, setLastBackup] = useState<string | null>(null);
     const [user, setUser] = useState<any>(null);
@@ -130,7 +147,7 @@ export function useBackup(options?: UseBackupOptions) {
             } catch (error: any) {
                 console.error('Manual backup error:', error);
                 if (showModal) {
-                    showModal('Backup Failed', error.message || 'Could not upload to Google Drive. Please check your internet connection.', [{ text: 'OK', style: 'primary', onPress: () => {} }], 'error');
+                    showModal('Backup Failed', driveErrorMessage(error, 'Could not upload to Google Drive. Please try again.'), [{ text: 'OK', style: 'primary', onPress: () => {} }], 'error');
                 }
             } finally {
                 setIsSyncing(false);
@@ -172,10 +189,11 @@ export function useBackup(options?: UseBackupOptions) {
                             try {
                                 setIsSyncing(true);
                                 await BackupService.restoreBackup();
-                                showModal('Success', 'Data restored successfully. Please restart the app to see changes.', [{ text: 'OK', style: 'primary', onPress: () => {} }], 'success');
+                                // Reload in place (remounts every screen on the restored database).
+                                showModal('Restored', 'Your data from Google Drive is back. Sikka will reload to show it.', [{ text: 'Reload now', style: 'primary', onPress: resetApp }], 'success');
                             } catch (error: any) {
                                 console.error('Restore error:', error);
-                                showModal('Restore Failed', error.message || 'Could not find or decrypt backup file.', [{ text: 'OK', style: 'primary', onPress: () => {} }], 'error');
+                                showModal('Restore Failed', driveErrorMessage(error, 'Could not restore the backup. Please try again.'), [{ text: 'OK', style: 'primary', onPress: () => {} }], 'error');
                             } finally {
                                 setIsSyncing(false);
                             }
