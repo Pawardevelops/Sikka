@@ -1,0 +1,100 @@
+{"merchant":"Airtel","total":299,"note":"mobile recharge 299","answer":{"items":[{"name":"Mobile Recharge","amount":299,"category":"utilities"}],"note":"mobile recharge","tags":[]}}
+{"merchant":"BSES","total":1840,"note":"bijli ka bill 1840","answer":{"items":[{"name":"Bijli Bill","amount":1840,"category":"utilities"}],"note":"electricity bill","tags":[]}}
+{"merchant":"Mr Gupta","total":15000,"note":"rent 15000","answer":{"items":[{"name":"Rent","amount":15000,"category":"utilities"}],"note":"rent","tags":[]}}
+{"merchant":"Jio","total":749,"note":"jio recharge 749 for papa ka number","answer":{"items":[{"name":"Jio Recharge","amount":749,"category":"utilities"}],"note":"Jio recharge for papa","tags":["papa"]}}
+{"merchant":"Mahanagar Gas","total":620,"note":"gas bill","answer":{"items":[{"name":"Gas Bill","amount":null,"category":"utilities"}],"note":"gas bill","tags":[]}}
+{"merchant":"ACT Fibernet","total":1180,"note":"broadband bill 1180 monthly","answer":{"items":[{"name":"Broadband Bill","amount":1180,"category":"utilities"}],"note":"monthly broadband bill","tags":[]}}
+{"merchant":"Delhi Jal Board","total":430,"note":"paani ka bill 430 aur late fee 50","answer":{"items":[{"name":"Paani Bill","amount":430,"category":"utilities"},{"name":"Late Fee","amount":50,"category":"utilities"}],"note":"water bill and late fee","tags":[]}}
+{"merchant":"Vi","total":479,"note":"vi prepaid 479 28 days","answer":{"items":[{"name":"Vi Prepaid","amount":479,"category":"utilities"}],"note":"Vi prepaid, 28 days","tags":[]}}
+{"merchant":"Tata Power","total":2650,"note":"light bill 2650 is baar zyada aaya AC ki wajah se","answer":{"items":[{"name":"Light Bill","amount":2650,"category":"utilities"}],"note":"electricity bill, high due to AC","tags":[]}}
+{"merchant":"Sharma Ji","total":12000,"note":"maintenance 2000 aur rent 10000","answer":{"items":[{"name":"Maintenance","amount":2000,"category":"utilities"},{"name":"Rent","amount":10000,"category":"utilities"}],"note":"maintenance and rent","tags":[]}}
+{"merchant":"Tata Play","total":550,"note":"dth recharge 550","answer":{"items":[{"name":"DTH Recharge","amount":550,"category":"utilities"}],"note":"DTH recharge","tags":[]}}
+{"merchant":"Netflix","total":649,"note":"netflix subscription 649","answer":{"items":[{"name":"Netflix Subscription","amount":649,"category":"entertainment"}],"note":"Netflix subscription","tags":[]}}
+{"merchant":"BESCOM","total":1120,"note":"current bill pay kiya 1120","answer":{"items":[{"name":"Current Bill","amount":1120,"category":"utilities"}],"note":"electricity bill","tags":[]}}
+{"merchant":"Indane Gas","total":903,"note":"gas cylinder 903","answer":{"items":[{"name":"Gas Cylinder","amount":903,"category":"utilities"}],"note":"gas cylinder","tags":[]}}
+{"merchant":"Airtel Postpaid","total":1199,"note":"postpaid bill for me and wife 1199","answer":{"items":[{"name":"Postpaid Bill","amount":1199,"category":"utilities"}],"note":"postpaid bill for me and wife","tags":["wife"]}}
+{"merchant":"Society Office","total":3000,"note":"society maintenance quarterly 3000","answer":{"items":[{"name":"Society Maintenance","amount":3000,"category":"utilities"}],"note":"quarterly society maintenance","tags":[]}}
+{"merchant":"Hotstar","total":299,"note":"hotstar renew","answer":{"items":[{"name":"Hotstar Renewal","amount":null,"category":"entertainment"}],"note":"Hotstar renewal","tags":[]}}
+{"merchant":"LIC","total":8400,"note":"insurance premium 8400","answer":{"items":[{"name":"Insurance Premium","amount":8400,"category":"other"}],"note":"insurance premium","tags":[]}}
+{"merchant":"Kamla Bai","total":6000,"note":"bai ki salary 6000","answer":{"items":[{"name":"Bai Salary","amount":6000,"category":"other"}],"note":"maid salary","tags":[]}}
+{"merchant":"Mumbai Municipal","total":2250,"note":"property tax installment 2250","answer":{"items":[{"name":"Property Tax","amount":2250,"category":"utilities"}],"note":"property tax installment","tags":[]}}
+{"merchant":"Airtel","total":199,"note":"आज रिचार्ज किया 199 का","answer":{"items":[{"name":"रिचार्ज","amount":199,"category":"utilities"}],"note":"recharge","tags":[]}}
+{"merchant":"Paytm","total":1580,"note":"electricity 1500 convenience fee 80","answer":{"items":[{"name":"Electricity","amount":1500,"category":"utilities"},{"name":"Convenience Fee","amount":80,"category":"utilities"}],"note":"electricity and convenience fee","tags":[]}}
+{"merchant":"Spotify","total":119,"note":"spotify premium 119","answer":{"items":[{"name":"Spotify Premium","amount":119,"category":"entertainment"}],"note":"Spotify premium","tags":[]}}
+{"merchant":"Landlord Ramesh","total":22000,"note":"matlab rent hai 22000 and 1500 pani ka alag se","answer":{"items":[{"name":"Rent","amount":22000,"category":"utilities"},{"name":"Pani","amount":1500,"category":"utilities"}],"note":"rent and water charges","tags":[]}}
+{"merchant":"Act Fibernet","total":999,"note":"wifi 999","answer":{"items":[{"name":"Wifi","amount":999,"category":"utilities"}],"note":"wifi bill","tags":[]}}
+{"merchant":"HDFC Credit Card","total":18450,"note":"credit card bill payment 18450","answer":{"items":[{"name":"Credit Card Bill","amount":18450,"category":"other"}],"note":"credit card bill payment","tags":[]}}
+{"merchant":"Jio","total":239,"note":"recharge 239 do mahine baad phir karna hai","answer":{"items":[{"name":"Recharge","amount":239,"category":"utilities"}],"note":"recharge, repeat in two months","tags":[]}}
+{"merchant":"MSEB","total":3100,"note":"bijli 3100 around","answer":{"items":[{"name":"Bijli","amount":3100,"category":"utilities"}],"note":"electricity bill","tags":[]}}
+{"merchant":"Delhi Public School","total":12500,"note":"school fees chintu ki 12500","answer":{"items":[{"name":"School Fees","amount":12500,"category":"other"}],"note":"Chintu's school fees","tags":["chintu"]}}
+{"merchant":"Amazon Prime","total":1499,"note":"prime yearly 1499","answer":{"items":[{"name":"Prime Yearly","amount":1499,"category":"entertainment"}],"note":"Prime yearly subscription","tags":[]}}
+{"merchant":"BSNL","total":450,"note":"landline ka bill 450","answer":{"items":[{"name":"Landline Bill","amount":450,"category":"utilities"}],"note":"landline bill","tags":[]}}
+{"merchant":"Urban Company","total":799,"note":"ac service 799","answer":{"items":[{"name":"AC Service","amount":799,"category":"utilities"}],"note":"AC service","tags":[]}}
+{"merchant":"Sanjay Plumber","total":650,"note":"nal theek karwaya 350 aur pipe 300","answer":{"items":[{"name":"Nal Repair","amount":350,"category":"utilities"},{"name":"Pipe","amount":300,"category":"utilities"}],"note":"tap repair and pipe","tags":[]}}
+{"merchant":"Airtel","total":3999,"note":"yearly recharge 3999 saal bhar tension khatam","answer":{"items":[{"name":"Yearly Recharge","amount":3999,"category":"utilities"}],"note":"yearly recharge","tags":[]}}
+{"merchant":"CESC","total":1760,"note":"बिजली का बिल 1760","answer":{"items":[{"name":"बिजली बिल","amount":1760,"category":"utilities"}],"note":"electricity bill","tags":[]}}
+{"merchant":"Vodafone","total":299,"note":"recharge","answer":{"items":[{"name":"Recharge","amount":null,"category":"utilities"}],"note":"recharge","tags":[]}}
+{"merchant":"PG Owner","total":9500,"note":"pg ka kiraya 9500 aur khana included","answer":{"items":[{"name":"PG Kiraya","amount":9500,"category":"utilities"}],"note":"PG rent, food included","tags":[]}}
+{"merchant":"Google Play","total":129,"note":"youtube premium 129","answer":{"items":[{"name":"YouTube Premium","amount":129,"category":"entertainment"}],"note":"YouTube Premium","tags":[]}}
+{"merchant":"Adani Electricity","total":2010,"note":"bill 2010 pay kar diya late fee nahi lagi","answer":{"items":[{"name":"Bill","amount":2010,"category":"utilities"}],"note":"electricity bill, no late fee","tags":[]}}
+{"merchant":"Mr Verma","total":4000,"note":"parking space ka rent 4000","answer":{"items":[{"name":"Parking Rent","amount":4000,"category":"utilities"}],"note":"parking space rent","tags":[]}}
+{"merchant":"NHAI","total":500,"note":"fastag ka recharge karwaya 500 ka","answer":{"items":[{"name":"FASTag Recharge","amount":500,"category":"transport"}],"note":"FASTag recharge","tags":[]}}
+{"merchant":"Jio Fiber","total":1178,"note":"jio fiber ka bill monthly hai 1178","answer":{"items":[{"name":"Jio Fiber Bill","amount":1178,"category":"utilities"}],"note":"monthly Jio Fiber bill","tags":[]}}
+{"merchant":"Star Health","total":14200,"note":"health insurance 14200 yearly","answer":{"items":[{"name":"Health Insurance","amount":14200,"category":"health"}],"note":"yearly health insurance","tags":[]}}
+{"merchant":"Dudhwala","total":1800,"note":"doodh ka mahine ka hisaab 1800","answer":{"items":[{"name":"Doodh Hisaab","amount":1800,"category":"groceries"}],"note":"monthly milk account","tags":[]}}
+{"merchant":"Airtel Xstream","total":399,"note":"ott plan 399 aur recharge 299 baaki","answer":{"items":[{"name":"OTT Plan","amount":399,"category":"entertainment"},{"name":"Recharge","amount":299,"category":"utilities"}],"note":"OTT plan and recharge","tags":[]}}
+{"merchant":"Gas Agency","total":1000,"note":"चूल्हे की मरम्मत और गैस पाइप 1000","answer":{"items":[{"name":"चूल्हा मरम्मत और गैस पाइप","amount":1000,"category":"utilities"}],"note":"stove repair and gas pipe","tags":[]}}
+{"merchant":"Bharat Gas","total":850,"note":"cylinder book kiya tha delivery pe 850","answer":{"items":[{"name":"Cylinder","amount":850,"category":"utilities"}],"note":"gas cylinder delivery","tags":[]}}
+{"merchant":"Ajay","total":7500,"note":"flatmate ko rent ka mera hissa 7500","answer":{"items":[{"name":"Rent Hissa","amount":7500,"category":"utilities"}],"note":"my share of rent to flatmate","tags":["ajay"]}}
+{"merchant":"BYJU's","total":2999,"note":"online class fees 2999","answer":{"items":[{"name":"Online Class Fees","amount":2999,"category":"other"}],"note":"online class fees","tags":[]}}
+{"merchant":"Torrent Power","total":890,"note":"electricity bill ke liye 890 and meter ka 110","answer":{"items":[{"name":"Electricity Bill","amount":890,"category":"utilities"},{"name":"Meter","amount":110,"category":"utilities"}],"note":"electricity bill and meter","tags":[]}}
+{"merchant":"Rakesh Mistri","total":1200,"note":"geyser repair 1200","answer":{"items":[{"name":"Geyser Repair","amount":1200,"category":"utilities"}],"note":"geyser repair","tags":[]}}
+{"merchant":"Airtel","total":155,"note":"data pack 155","answer":{"items":[{"name":"Data Pack","amount":155,"category":"utilities"}],"note":"data pack","tags":[]}}
+{"merchant":"Cable Wala","total":300,"note":"cable tv 300","answer":{"items":[{"name":"Cable TV","amount":300,"category":"utilities"}],"note":"cable TV","tags":[]}}
+{"merchant":"Mother Dairy","total":1260,"note":"you know monthly milk card 1260","answer":{"items":[{"name":"Milk Card","amount":1260,"category":"groceries"}],"note":"monthly milk card","tags":[]}}
+{"merchant":"Delhi Jal Board","total":780,"note":"pani bill 780 baaki pichla","answer":{"items":[{"name":"Pani Bill","amount":780,"category":"utilities"}],"note":"water bill, previous dues","tags":[]}}
+{"merchant":"SBI Card","total":9500,"note":"card ka minimum due 9500","answer":{"items":[{"name":"Card Minimum Due","amount":9500,"category":"other"}],"note":"credit card minimum due","tags":[]}}
+{"merchant":"Aditya","total":3200,"note":"electricity aur wifi 3200 aditya ko bheja uska hissa","answer":{"items":[{"name":"Electricity Wifi Hissa","amount":3200,"category":"utilities"}],"note":"share of electricity and wifi to Aditya","tags":["aditya"]}}
+{"merchant":"Vi","total":359,"note":"recharge 359 plus 100 talktime","answer":{"items":[{"name":"Recharge","amount":359,"category":"utilities"},{"name":"Talktime","amount":100,"category":"utilities"}],"note":"recharge and talktime","tags":[]}}
+{"merchant":"Mr Khan","total":8000,"note":"किराया 8000","answer":{"items":[{"name":"किराया","amount":8000,"category":"utilities"}],"note":"rent","tags":[]}}
+{"merchant":"RTO","total":600,"note":"licence renewal 600","answer":{"items":[{"name":"Licence Renewal","amount":600,"category":"other"}],"note":"licence renewal","tags":[]}}
+{"merchant":"Zerodha","total":300,"note":"demat charges 300 yearly","answer":{"items":[{"name":"Demat Charges","amount":300,"category":"other"}],"note":"yearly demat charges","tags":[]}}
+{"merchant":"Hathway","total":850,"note":"internet 850 hmm 850 hi tha","answer":{"items":[{"name":"Internet","amount":850,"category":"utilities"}],"note":"internet bill","tags":[]}}
+{"merchant":"Jio","total":666,"note":"jio recharge for 3 numbers 666","answer":{"items":[{"name":"Jio Recharge","amount":666,"category":"utilities"}],"note":"Jio recharge for three numbers","tags":[]}}
+{"merchant":"Bijli Vibhag","total":2200,"note":"bijli bill 2200 dedh sau fine ke saath","answer":{"items":[{"name":"Bijli Bill","amount":2200,"category":"utilities"},{"name":"Fine","amount":150,"category":"utilities"}],"note":"electricity bill and fine","tags":[]}}
+{"merchant":"Water Can Wala","total":240,"note":"paani ke jar 6 ke 240","answer":{"items":[{"name":"Paani Jar","amount":240,"category":"utilities"}],"note":"six water jars","tags":[]}}
+{"merchant":"Airtel","total":99,"note":"99 ka pack","answer":{"items":[{"name":"Pack","amount":99,"category":"utilities"}],"note":"recharge pack","tags":[]}}
+{"merchant":"Amazon Pay","total":1650,"note":"credit card nahi bijli 900 aur gas 750","answer":{"items":[{"name":"Bijli","amount":900,"category":"utilities"},{"name":"Gas","amount":750,"category":"utilities"}],"note":"electricity and gas","tags":[]}}
+{"merchant":"Sunita Aunty","total":2500,"note":"tiffin service 2500 mahina","answer":{"items":[{"name":"Tiffin Service","amount":2500,"category":"groceries"}],"note":"monthly tiffin service","tags":[]}}
+{"merchant":"Gym","total":3000,"note":"gym fees quarterly 3000","answer":{"items":[{"name":"Gym Fees","amount":3000,"category":"health"}],"note":"quarterly gym fees","tags":[]}}
+{"merchant":"HP Gas","total":1100,"note":"cylinder 1100 no wait 1050","answer":{"items":[{"name":"Cylinder","amount":1050,"category":"utilities"}],"note":"gas cylinder","tags":[]}}
+{"merchant":"Municipal Corp","total":1500,"note":"कचरा टैक्स 1500","answer":{"items":[{"name":"कचरा टैक्स","amount":1500,"category":"utilities"}],"note":"garbage tax","tags":[]}}
+{"merchant":"JioSaavn","total":99,"note":"music app 99","answer":{"items":[{"name":"Music App","amount":99,"category":"entertainment"}],"note":"music app","tags":[]}}
+{"merchant":"Tata Sky","total":420,"note":"set top box recharge 420","answer":{"items":[{"name":"Set Top Box Recharge","amount":420,"category":"utilities"}],"note":"set-top box recharge","tags":[]}}
+{"merchant":"MGL","total":540,"note":"png bill 540 ke saath meter reading","answer":{"items":[{"name":"PNG Bill","amount":540,"category":"utilities"}],"note":"PNG bill","tags":[]}}
+{"merchant":"Landlord","total":18000,"note":"haan toh rent de diya 18000 matlab baaki deposit next month","answer":{"items":[{"name":"Rent","amount":18000,"category":"utilities"}],"note":"rent, deposit next month","tags":[]}}
+{"merchant":"Airtel","total":719,"note":"recharge 719 for mummy","answer":{"items":[{"name":"Recharge","amount":719,"category":"utilities"}],"note":"recharge for mummy","tags":["mummy"]}}
+{"merchant":"Lawyer Mehta","total":5000,"note":"rent agreement 5000","answer":{"items":[{"name":"Rent Agreement","amount":5000,"category":"other"}],"note":"rent agreement","tags":[]}}
+{"merchant":"Apple","total":75,"note":"icloud storage 75","answer":{"items":[{"name":"iCloud Storage","amount":75,"category":"utilities"}],"note":"iCloud storage","tags":[]}}
+{"merchant":"Ramesh","total":1400,"note":"kaamwali ka advance 1400","answer":{"items":[{"name":"Kaamwali Advance","amount":1400,"category":"other"}],"note":"advance to household help","tags":[]}}
+{"merchant":"Adani Gas","total":680,"note":"gas ka bill 680","answer":{"items":[{"name":"Gas Bill","amount":680,"category":"utilities"}],"note":"gas bill","tags":[]}}
+{"merchant":"Postpaid Vi","total":999,"note":"bill nine ninety nine","answer":{"items":[{"name":"Bill","amount":999,"category":"utilities"}],"note":"phone bill","tags":[]}}
+{"merchant":"Dr Reddy Clinic","total":2000,"note":"society ka chanda 2000 ganpati ke liye","answer":{"items":[{"name":"Society Chanda","amount":2000,"category":"other"}],"note":"society donation for Ganpati","tags":[]}}
+{"merchant":"Google Play","total":529,"note":"truecaller 529","answer":{"items":[{"name":"Truecaller","amount":529,"category":"utilities"}],"note":"Truecaller","tags":[]}}
+{"merchant":"Delhi Metro","total":500,"note":"metro card recharge 500","answer":{"items":[{"name":"Metro Card Recharge","amount":500,"category":"transport"}],"note":"metro card recharge","tags":[]}}
+{"merchant":"Vishnu Electrician","total":900,"note":"wiring theek kiya 600 aur switch 300","answer":{"items":[{"name":"Wiring Repair","amount":600,"category":"utilities"},{"name":"Switch","amount":300,"category":"utilities"}],"note":"wiring repair and switch","tags":[]}}
+{"merchant":"Coursera","total":3200,"note":"course fees 3200","answer":{"items":[{"name":"Course Fees","amount":3200,"category":"other"}],"note":"course fees","tags":[]}}
+{"merchant":"Bharti Axa","total":6200,"note":"bike insurance 6200","answer":{"items":[{"name":"Bike Insurance","amount":6200,"category":"other"}],"note":"bike insurance","tags":[]}}
+{"merchant":"Airtel","total":249,"note":"recharge 249 or maybe 259 nahi 249","answer":{"items":[{"name":"Recharge","amount":249,"category":"utilities"}],"note":"recharge","tags":[]}}
+{"merchant":"BWSSB","total":560,"note":"water bill 560","answer":{"items":[{"name":"Water Bill","amount":560,"category":"utilities"}],"note":"water bill","tags":[]}}
+{"merchant":"Ravi","total":4500,"note":"flat ki maintenance ka paisa ravi ko 4500","answer":{"items":[{"name":"Flat Maintenance","amount":4500,"category":"utilities"}],"note":"flat maintenance paid to Ravi","tags":["ravi"]}}
+{"merchant":"Sanitech Services","total":1800,"note":"pest control 1800","answer":{"items":[{"name":"Pest Control","amount":1800,"category":"utilities"}],"note":"pest control","tags":[]}}
+{"merchant":"Jio","total":2999,"note":"jio saal ka recharge 2999","answer":{"items":[{"name":"Yearly Recharge","amount":2999,"category":"utilities"}],"note":"Jio yearly recharge","tags":[]}}
+{"merchant":"Water Tanker","total":1200,"note":"टैंकर 1200","answer":{"items":[{"name":"टैंकर","amount":1200,"category":"utilities"}],"note":"water tanker","tags":[]}}
+{"merchant":"Tata Power","total":1450,"note":"1450 bijli","answer":{"items":[{"name":"Bijli","amount":1450,"category":"utilities"}],"note":"electricity","tags":[]}}
+{"merchant":"Airtel","total":379,"note":"recharge 379 for sister","answer":{"items":[{"name":"Recharge","amount":379,"category":"utilities"}],"note":"recharge for sister","tags":["sister"]}}
+{"merchant":"Paytm","total":2400,"note":"dtc ka bus pass 2400 nahi metro pass","answer":{"items":[{"name":"Metro Pass","amount":2400,"category":"transport"}],"note":"metro pass","tags":[]}}
+{"merchant":"Kiran Landlady","total":14000,"note":"kiraya 14000 aur bijli ka 800 alag","answer":{"items":[{"name":"Kiraya","amount":14000,"category":"utilities"},{"name":"Bijli","amount":800,"category":"utilities"}],"note":"rent and electricity","tags":[]}}
+{"merchant":"Jio","total":1499,"note":"jio recharge 1499 teen mahine","answer":{"items":[{"name":"Jio Recharge","amount":1499,"category":"utilities"}],"note":"three-month Jio recharge","tags":[]}}
+{"merchant":"Zee5","total":699,"note":"zee5 plan 699 saal ka","answer":{"items":[{"name":"Zee5 Plan","amount":699,"category":"entertainment"}],"note":"yearly Zee5 plan","tags":[]}}
+{"merchant":"Ramu Kaka","total":3500,"note":"driver ki tankhwah 3500","answer":{"items":[{"name":"Driver Tankhwah","amount":3500,"category":"other"}],"note":"driver salary","tags":[]}}
