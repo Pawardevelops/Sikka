@@ -1,0 +1,100 @@
+{"merchant":"शर्मा किराना","total":340,"note":"दूध साठ आटा दो सौ बीस नमक बीस","answer":{"items":[{"name":"दूध","amount":60,"category":"groceries"},{"name":"आटा","amount":220,"category":"groceries"},{"name":"नमक","amount":20,"category":"groceries"}],"note":"milk, flour and salt","tags":[]}}
+{"merchant":"Zomato","total":450,"note":"बिरयानी तीन सौ अस्सी","answer":{"items":[{"name":"बिरयानी","amount":380,"category":"dining"}],"note":"biryani","tags":[]}}
+{"merchant":"Indian Oil","total":1000,"note":"पेट्रोल एक हज़ार","answer":{"items":[{"name":"पेट्रोल","amount":1000,"category":"transport"}],"note":"petrol","tags":[]}}
+{"merchant":"अपोलो फार्मेसी","total":560,"note":"पापा की दवाई पाँच सौ साठ","answer":{"items":[{"name":"दवाई","amount":560,"category":"health"}],"note":"papa's medicine","tags":["पापा"]}}
+{"merchant":"रामू चाय वाला","total":40,"note":"चाय 20 समोसा 20","answer":{"items":[{"name":"चाय","amount":20,"category":"dining"},{"name":"समोसा","amount":20,"category":"dining"}],"note":"tea and samosa","tags":[]}}
+{"merchant":"Rapido","total":75,"note":"ऑफिस तक बाइक टैक्सी 75","answer":{"items":[{"name":"बाइक टैक्सी","amount":75,"category":"transport"}],"note":"bike taxi to office","tags":[]}}
+{"merchant":"Myntra","total":1800,"note":"कुर्ता बारह सौ और दुपट्टा छह सौ","answer":{"items":[{"name":"कुर्ता","amount":1200,"category":"shopping"},{"name":"दुपट्टा","amount":600,"category":"shopping"}],"note":"kurta and dupatta","tags":[]}}
+{"merchant":"Blinkit","total":289,"note":"सब्ज़ी डेढ़ सौ और दही पैंतालीस","answer":{"items":[{"name":"सब्ज़ी","amount":150,"category":"groceries"},{"name":"दही","amount":45,"category":"groceries"}],"note":"vegetables and curd","tags":[]}}
+{"merchant":"Jio","total":299,"note":"फोन रिचार्ज दो सौ निन्यानवे","answer":{"items":[{"name":"फोन रिचार्ज","amount":299,"category":"utilities"}],"note":"phone recharge","tags":[]}}
+{"merchant":"राहुल","total":500,"note":"राहुल के साथ खाना पाँच सौ आधा आधा","answer":{"items":[{"name":"खाना","amount":500,"category":"dining"}],"note":"dinner split with Rahul","tags":["राहुल"]}}
+{"merchant":"बिजली विभाग","total":1850,"note":"बिजली का बिल अठारह सौ पचास","answer":{"items":[{"name":"बिजली बिल","amount":1850,"category":"utilities"}],"note":"electricity bill","tags":[]}}
+{"merchant":"मदर डेयरी","total":136,"note":"दूध 68 पनीर 68","answer":{"items":[{"name":"दूध","amount":68,"category":"groceries"},{"name":"पनीर","amount":68,"category":"groceries"}],"note":"milk and paneer","tags":[]}}
+{"merchant":"Uber","total":260,"note":"टैक्सी स्टेशन तक ढाई सौ साठ","answer":{"items":[{"name":"टैक्सी","amount":260,"category":"transport"}],"note":"taxi to the station","tags":[]}}
+{"merchant":"हल्दीराम","total":720,"note":"दिवाली की मिठाई सात सौ बीस","answer":{"items":[{"name":"मिठाई","amount":720,"category":"shopping"}],"note":"Diwali sweets","tags":[]}}
+{"merchant":"Swiggy","total":410,"note":"पिज़्ज़ा चार सौ दस","answer":{"items":[{"name":"पिज़्ज़ा","amount":410,"category":"dining"}],"note":"pizza","tags":[]}}
+{"merchant":"डॉ. मेहता क्लिनिक","total":500,"note":"डॉक्टर की फीस पाँच सौ रुपये","answer":{"items":[{"name":"डॉक्टर फीस","amount":500,"category":"health"}],"note":"doctor fees","tags":[]}}
+{"merchant":"सब्ज़ी मंडी","total":230,"note":"आलू 40 प्याज़ 30 टमाटर 60","answer":{"items":[{"name":"आलू","amount":40,"category":"groceries"},{"name":"प्याज़","amount":30,"category":"groceries"},{"name":"टमाटर","amount":60,"category":"groceries"}],"note":"potatoes, onions and tomatoes","tags":[]}}
+{"merchant":"Amazon","total":2499,"note":"मम्मी के लिए साड़ी","answer":{"items":[{"name":"साड़ी","amount":null,"category":"shopping"}],"note":"saree for mummy","tags":["मम्मी"]}}
+{"merchant":"Ola","total":180,"note":"ओला एक सौ अस्सी","answer":{"items":[{"name":"ओला","amount":180,"category":"transport"}],"note":"Ola ride","tags":[]}}
+{"merchant":"PVR","total":700,"note":"फिल्म की दो टिकट सात सौ","answer":{"items":[{"name":"फिल्म टिकट","amount":700,"category":"entertainment"}],"note":"two movie tickets","tags":[]}}
+{"merchant":"कपड़े वाला","total":950,"note":"शर्ट नौ सौ पचास","answer":{"items":[{"name":"शर्ट","amount":950,"category":"shopping"}],"note":"shirt","tags":[]}}
+{"merchant":"सुनील","total":1500,"note":"सुनील को किराए का आधा पन्द्रह सौ दिया","answer":{"items":[{"name":"किराया","amount":1500,"category":"utilities"}],"note":"half the rent to Sunil","tags":["सुनील"]}}
+{"merchant":"Airtel","total":799,"note":"वाईफाई बिल सात सौ निन्यानवे","answer":{"items":[{"name":"वाईफाई बिल","amount":799,"category":"utilities"}],"note":"wifi bill","tags":[]}}
+{"merchant":"मेडप्लस","total":340,"note":"बुखार की गोली अस्सी और सिरप दो सौ साठ","answer":{"items":[{"name":"बुखार की गोली","amount":80,"category":"health"},{"name":"सिरप","amount":260,"category":"health"}],"note":"fever tablets and syrup","tags":[]}}
+{"merchant":"मंदिर","total":101,"note":"मंदिर में एक सौ एक रुपये चढ़ाए","answer":{"items":[],"note":"temple offering","tags":[]}}
+{"merchant":"Zepto","total":420,"note":"बिस्कुट 50 चिप्स 40 कोल्ड ड्रिंक 75","answer":{"items":[{"name":"बिस्कुट","amount":50,"category":"groceries"},{"name":"चिप्स","amount":40,"category":"groceries"},{"name":"कोल्ड ड्रिंक","amount":75,"category":"groceries"}],"note":"biscuits, chips and cold drink","tags":[]}}
+{"merchant":"DMart","total":3200,"note":"महीने का राशन","answer":{"items":[{"name":"राशन","amount":null,"category":"groceries"}],"note":"monthly ration","tags":[]}}
+{"merchant":"रिक्शा वाला","total":30,"note":"रिक्शा 30","answer":{"items":[{"name":"रिक्शा","amount":30,"category":"transport"}],"note":"rickshaw","tags":[]}}
+{"merchant":"Domino's","total":640,"note":"दो पिज़्ज़ा छह सौ चालीस दोस्तों के साथ","answer":{"items":[{"name":"पिज़्ज़ा","amount":640,"category":"dining"}],"note":"pizza with friends","tags":[]}}
+{"merchant":"स्कूल","total":4500,"note":"बच्चों की फीस साढ़े चार हज़ार","answer":{"items":[{"name":"स्कूल फीस","amount":4500,"category":"other"}],"note":"children's school fees","tags":[]}}
+{"merchant":"नाई की दुकान","total":150,"note":"बाल कटवाए डेढ़ सौ","answer":{"items":[{"name":"बाल कटाई","amount":150,"category":"other"}],"note":"haircut","tags":[]}}
+{"merchant":"Flipkart","total":1299,"note":"जूते बारह सौ निन्यानवे","answer":{"items":[{"name":"जूते","amount":1299,"category":"shopping"}],"note":"shoes","tags":[]}}
+{"merchant":"फल वाला","total":280,"note":"सेब दो सौ केले अस्सी","answer":{"items":[{"name":"सेब","amount":200,"category":"groceries"},{"name":"केले","amount":80,"category":"groceries"}],"note":"apples and bananas","tags":[]}}
+{"merchant":"Paytm","total":50,"note":"पार्किंग 50 रुपये","answer":{"items":[{"name":"पार्किंग","amount":50,"category":"transport"}],"note":"parking","tags":[]}}
+{"merchant":"अमित","total":2000,"note":"अमित का उधार दो हज़ार लौटाया","answer":{"items":[],"note":"returned loan to Amit","tags":["अमित"]}}
+{"merchant":"Swiggy","total":299,"note":"छोले भटूरे दो सौ निन्यानवे","answer":{"items":[{"name":"छोले भटूरे","amount":299,"category":"dining"}],"note":"chole bhature","tags":[]}}
+{"merchant":"गैस एजेंसी","total":1100,"note":"गैस सिलेंडर ग्यारह सौ","answer":{"items":[{"name":"गैस सिलेंडर","amount":1100,"category":"utilities"}],"note":"gas cylinder","tags":[]}}
+{"merchant":"BookMyShow","total":1200,"note":"क्रिकेट मैच के टिकट","answer":{"items":[{"name":"मैच टिकट","amount":null,"category":"entertainment"}],"note":"cricket match tickets","tags":[]}}
+{"merchant":"चाय की टपरी","total":60,"note":"तीन चाय 60 रुपये","answer":{"items":[{"name":"चाय","amount":60,"category":"dining"}],"note":"three teas","tags":[]}}
+{"merchant":"Nykaa","total":850,"note":"क्रीम चार सौ और काजल एक सौ पचास","answer":{"items":[{"name":"क्रीम","amount":400,"category":"shopping"},{"name":"काजल","amount":150,"category":"shopping"}],"note":"cream and kajal","tags":[]}}
+{"merchant":"बस स्टैंड","total":120,"note":"बस का टिकट एक सौ बीस","answer":{"items":[{"name":"बस टिकट","amount":120,"category":"transport"}],"note":"bus ticket","tags":[]}}
+{"merchant":"प्रिया","total":800,"note":"प्रिया के जन्मदिन का तोहफ़ा आठ सौ का","answer":{"items":[{"name":"तोहफ़ा","amount":800,"category":"shopping"}],"note":"birthday gift for Priya","tags":["प्रिया"]}}
+{"merchant":"बिग बाज़ार","total":1450,"note":"चावल पाँच सौ दाल तीन सौ तेल चार सौ","answer":{"items":[{"name":"चावल","amount":500,"category":"groceries"},{"name":"दाल","amount":300,"category":"groceries"},{"name":"तेल","amount":400,"category":"groceries"}],"note":"rice, dal and oil","tags":[]}}
+{"merchant":"Zomato","total":350,"note":"खाना मँगवाया तीन सौ पचास","answer":{"items":[{"name":"खाना","amount":350,"category":"dining"}],"note":"ordered food","tags":[]}}
+{"merchant":"Tata Sky","total":450,"note":"टीवी रिचार्ज चार सौ पचास","answer":{"items":[{"name":"टीवी रिचार्ज","amount":450,"category":"utilities"}],"note":"TV recharge","tags":[]}}
+{"merchant":"पंडित जी","total":501,"note":"पंडित जी को दक्षिणा पाँच सौ एक","answer":{"items":[{"name":"दक्षिणा","amount":501,"category":"other"}],"note":"offering to the priest","tags":[]}}
+{"merchant":"Blinkit","total":199,"note":"अंडे 70 ब्रेड 40 मक्खन 80","answer":{"items":[{"name":"अंडे","amount":70,"category":"groceries"},{"name":"ब्रेड","amount":40,"category":"groceries"},{"name":"मक्खन","amount":80,"category":"groceries"}],"note":"eggs, bread and butter","tags":[]}}
+{"merchant":"मोची","total":80,"note":"चप्पल की मरम्मत 80","answer":{"items":[{"name":"चप्पल मरम्मत","amount":80,"category":"other"}],"note":"slipper repair","tags":[]}}
+{"merchant":"मॉल","total":2300,"note":"बच्चों के कपड़े तेईस सौ","answer":{"items":[{"name":"बच्चों के कपड़े","amount":2300,"category":"shopping"}],"note":"children's clothes","tags":[]}}
+{"merchant":"अपोलो","total":1200,"note":"जाँच बारह सौ","answer":{"items":[{"name":"जाँच","amount":1200,"category":"health"}],"note":"medical test","tags":[]}}
+{"merchant":"मेट्रो","total":100,"note":"मेट्रो कार्ड सौ रुपये","answer":{"items":[{"name":"मेट्रो कार्ड","amount":100,"category":"transport"}],"note":"metro card","tags":[]}}
+{"merchant":"कैफ़े","total":520,"note":"कॉफ़ी दो सौ चालीस सैंडविच दो सौ अस्सी","answer":{"items":[{"name":"कॉफ़ी","amount":240,"category":"dining"},{"name":"सैंडविच","amount":280,"category":"dining"}],"note":"coffee and sandwich","tags":[]}}
+{"merchant":"भाई","total":1000,"note":"भाई को राखी का तोहफ़ा","answer":{"items":[{"name":"राखी तोहफ़ा","amount":null,"category":"shopping"}],"note":"Rakhi gift for brother","tags":["भाई"]}}
+{"merchant":"आईआरसीटीसी","total":1560,"note":"ट्रेन का टिकट पन्द्रह सौ साठ","answer":{"items":[{"name":"ट्रेन टिकट","amount":1560,"category":"transport"}],"note":"train ticket","tags":[]}}
+{"merchant":"किराना","total":175,"note":"चीनी साठ चायपत्ती एक सौ पन्द्रह","answer":{"items":[{"name":"चीनी","amount":60,"category":"groceries"},{"name":"चायपत्ती","amount":115,"category":"groceries"}],"note":"sugar and tea leaves","tags":[]}}
+{"merchant":"Swiggy","total":600,"note":"आज कुछ भी मँगाया बस","answer":{"items":[],"note":"ordered something today","tags":[]}}
+{"merchant":"बर्गर किंग","total":380,"note":"बर्गर तीन सौ अस्सी","answer":{"items":[{"name":"बर्गर","amount":380,"category":"dining"}],"note":"burger","tags":[]}}
+{"merchant":"नेटफ्लिक्स","total":649,"note":"नेटफ्लिक्स का रिचार्ज छह सौ उनचास","answer":{"items":[{"name":"नेटफ्लिक्स रिचार्ज","amount":649,"category":"entertainment"}],"note":"Netflix recharge","tags":[]}}
+{"merchant":"कामवाली","total":3000,"note":"बाई की तनख़्वाह तीन हज़ार","answer":{"items":[{"name":"बाई की तनख़्वाह","amount":3000,"category":"other"}],"note":"maid's salary","tags":[]}}
+{"merchant":"आइसक्रीम पार्लर","total":240,"note":"आइसक्रीम चार सौ नहीं दो सौ चालीस","answer":{"items":[{"name":"आइसक्रीम","amount":240,"category":"dining"}],"note":"ice cream","tags":[]}}
+{"merchant":"मेडिकल स्टोर","total":330,"note":"विटामिन की गोलियाँ तीन सौ तीस","answer":{"items":[{"name":"विटामिन गोलियाँ","amount":330,"category":"health"}],"note":"vitamin tablets","tags":[]}}
+{"merchant":"Amazon","total":999,"note":"किताबें नौ सौ निन्यानवे","answer":{"items":[{"name":"किताबें","amount":999,"category":"shopping"}],"note":"books","tags":[]}}
+{"merchant":"ऑटो वाला","total":90,"note":"ऑटो 90","answer":{"items":[{"name":"ऑटो","amount":90,"category":"transport"}],"note":"auto ride","tags":[]}}
+{"merchant":"सीमा","total":600,"note":"सीमा और मैंने खाना खाया छह सौ बाँटे","answer":{"items":[{"name":"खाना","amount":600,"category":"dining"}],"note":"meal split with Seema","tags":["सीमा"]}}
+{"merchant":"दूध वाला","total":1800,"note":"दूध का महीने का हिसाब अठारह सौ","answer":{"items":[{"name":"दूध","amount":1800,"category":"groceries"}],"note":"monthly milk bill","tags":[]}}
+{"merchant":"ज़ेप्टो","total":150,"note":"धनिया मिर्ची मुफ़्त दी बाकी नींबू 50","answer":{"items":[{"name":"धनिया मिर्ची","amount":null,"category":"groceries"},{"name":"नींबू","amount":50,"category":"groceries"}],"note":"free coriander and chillies, lemons","tags":[]}}
+{"merchant":"कपूर स्वीट्स","total":1100,"note":"गिफ्ट बॉक्स ग्यारह सौ","answer":{"items":[{"name":"गिफ्ट बॉक्स","amount":1100,"category":"shopping"}],"note":"gift box","tags":[]}}
+{"merchant":"Bharat Petroleum","total":800,"note":"गाड़ी में पेट्रोल आठ सौ","answer":{"items":[{"name":"पेट्रोल","amount":800,"category":"transport"}],"note":"petrol for the car","tags":[]}}
+{"merchant":"डोसा कॉर्नर","total":200,"note":"डोसा एक सौ बीस और फ़िल्टर कॉफ़ी अस्सी","answer":{"items":[{"name":"डोसा","amount":120,"category":"dining"},{"name":"फ़िल्टर कॉफ़ी","amount":80,"category":"dining"}],"note":"dosa and filter coffee","tags":[]}}
+{"merchant":"ब्यूटी पार्लर","total":1200,"note":"फेशियल बारह सौ","answer":{"items":[{"name":"फेशियल","amount":1200,"category":"other"}],"note":"facial","tags":[]}}
+{"merchant":"जिम","total":2000,"note":"जिम की फीस दो हज़ार","answer":{"items":[{"name":"जिम फीस","amount":2000,"category":"other"}],"note":"gym fees","tags":[]}}
+{"merchant":"मीरा","total":300,"note":"मीरा के लिए चूड़ियाँ तीन सौ","answer":{"items":[{"name":"चूड़ियाँ","amount":300,"category":"shopping"}],"note":"bangles for Meera","tags":["मीरा"]}}
+{"merchant":"वॉटर प्लांट","total":60,"note":"पानी का जार 60","answer":{"items":[{"name":"पानी जार","amount":60,"category":"utilities"}],"note":"water jar","tags":[]}}
+{"merchant":"Zepto","total":365,"note":"पोहा 45 जलेबी मुफ़्त दही 60","answer":{"items":[{"name":"पोहा","amount":45,"category":"groceries"},{"name":"जलेबी","amount":null,"category":"groceries"},{"name":"दही","amount":60,"category":"groceries"}],"note":"poha, free jalebi, curd","tags":[]}}
+{"merchant":"सरकारी दफ़्तर","total":200,"note":"फॉर्म की फीस दो सौ","answer":{"items":[{"name":"फॉर्म फीस","amount":200,"category":"other"}],"note":"form fee","tags":[]}}
+{"merchant":"रेस्टोरेंट","total":1800,"note":"परिवार के साथ डिनर","answer":{"items":[],"note":"dinner with family","tags":[]}}
+{"merchant":"अनिल","total":400,"note":"अनिल ने पैसे भेजे थे चार सौ वापस किए","answer":{"items":[],"note":"returned Anil's money","tags":["अनिल"]}}
+{"merchant":"वेदांग कपड़ा","total":3200,"note":"सूट का कपड़ा बत्तीस सौ","answer":{"items":[{"name":"सूट का कपड़ा","amount":3200,"category":"shopping"}],"note":"suit fabric","tags":[]}}
+{"merchant":"चायोस","total":180,"note":"मसाला चाय एक सौ अस्सी","answer":{"items":[{"name":"मसाला चाय","amount":180,"category":"dining"}],"note":"masala tea","tags":[]}}
+{"merchant":"Apollo","total":780,"note":"दादी की दवाइयाँ सात सौ अस्सी","answer":{"items":[{"name":"दवाइयाँ","amount":780,"category":"health"}],"note":"grandmother's medicines","tags":["दादी"]}}
+{"merchant":"Meesho","total":449,"note":"चादर चार सौ उनचास","answer":{"items":[{"name":"चादर","amount":449,"category":"shopping"}],"note":"bedsheet","tags":[]}}
+{"merchant":"गोलगप्पे वाला","total":50,"note":"गोलगप्पे 50","answer":{"items":[{"name":"गोलगप्पे","amount":50,"category":"dining"}],"note":"golgappe","tags":[]}}
+{"merchant":"Uber","total":340,"note":"उबर तीन सौ चालीस ऑफिस से घर","answer":{"items":[{"name":"उबर","amount":340,"category":"transport"}],"note":"Uber from office to home","tags":[]}}
+{"merchant":"केबल वाला","total":350,"note":"केबल का बिल साढ़े तीन सौ","answer":{"items":[{"name":"केबल बिल","amount":350,"category":"utilities"}],"note":"cable bill","tags":[]}}
+{"merchant":"राजू भैया","total":140,"note":"राजू भैया की दुकान से मैगी 14 रुपये और 70 रुपये का तेल","answer":{"items":[{"name":"मैगी","amount":14,"category":"groceries"},{"name":"तेल","amount":70,"category":"groceries"}],"note":"maggi and oil","tags":["राजू भैया"]}}
+{"merchant":"फूल वाला","total":220,"note":"पूजा के फूल दो सौ बीस","answer":{"items":[{"name":"पूजा के फूल","amount":220,"category":"other"}],"note":"flowers for pooja","tags":[]}}
+{"merchant":"डीमार्ट","total":2750,"note":"घर का सामान सत्ताईस सौ पचास","answer":{"items":[{"name":"घर का सामान","amount":2750,"category":"groceries"}],"note":"household items","tags":[]}}
+{"merchant":"स्विगी","total":280,"note":"पराठे एक सौ अस्सी रायता सौ","answer":{"items":[{"name":"पराठे","amount":180,"category":"dining"},{"name":"रायता","amount":100,"category":"dining"}],"note":"parathas and raita","tags":[]}}
+{"merchant":"वर्मा स्टोर","total":260,"note":"साबुन 40 शैम्पू 120 टूथपेस्ट 100","answer":{"items":[{"name":"साबुन","amount":40,"category":"groceries"},{"name":"शैम्पू","amount":120,"category":"groceries"},{"name":"टूथपेस्ट","amount":100,"category":"groceries"}],"note":"soap, shampoo and toothpaste","tags":[]}}
+{"merchant":"Zomato","total":199,"note":"वेज रोल 199","answer":{"items":[{"name":"वेज रोल","amount":199,"category":"dining"}],"note":"veg roll","tags":[]}}
+{"merchant":"बस सेवा","total":35,"note":"बस का किराया 35 रुपये","answer":{"items":[{"name":"बस किराया","amount":35,"category":"transport"}],"note":"bus fare","tags":[]}}
+{"merchant":"कृष्णा मेडिकल","total":90,"note":"पट्टी और मरहम","answer":{"items":[{"name":"पट्टी","amount":null,"category":"health"},{"name":"मरहम","amount":null,"category":"health"}],"note":"bandage and ointment","tags":[]}}
+{"merchant":"संजय","total":1000,"note":"संजय के साथ पिकनिक का खर्चा हज़ार रुपये आधा","answer":{"items":[{"name":"पिकनिक खर्चा","amount":1000,"category":"entertainment"}],"note":"picnic expenses split with Sanjay","tags":["संजय"]}}
+{"merchant":"Amazon","total":2200,"note":"बच्चों के लिए खिलौने बाइस सौ","answer":{"items":[{"name":"खिलौने","amount":2200,"category":"shopping"}],"note":"toys for the kids","tags":[]}}
+{"merchant":"Blinkit","total":300,"note":"आइसक्रीम और चॉकलेट","answer":{"items":[{"name":"आइसक्रीम","amount":null,"category":"groceries"},{"name":"चॉकलेट","amount":null,"category":"groceries"}],"note":"ice cream and chocolate","tags":[]}}
+{"merchant":"होटल","total":1500,"note":"शादी में गए थे खाना और ठहरना","answer":{"items":[],"note":"stay and food at the wedding","tags":[]}}
+{"merchant":"फ़ोनपे","total":50,"note":"मोबाइल रिचार्ज 50 रुपये","answer":{"items":[{"name":"मोबाइल रिचार्ज","amount":50,"category":"utilities"}],"note":"mobile recharge","tags":[]}}
+{"merchant":"रेलवे","total":340,"note":"प्लेटफॉर्म पर चाय पकौड़े तीन सौ चालीस","answer":{"items":[{"name":"चाय","amount":null,"category":"dining"},{"name":"पकौड़े","amount":null,"category":"dining"}],"note":"tea and pakoras at the platform","tags":[]}}
+{"merchant":"कपड़ा बाज़ार","total":1750,"note":"पर्दे सत्रह सौ पचास के","answer":{"items":[{"name":"पर्दे","amount":1750,"category":"shopping"}],"note":"curtains","tags":[]}}
+{"merchant":"मंडी","total":420,"note":"आम 300 और लीची 120","answer":{"items":[{"name":"आम","amount":300,"category":"groceries"},{"name":"लीची","amount":120,"category":"groceries"}],"note":"mangoes and lychees","tags":[]}}

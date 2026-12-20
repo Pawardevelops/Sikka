@@ -1,0 +1,100 @@
+{"merchant":"Sharma General Store","total":340,"note":"doodh saath rupaye atta do sau bees aur namak bees","answer":{"items":[{"name":"Doodh","amount":60,"category":"groceries"},{"name":"Atta","amount":220,"category":"groceries"},{"name":"Namak","amount":20,"category":"groceries"}],"note":"milk, flour and salt","tags":[]}}
+{"merchant":"Zomato","total":520,"note":"biryani paanch sau","answer":{"items":[{"name":"Biryani","amount":500,"category":"dining"}],"note":"biryani","tags":[]}}
+{"merchant":"Indian Oil","total":1200,"note":"petrol twelve hundred","answer":{"items":[{"name":"Petrol","amount":1200,"category":"transport"}],"note":"petrol","tags":[]}}
+{"merchant":"Amazon","total":2500,"note":"shoes dhai hazaar ke","answer":{"items":[{"name":"Shoes","amount":2500,"category":"shopping"}],"note":"shoes","tags":[]}}
+{"merchant":"Rapido","total":150,"note":"bike taxi dedh sau","answer":{"items":[{"name":"Bike Taxi","amount":150,"category":"transport"}],"note":"bike taxi","tags":[]}}
+{"merchant":"Myntra","total":1500,"note":"kurta one thousand and a dupatta five hundred","answer":{"items":[{"name":"Kurta","amount":1000,"category":"shopping"},{"name":"Dupatta","amount":500,"category":"shopping"}],"note":"kurta and dupatta","tags":[]}}
+{"merchant":"Swiggy","total":380,"note":"pizza three hundred and eighty","answer":{"items":[{"name":"Pizza","amount":380,"category":"dining"}],"note":"pizza","tags":[]}}
+{"merchant":"DMart","total":2750,"note":"rice eight hundred dal four fifty oil five hundred and soap two fifty","answer":{"items":[{"name":"Rice","amount":800,"category":"groceries"},{"name":"Dal","amount":450,"category":"groceries"},{"name":"Oil","amount":500,"category":"groceries"},{"name":"Soap","amount":250,"category":"groceries"}],"note":"rice, dal, oil and soap","tags":[]}}
+{"merchant":"Apollo Pharmacy","total":375,"note":"teen sau pachattar ki dawai","answer":{"items":[{"name":"Dawai","amount":375,"category":"health"}],"note":"medicine","tags":[]}}
+{"merchant":"Uber India","total":275,"note":"uber two seventy five","answer":{"items":[{"name":"Uber","amount":275,"category":"transport"}],"note":"Uber ride","tags":[]}}
+{"merchant":"Raju Chai Stall","total":45,"note":"chai pandrah samosa tees","answer":{"items":[{"name":"Chai","amount":15,"category":"dining"},{"name":"Samosa","amount":30,"category":"dining"}],"note":"tea and samosa","tags":[]}}
+{"merchant":"Tata Power","total":1850,"note":"bijli bill athaarah sau pachaas","answer":{"items":[{"name":"Bijli Bill","amount":1850,"category":"utilities"}],"note":"electricity bill","tags":[]}}
+{"merchant":"Flipkart","total":15000,"note":"phone pandrah hazaar","answer":{"items":[{"name":"Phone","amount":15000,"category":"shopping"}],"note":"phone","tags":[]}}
+{"merchant":"Blinkit","total":235,"note":"eggs ninety bread forty five and butter hundred","answer":{"items":[{"name":"Eggs","amount":90,"category":"groceries"},{"name":"Bread","amount":45,"category":"groceries"},{"name":"Butter","amount":100,"category":"groceries"}],"note":"eggs, bread and butter","tags":[]}}
+{"merchant":"Mahesh Landlord","total":18000,"note":"rent atharah hazaar","answer":{"items":[{"name":"Rent","amount":18000,"category":"utilities"}],"note":"rent","tags":[]}}
+{"merchant":"BookMyShow","total":700,"note":"do ticket saat sau","answer":{"items":[{"name":"Tickets","amount":700,"category":"entertainment"}],"note":"two tickets","tags":[]}}
+{"merchant":"Starbucks","total":650,"note":"latte three twenty and sandwich three thirty","answer":{"items":[{"name":"Latte","amount":320,"category":"dining"},{"name":"Sandwich","amount":330,"category":"dining"}],"note":"latte and sandwich","tags":[]}}
+{"merchant":"Jio","total":299,"note":"recharge do sau ninyanve","answer":{"items":[{"name":"Recharge","amount":299,"category":"utilities"}],"note":"phone recharge","tags":[]}}
+{"merchant":"Zepto","total":410,"note":"sabzi char sau das","answer":{"items":[{"name":"Sabzi","amount":410,"category":"groceries"}],"note":"vegetables","tags":[]}}
+{"merchant":"Lenskart","total":3000,"note":"chashma teen hazaar","answer":{"items":[{"name":"Chashma","amount":3000,"category":"shopping"}],"note":"glasses","tags":[]}}
+{"merchant":"Ola Cabs","total":190,"note":"ola one ninety","answer":{"items":[{"name":"Ola","amount":190,"category":"transport"}],"note":"Ola ride","tags":[]}}
+{"merchant":"Domino's","total":850,"note":"pizza aath sau pachaas for me and neha","answer":{"items":[{"name":"Pizza","amount":850,"category":"dining"}],"note":"pizza with Neha","tags":["neha"]}}
+{"merchant":"Meesho","total":999,"note":"saree nau sau ninyanve","answer":{"items":[{"name":"Saree","amount":999,"category":"shopping"}],"note":"saree","tags":[]}}
+{"merchant":"Airtel","total":1177,"note":"postpaid bill gyarah sau sattar","answer":{"items":[{"name":"Postpaid Bill","amount":1177,"category":"utilities"}],"note":"postpaid bill","tags":[]}}
+{"merchant":"Medplus","total":605,"note":"bp ki goli chhe sau paanch","answer":{"items":[{"name":"BP Goli","amount":605,"category":"health"}],"note":"BP tablets","tags":[]}}
+{"merchant":"Hindustan Petroleum","total":2000,"note":"car mein do hazaar ka petrol","answer":{"items":[{"name":"Petrol","amount":2000,"category":"transport"}],"note":"petrol for the car","tags":[]}}
+{"merchant":"Anil","total":4000,"note":"anil ko char hazaar diye udhaar","answer":{"items":[],"note":"lent Anil money","tags":["anil"]}}
+{"merchant":"Subway","total":420,"note":"footlong four twenty","answer":{"items":[{"name":"Footlong","amount":420,"category":"dining"}],"note":"footlong sub","tags":[]}}
+{"merchant":"Big Bazaar","total":3750,"note":"jeans sixteen hundred shirt twelve hundred and belt nine fifty","answer":{"items":[{"name":"Jeans","amount":1600,"category":"shopping"},{"name":"Shirt","amount":1200,"category":"shopping"},{"name":"Belt","amount":950,"category":"shopping"}],"note":"jeans, shirt and belt","tags":[]}}
+{"merchant":"Pani Puri Wala","total":40,"note":"golgappe chalis","answer":{"items":[{"name":"Golgappe","amount":40,"category":"dining"}],"note":"golgappe","tags":[]}}
+{"merchant":"Swiggy","total":299,"note":"dosa one ninety nine plus a coffee hundred","answer":{"items":[{"name":"Dosa","amount":199,"category":"dining"},{"name":"Coffee","amount":100,"category":"dining"}],"note":"dosa and coffee","tags":[]}}
+{"merchant":"IRCTC","total":1650,"note":"train ticket solah sau pachaas","answer":{"items":[{"name":"Train Ticket","amount":1650,"category":"transport"}],"note":"train ticket","tags":[]}}
+{"merchant":"Nykaa","total":1800,"note":"makeup athaarah sau ka","answer":{"items":[{"name":"Makeup","amount":1800,"category":"shopping"}],"note":"makeup","tags":[]}}
+{"merchant":"Reliance Fresh","total":680,"note":"aloo sixty pyaaz sattar tamatar assi and dahi paintalis","answer":{"items":[{"name":"Aloo","amount":60,"category":"groceries"},{"name":"Pyaaz","amount":70,"category":"groceries"},{"name":"Tamatar","amount":80,"category":"groceries"},{"name":"Dahi","amount":45,"category":"groceries"}],"note":"potatoes, onions, tomatoes and curd","tags":[]}}
+{"merchant":"Dr. Gupta","total":700,"note":"doctor ki fees saat sau","answer":{"items":[{"name":"Doctor Fees","amount":700,"category":"health"}],"note":"doctor fees","tags":[]}}
+{"merchant":"Burger King","total":330,"note":"whopper three thirty","answer":{"items":[{"name":"Whopper","amount":330,"category":"dining"}],"note":"Whopper","tags":[]}}
+{"merchant":"Auto Stand","total":70,"note":"auto 70 rupaye","answer":{"items":[{"name":"Auto","amount":70,"category":"transport"}],"note":"auto ride","tags":[]}}
+{"merchant":"Croma","total":6500,"note":"mixer saade chhe hazaar","answer":{"items":[{"name":"Mixer","amount":6500,"category":"shopping"}],"note":"mixer","tags":[]}}
+{"merchant":"Haldiram's","total":850,"note":"mithai aath sau pachaas diwali ki","answer":{"items":[{"name":"Mithai","amount":850,"category":"shopping"}],"note":"Diwali sweets","tags":[]}}
+{"merchant":"PVR","total":1250,"note":"tickets sawa barah sau no dhai sau nahi wait barah sau pachaas","answer":{"items":[{"name":"Tickets","amount":1250,"category":"entertainment"}],"note":"movie tickets","tags":[]}}
+{"merchant":"Zomato","total":445,"note":"paneer tikka chaar sau paintalis","answer":{"items":[{"name":"Paneer Tikka","amount":445,"category":"dining"}],"note":"paneer tikka","tags":[]}}
+{"merchant":"Gold's Gym","total":3000,"note":"gym ka teen mahine three thousand","answer":{"items":[{"name":"Gym","amount":3000,"category":"other"}],"note":"three months of gym","tags":[]}}
+{"merchant":"Mother Dairy","total":120,"note":"milk ek sau bees","answer":{"items":[{"name":"Milk","amount":120,"category":"groceries"}],"note":"milk","tags":[]}}
+{"merchant":"Raj Cab","total":500,"note":"cab paanch sau","answer":{"items":[{"name":"Cab","amount":500,"category":"transport"}],"note":"cab ride","tags":[]}}
+{"merchant":"Pooja","total":1200,"note":"pooja ke saath gift twelve hundred ka","answer":{"items":[{"name":"Gift","amount":1200,"category":"shopping"}],"note":"gift with Pooja","tags":["pooja"]}}
+{"merchant":"Blue Tokai","total":330,"note":"coffee one eighty brownie one fifty","answer":{"items":[{"name":"Coffee","amount":180,"category":"dining"},{"name":"Brownie","amount":150,"category":"dining"}],"note":"coffee and brownie","tags":[]}}
+{"merchant":"Ajio","total":2100,"note":"jacket twenty one hundred","answer":{"items":[{"name":"Jacket","amount":2100,"category":"shopping"}],"note":"jacket","tags":[]}}
+{"merchant":"HP Gas","total":950,"note":"gas cylinder nau sau pachaas","answer":{"items":[{"name":"Gas Cylinder","amount":950,"category":"utilities"}],"note":"gas cylinder","tags":[]}}
+{"merchant":"Local Kirana","total":330,"note":"chawal ek sau assi aur tel ek sau pachaas","answer":{"items":[{"name":"Chawal","amount":180,"category":"groceries"},{"name":"Tel","amount":150,"category":"groceries"}],"note":"rice and oil","tags":[]}}
+{"merchant":"KFC","total":600,"note":"chicken bucket six hundred","answer":{"items":[{"name":"Chicken Bucket","amount":600,"category":"dining"}],"note":"chicken bucket","tags":[]}}
+{"merchant":"Urban Company","total":1500,"note":"salon at home pandrah sau","answer":{"items":[{"name":"Salon At Home","amount":1500,"category":"other"}],"note":"salon at home","tags":[]}}
+{"merchant":"Society","total":2200,"note":"maintenance bai ees sau","answer":{"items":[{"name":"Maintenance","amount":2200,"category":"utilities"}],"note":"maintenance","tags":[]}}
+{"merchant":"Sagar Ratna","total":560,"note":"thali paanch sau saath","answer":{"items":[{"name":"Thali","amount":560,"category":"dining"}],"note":"thali","tags":[]}}
+{"merchant":"Blinkit","total":199,"note":"chips ek sau chaar cold drink nabbe","answer":{"items":[{"name":"Chips","amount":104,"category":"groceries"},{"name":"Cold Drink","amount":90,"category":"groceries"}],"note":"chips and cold drink","tags":[]}}
+{"merchant":"Archies","total":1100,"note":"gift hamper gyarah sau","answer":{"items":[{"name":"Gift Hamper","amount":1100,"category":"shopping"}],"note":"gift hamper","tags":[]}}
+{"merchant":"Uber","total":1450,"note":"airport cab fourteen fifty","answer":{"items":[{"name":"Airport Cab","amount":1450,"category":"transport"}],"note":"airport cab","tags":[]}}
+{"merchant":"Chai Sutta Bar","total":250,"note":"chai teen sau nahi do sau pachaas","answer":{"items":[{"name":"Chai","amount":250,"category":"dining"}],"note":"tea","tags":[]}}
+{"merchant":"Spotify India","total":119,"note":"spotify ek sau unnees","answer":{"items":[{"name":"Spotify","amount":119,"category":"entertainment"}],"note":"Spotify subscription","tags":[]}}
+{"merchant":"Reliance Trends","total":1999,"note":"dress nineteen ninety nine","answer":{"items":[{"name":"Dress","amount":1999,"category":"shopping"}],"note":"dress","tags":[]}}
+{"merchant":"Suresh","total":5000,"note":"suresh ko paanch hazaar advance","answer":{"items":[{"name":"Advance","amount":5000,"category":"other"}],"note":"advance to Suresh","tags":["suresh"]}}
+{"merchant":"Netmeds","total":840,"note":"dawai aath sau chalis","answer":{"items":[{"name":"Dawai","amount":840,"category":"health"}],"note":"medicine","tags":[]}}
+{"merchant":"Cafe Mocha","total":780,"note":"coffee and cake seven eighty","answer":{"items":[{"name":"Coffee","amount":null,"category":"dining"},{"name":"Cake","amount":null,"category":"dining"}],"note":"coffee and cake","tags":[]}}
+{"merchant":"Meena Aunty","total":3500,"note":"tiffin ka saade teen hazaar","answer":{"items":[{"name":"Tiffin","amount":3500,"category":"dining"}],"note":"monthly tiffin","tags":[]}}
+{"merchant":"Zepto","total":267,"note":"ande 40 maggi 14 doodh 55","answer":{"items":[{"name":"Ande","amount":40,"category":"groceries"},{"name":"Maggi","amount":14,"category":"groceries"},{"name":"Doodh","amount":55,"category":"groceries"}],"note":"eggs, maggi and milk","tags":[]}}
+{"merchant":"Decathlon","total":2999,"note":"cycle ke liye helmet twenty nine ninety nine","answer":{"items":[{"name":"Helmet","amount":2999,"category":"shopping"}],"note":"cycle helmet","tags":[]}}
+{"merchant":"Sunil Plumber","total":800,"note":"plumber aath sau","answer":{"items":[{"name":"Plumber","amount":800,"category":"other"}],"note":"plumber","tags":[]}}
+{"merchant":"Rakhi Store","total":600,"note":"rakhi chhe sau bhai ke liye","answer":{"items":[{"name":"Rakhi","amount":600,"category":"shopping"}],"note":"rakhi for brother","tags":["bhai"]}}
+{"merchant":"Swiggy Instamart","total":350,"note":"fruits teen sau","answer":{"items":[{"name":"Fruits","amount":300,"category":"groceries"}],"note":"fruits","tags":[]}}
+{"merchant":"Dominos","total":1100,"note":"two pizzas eleven hundred with rohan","answer":{"items":[{"name":"Pizzas","amount":1100,"category":"dining"}],"note":"pizzas with Rohan","tags":["rohan"]}}
+{"merchant":"Ola Cabs","total":240,"note":"ola do sau chalis","answer":{"items":[{"name":"Ola","amount":240,"category":"transport"}],"note":"Ola ride","tags":[]}}
+{"merchant":"Hotel Shiv","total":8000,"note":"hotel eight thousand for two nights","answer":{"items":[{"name":"Hotel","amount":8000,"category":"other"}],"note":"hotel for two nights","tags":[]}}
+{"merchant":"Meera Medical","total":150,"note":"strepsils ek sau pachaas","answer":{"items":[{"name":"Strepsils","amount":150,"category":"health"}],"note":"Strepsils","tags":[]}}
+{"merchant":"Kamat","total":275,"note":"idli do sau pachattar","answer":{"items":[{"name":"Idli","amount":275,"category":"dining"}],"note":"idli","tags":[]}}
+{"merchant":"Paytm","total":20,"note":"parking bees","answer":{"items":[{"name":"Parking","amount":20,"category":"transport"}],"note":"parking","tags":[]}}
+{"merchant":"Tanishq","total":25000,"note":"earrings pachchis hazaar","answer":{"items":[{"name":"Earrings","amount":25000,"category":"shopping"}],"note":"earrings","tags":[]}}
+{"merchant":"Local Store","total":90,"note":"batti ninety","answer":{"items":[{"name":"Batti","amount":90,"category":"other"}],"note":"light bulb","tags":[]}}
+{"merchant":"Amazon","total":1749,"note":"books seventeen forty nine","answer":{"items":[{"name":"Books","amount":1749,"category":"shopping"}],"note":"books","tags":[]}}
+{"merchant":"Barista","total":410,"note":"cappuccino do sau aur muffin do sau das","answer":{"items":[{"name":"Cappuccino","amount":200,"category":"dining"},{"name":"Muffin","amount":210,"category":"dining"}],"note":"cappuccino and muffin","tags":[]}}
+{"merchant":"Jaipur Sweets","total":400,"note":"kachori bees samose paintees","answer":{"items":[{"name":"Kachori","amount":20,"category":"dining"},{"name":"Samose","amount":35,"category":"dining"}],"note":"kachori and samosas","tags":[]}}
+{"merchant":"Swiggy","total":725,"note":"biryani saat sau paintees","answer":{"items":[{"name":"Biryani","amount":725,"category":"dining"}],"note":"biryani","tags":[]}}
+{"merchant":"Bharat Petroleum","total":3000,"note":"tank full teen hazaar","answer":{"items":[{"name":"Petrol","amount":3000,"category":"transport"}],"note":"full tank of petrol","tags":[]}}
+{"merchant":"Vishal","total":900,"note":"vishal ka share nau sau","answer":{"items":[],"note":"Vishal's share","tags":["vishal"]}}
+{"merchant":"Fabindia","total":4200,"note":"kurta chaar hazaar do sau","answer":{"items":[{"name":"Kurta","amount":4200,"category":"shopping"}],"note":"kurta","tags":[]}}
+{"merchant":"Bisleri","total":70,"note":"paani ke jar 70","answer":{"items":[{"name":"Paani Jar","amount":70,"category":"utilities"}],"note":"water jar","tags":[]}}
+{"merchant":"Mughal Darbar","total":1350,"note":"kebab thirteen fifty","answer":{"items":[{"name":"Kebab","amount":1350,"category":"dining"}],"note":"kebab","tags":[]}}
+{"merchant":"Lifestyle","total":2999,"note":"watch teen hazaar minus ek","answer":{"items":[{"name":"Watch","amount":2999,"category":"shopping"}],"note":"watch","tags":[]}}
+{"merchant":"Netflix India","total":199,"note":"netflix ek sau ninyanve","answer":{"items":[{"name":"Netflix","amount":199,"category":"entertainment"}],"note":"Netflix","tags":[]}}
+{"merchant":"Ramesh Fruit","total":360,"note":"aam teen sau saath","answer":{"items":[{"name":"Aam","amount":360,"category":"groceries"}],"note":"mangoes","tags":[]}}
+{"merchant":"Local Garage","total":4500,"note":"car service saade chaar hazaar","answer":{"items":[{"name":"Car Service","amount":4500,"category":"transport"}],"note":"car service","tags":[]}}
+{"merchant":"Karan","total":300,"note":"karan ka tin sau","answer":{"items":[],"note":"Karan's money","tags":["karan"]}}
+{"merchant":"Crossword","total":599,"note":"novel paanch sau ninyanve","answer":{"items":[{"name":"Novel","amount":599,"category":"shopping"}],"note":"novel","tags":[]}}
+{"merchant":"Chaayos","total":175,"note":"chai one seventy five","answer":{"items":[{"name":"Chai","amount":175,"category":"dining"}],"note":"tea","tags":[]}}
+{"merchant":"Zomato","total":1325,"note":"party order thirteen twenty five","answer":{"items":[{"name":"Party Order","amount":1325,"category":"dining"}],"note":"party food order","tags":[]}}
+{"merchant":"Sunrise Cafe","total":420,"note":"sandwich char sau bees","answer":{"items":[{"name":"Sandwich","amount":420,"category":"dining"}],"note":"sandwich","tags":[]}}
+{"merchant":"Zepto","total":1020,"note":"fruits ek hazaar bees","answer":{"items":[{"name":"Fruits","amount":1020,"category":"groceries"}],"note":"fruits","tags":[]}}
+{"merchant":"Raman","total":1500,"note":"raman ko dedh hazaar","answer":{"items":[],"note":"paid Raman","tags":["raman"]}}
+{"merchant":"Medico","total":260,"note":"thyroid ki goli do sau saath","answer":{"items":[{"name":"Thyroid Goli","amount":260,"category":"health"}],"note":"thyroid tablets","tags":[]}}
+{"merchant":"Ekta Tailors","total":900,"note":"blouse silai nau sau","answer":{"items":[{"name":"Blouse Silai","amount":900,"category":"other"}],"note":"blouse stitching","tags":[]}}
+{"merchant":"Hotel Janpath","total":2400,"note":"room twenty four hundred","answer":{"items":[{"name":"Room","amount":2400,"category":"other"}],"note":"hotel room","tags":[]}}
+{"merchant":"Gokul Sweets","total":520,"note":"rasgulla paanch sau bees","answer":{"items":[{"name":"Rasgulla","amount":520,"category":"dining"}],"note":"rasgulla","tags":[]}}
