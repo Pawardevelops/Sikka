@@ -1,0 +1,100 @@
+{"merchant":"Indian Oil","total":600,"note":"petrol 600 bike ke liye","answer":{"items":[{"name":"Petrol","amount":600,"category":"transport"}],"note":"Petrol for bike","tags":[]}}
+{"merchant":"Uber","total":198,"note":"uber 198","answer":{"items":[{"name":"Cab Ride","amount":198,"category":"transport"}],"note":"Cab ride","tags":[]}}
+{"merchant":"Rapido","total":58,"note":"rapido to metro 58","answer":{"items":[{"name":"Bike Taxi","amount":58,"category":"transport"}],"note":"Bike taxi to metro","tags":[]}}
+{"merchant":"Delhi Metro","total":150,"note":"metro card top up 150","answer":{"items":[{"name":"Metro Card Recharge","amount":150,"category":"transport"}],"note":"Metro card top up","tags":[]}}
+{"merchant":"HP Petrol Pump","total":1500,"note":"gaadi ka tank full 1500","answer":{"items":[{"name":"Petrol","amount":1500,"category":"transport"}],"note":"Full tank","tags":[]}}
+{"merchant":"Ola","total":412,"note":"ola from airport to home 412 with the toll included","answer":{"items":[{"name":"Cab Ride","amount":412,"category":"transport"}],"note":"Airport cab with toll","tags":[]}}
+{"merchant":"Auto Driver","total":70,"note":"auto 70","answer":{"items":[{"name":"Auto","amount":70,"category":"transport"}],"note":"Auto ride","tags":[]}}
+{"merchant":"Shell","total":2200,"note":"diesel 2200","answer":{"items":[{"name":"Diesel","amount":2200,"category":"transport"}],"note":"Diesel","tags":[]}}
+{"merchant":"Uber","total":340,"note":"office se ghar cab 340 baarish thi","answer":{"items":[{"name":"Cab","amount":340,"category":"transport"}],"note":"Cab home in rain","tags":[]}}
+{"merchant":"Bharat Petroleum","total":250,"note":"scooter mein 250 ka petrol","answer":{"items":[{"name":"Petrol","amount":250,"category":"transport"}],"note":"Scooter petrol","tags":[]}}
+{"merchant":"Namma Metro","total":45,"note":"metro 45","answer":{"items":[{"name":"Metro","amount":45,"category":"transport"}],"note":"Metro fare","tags":[]}}
+{"merchant":"Rapido","total":120,"note":"rapido auto 90 plus 30 tip","answer":{"items":[{"name":"Rapido Auto","amount":90,"category":"transport"},{"name":"Tip","amount":30,"category":"transport"}],"note":"Auto ride with tip","tags":[]}}
+{"merchant":"IRCTC","total":2300,"note":"tatkal ticket Mumbai ke liye 2300","answer":{"items":[{"name":"Train Ticket","amount":2300,"category":"transport"}],"note":"Tatkal ticket to Mumbai","tags":[]}}
+{"merchant":"Ola","total":265,"note":"ओला 265","answer":{"items":[{"name":"ओला","amount":265,"category":"transport"}],"note":"Ola ride","tags":[]}}
+{"merchant":"Toll Plaza","total":85,"note":"toll 85 on the highway","answer":{"items":[{"name":"Toll","amount":85,"category":"transport"}],"note":"Highway toll","tags":[]}}
+{"merchant":"Uber","total":520,"note":"so basically uber with Meena to the party 520 and she will pay half","answer":{"items":[{"name":"Cab Ride","amount":520,"category":"transport"}],"note":"Cab to party with Meena","tags":["meena"]}}
+{"merchant":"RedBus","total":780,"note":"bus ticket 700 and 80 convenience fee","answer":{"items":[{"name":"Bus Ticket","amount":700,"category":"transport"},{"name":"Convenience Fee","amount":80,"category":"transport"}],"note":"Bus ticket and fee","tags":[]}}
+{"merchant":"Indian Oil","total":400,"note":"chaar sau ka petrol dala aaj","answer":{"items":[{"name":"Petrol","amount":400,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Auto Stand","total":40,"note":"station ke bahar rickshaw 40 diye","answer":{"items":[{"name":"Rickshaw","amount":40,"category":"transport"}],"note":"Rickshaw ride","tags":[]}}
+{"merchant":"FASTag","total":1000,"note":"fastag recharge 1000","answer":{"items":[{"name":"FASTag Recharge","amount":1000,"category":"transport"}],"note":"FASTag top up","tags":[]}}
+{"merchant":"Uber","total":155,"note":"uber moto 155","answer":{"items":[{"name":"Uber Moto","amount":155,"category":"transport"}],"note":"Uber bike ride","tags":[]}}
+{"merchant":"Reliance Petrol","total":1100,"note":"petrol 1000 aur air check 100 hmm no air free hai so petrol 1100","answer":{"items":[{"name":"Petrol","amount":1100,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"BluSmart","total":360,"note":"blusmart 360","answer":{"items":[{"name":"Cab Ride","amount":360,"category":"transport"}],"note":"Cab ride","tags":[]}}
+{"merchant":"Mumbai Local","total":20,"note":"local ticket 20","answer":{"items":[{"name":"Local Ticket","amount":20,"category":"transport"}],"note":"Local train ticket","tags":[]}}
+{"merchant":"Ramesh Auto","total":110,"note":"auto station se ghar 110","answer":{"items":[{"name":"Auto","amount":110,"category":"transport"}],"note":"Auto home from station","tags":[]}}
+{"merchant":"Parking Lot","total":50,"note":"mall parking 50","answer":{"items":[{"name":"Parking","amount":50,"category":"transport"}],"note":"Mall parking","tags":[]}}
+{"merchant":"Indian Oil","total":3500,"note":"trip ke liye 3500 ka diesel bhara","answer":{"items":[{"name":"Diesel","amount":3500,"category":"transport"}],"note":"Diesel for trip","tags":[]}}
+{"merchant":"Ola","total":220,"note":"ola 220 hmm ya 240 I dont remember","answer":{"items":[{"name":"Cab Ride","amount":220,"category":"transport"}],"note":"Ola ride","tags":[]}}
+{"merchant":"Uber","total":870,"note":"outstation ke liye uber 870 around","answer":{"items":[{"name":"Cab Ride","amount":870,"category":"transport"}],"note":"Longer uber ride","tags":[]}}
+{"merchant":"Delhi Metro","total":60,"note":"मेट्रो 60","answer":{"items":[{"name":"मेट्रो","amount":60,"category":"transport"}],"note":"Metro fare","tags":[]}}
+{"merchant":"Cab Driver Ravi","total":500,"note":"Ravi bhaiya ko 500 diye pickup ke","answer":{"items":[],"note":"Paid driver Ravi for pickup","tags":["ravi"]}}
+{"merchant":"HP Petrol Pump","total":520,"note":"petrol 500 and a water bottle 20","answer":{"items":[{"name":"Petrol","amount":500,"category":"transport"},{"name":"Water Bottle","amount":20,"category":"other"}],"note":"Petrol and water","tags":[]}}
+{"merchant":"Rapido","total":88,"note":"rapido 88 free ride coupon use ki thi","answer":{"items":[{"name":"Bike Taxi","amount":88,"category":"transport"}],"note":"Rapido ride","tags":[]}}
+{"merchant":"MakeMyTrip","total":6800,"note":"flight to Bangalore 6800 for me and Vikas","answer":{"items":[{"name":"Flight Ticket","amount":6800,"category":"transport"}],"note":"Flight to Bangalore with Vikas","tags":["vikas"]}}
+{"merchant":"Auto Driver","total":100,"note":"auto aur phir bus 100","answer":{"items":[{"name":"Auto","amount":null,"category":"transport"},{"name":"Bus","amount":null,"category":"transport"}],"note":"Auto and bus","tags":[]}}
+{"merchant":"Uber","total":275,"note":"uber 275 for dad","answer":{"items":[{"name":"Cab Ride","amount":275,"category":"transport"}],"note":"Cab for dad","tags":["dad"]}}
+{"merchant":"BMTC","total":30,"note":"bus 30","answer":{"items":[{"name":"Bus","amount":30,"category":"transport"}],"note":"Bus fare","tags":[]}}
+{"merchant":"Indian Oil","total":800,"note":"aaj petrol 800 ka dalwaya aur engine oil dekhna hai","answer":{"items":[{"name":"Petrol","amount":800,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Rapido","total":65,"note":"office rapido sixty five","answer":{"items":[{"name":"Bike Taxi","amount":65,"category":"transport"}],"note":"Rapido to office","tags":[]}}
+{"merchant":"Uber","total":430,"note":"cab to the station 430 plus 50 waiting","answer":{"items":[{"name":"Cab","amount":430,"category":"transport"},{"name":"Waiting Charge","amount":50,"category":"transport"}],"note":"Station cab with waiting","tags":[]}}
+{"merchant":"Namma Yatri","total":95,"note":"namma yatri 95","answer":{"items":[{"name":"Auto Ride","amount":95,"category":"transport"}],"note":"Auto ride","tags":[]}}
+{"merchant":"Bharat Petroleum","total":2000,"note":"car ka petrol 2000","answer":{"items":[{"name":"Petrol","amount":2000,"category":"transport"}],"note":"Car petrol","tags":[]}}
+{"merchant":"Hyderabad Metro","total":55,"note":"metro 55 aur phir kuch nahi","answer":{"items":[{"name":"Metro","amount":55,"category":"transport"}],"note":"Metro fare","tags":[]}}
+{"merchant":"Ola","total":305,"note":"ola 305 Priya ke saath share kiya","answer":{"items":[{"name":"Cab Ride","amount":305,"category":"transport"}],"note":"Shared cab with Priya","tags":["priya"]}}
+{"merchant":"Auto Driver","total":150,"note":"डेढ़ सौ ऑटो","answer":{"items":[{"name":"ऑटो","amount":150,"category":"transport"}],"note":"Auto ride","tags":[]}}
+{"merchant":"Shell","total":900,"note":"petrol 900","answer":{"items":[{"name":"Petrol","amount":900,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Uber","total":610,"note":"airport pickup 610 for Kavita didi","answer":{"items":[{"name":"Airport Pickup","amount":610,"category":"transport"}],"note":"Airport pickup for Kavita didi","tags":["kavita"]}}
+{"merchant":"Toll","total":160,"note":"2 toll 160","answer":{"items":[{"name":"Toll Fee","amount":160,"category":"transport"}],"note":"Two tolls","tags":[]}}
+{"merchant":"Indian Oil","total":300,"note":"matlab bas 300 ka bike petrol","answer":{"items":[{"name":"Petrol","amount":300,"category":"transport"}],"note":"Bike petrol","tags":[]}}
+{"merchant":"Rapido","total":72,"note":"rapido 72","answer":{"items":[{"name":"Bike Taxi","amount":72,"category":"transport"}],"note":"Rapido ride","tags":[]}}
+{"merchant":"Car Wash","total":300,"note":"car wash 300","answer":{"items":[{"name":"Car Wash Ride","amount":300,"category":"transport"}],"note":"Car wash","tags":[]}}
+{"merchant":"Uber","total":240,"note":"kal raat ka uber 240","answer":{"items":[{"name":"Cab Ride","amount":240,"category":"transport"}],"note":"Last night's cab","tags":[]}}
+{"merchant":"Ramu Rickshaw","total":30,"note":"rickshaw 30","answer":{"items":[{"name":"Rickshaw","amount":30,"category":"transport"}],"note":"Rickshaw ride","tags":[]}}
+{"merchant":"IRCTC","total":1120,"note":"2 sleeper tickets 1120","answer":{"items":[{"name":"Sleeper Tickets","amount":1120,"category":"transport"}],"note":"Two train tickets","tags":[]}}
+{"merchant":"HP Petrol Pump","total":1200,"note":"1200 ka petrol","answer":{"items":[{"name":"Petrol","amount":1200,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Uber","total":185,"note":"uber auto 185 with Tanvi","answer":{"items":[{"name":"Uber Auto","amount":185,"category":"transport"}],"note":"Auto ride with Tanvi","tags":["tanvi"]}}
+{"merchant":"Ola","total":480,"note":"ola 480 so 50 cashback toh pehle 530 tha","answer":{"items":[{"name":"Cab Ride","amount":480,"category":"transport"}],"note":"Ola ride after cashback","tags":[]}}
+{"merchant":"Delhi Metro","total":200,"note":"metro 200 ka recharge","answer":{"items":[{"name":"Metro Recharge","amount":200,"category":"transport"}],"note":"Metro recharge","tags":[]}}
+{"merchant":"Cab Driver","total":350,"note":"भैया को तीन सौ पचास दिए","answer":{"items":[],"note":"Paid driver","tags":[]}}
+{"merchant":"Indian Oil","total":650,"note":"petrol 650 and 30 for puncture","answer":{"items":[{"name":"Petrol","amount":650,"category":"transport"},{"name":"Puncture","amount":30,"category":"transport"}],"note":"Petrol and puncture repair","tags":[]}}
+{"merchant":"RedBus","total":1350,"note":"volvo ticket 1350","answer":{"items":[{"name":"Bus Ticket","amount":1350,"category":"transport"}],"note":"Volvo bus ticket","tags":[]}}
+{"merchant":"Auto Driver","total":90,"note":"auto 90 ya 100 pata nahi round off","answer":{"items":[{"name":"Auto","amount":90,"category":"transport"}],"note":"Auto ride","tags":[]}}
+{"merchant":"Rapido","total":102,"note":"rapido cab 102 to Aman's place","answer":{"items":[{"name":"Rapido Cab","amount":102,"category":"transport"}],"note":"Cab to Aman's place","tags":["aman"]}}
+{"merchant":"Bharat Petroleum","total":700,"note":"700 rupaye ka petrol tank mein","answer":{"items":[{"name":"Petrol","amount":700,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Uber","total":330,"note":"uber 330 split with Rohan so 165 each","answer":{"items":[{"name":"Cab Ride","amount":330,"category":"transport"}],"note":"Shared cab with Rohan","tags":["rohan"]}}
+{"merchant":"Mumbai Metro","total":35,"note":"metro one trip 35","answer":{"items":[{"name":"Metro","amount":35,"category":"transport"}],"note":"One metro trip","tags":[]}}
+{"merchant":"Parking","total":100,"note":"airport parking 100","answer":{"items":[{"name":"Parking Fee","amount":100,"category":"transport"}],"note":"Airport parking","tags":[]}}
+{"merchant":"Indian Oil","total":1000,"note":"hazaar ka petrol","answer":{"items":[{"name":"Petrol","amount":1000,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Ola","total":175,"note":"ओला शेयर 175","answer":{"items":[{"name":"ओला शेयर","amount":175,"category":"transport"}],"note":"Shared Ola","tags":[]}}
+{"merchant":"Uber","total":395,"note":"hmm what was it uber 395 I guess","answer":{"items":[{"name":"Cab Ride","amount":395,"category":"transport"}],"note":"Uber ride","tags":[]}}
+{"merchant":"Auto Stand","total":80,"note":"auto 60 and a bus ticket 20","answer":{"items":[{"name":"Auto","amount":60,"category":"transport"},{"name":"Bus Ticket","amount":20,"category":"transport"}],"note":"Auto and bus","tags":[]}}
+{"merchant":"Shell","total":1750,"note":"petrol 1750","answer":{"items":[{"name":"Petrol","amount":1750,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Rapido","total":48,"note":"rapido 48","answer":{"items":[{"name":"Bike Taxi","amount":48,"category":"transport"}],"note":"Rapido ride","tags":[]}}
+{"merchant":"Cab Driver Sunil","total":2000,"note":"Sunil bhaiya outstation 2000","answer":{"items":[{"name":"Outstation Cab","amount":2000,"category":"transport"}],"note":"Outstation cab with Sunil","tags":["sunil"]}}
+{"merchant":"Indian Oil","total":450,"note":"yaar bike mein 450 daal diya","answer":{"items":[{"name":"Petrol","amount":450,"category":"transport"}],"note":"Bike petrol","tags":[]}}
+{"merchant":"Uber","total":145,"note":"uber 145","answer":{"items":[{"name":"Cab Ride","amount":145,"category":"transport"}],"note":"Uber ride","tags":[]}}
+{"merchant":"Namma Metro","total":80,"note":"metro 80 return ke saath","answer":{"items":[{"name":"Metro","amount":80,"category":"transport"}],"note":"Round trip metro","tags":[]}}
+{"merchant":"HP Petrol Pump","total":350,"note":"350 ka petrol","answer":{"items":[{"name":"Petrol","amount":350,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"Ola","total":570,"note":"ola 570 for mummy to the temple","answer":{"items":[{"name":"Cab Ride","amount":570,"category":"transport"}],"note":"Cab to the temple for mummy","tags":["mummy"]}}
+{"merchant":"Auto Driver","total":60,"note":"auto 60","answer":{"items":[{"name":"Auto","amount":60,"category":"transport"}],"note":"Auto ride","tags":[]}}
+{"merchant":"Indian Oil","total":1400,"note":"petrol 1400 and then 100 for a wiper","answer":{"items":[{"name":"Petrol","amount":1400,"category":"transport"},{"name":"Wiper","amount":100,"category":"shopping"}],"note":"Petrol and wiper","tags":[]}}
+{"merchant":"Uber","total":750,"note":"late night cab 750 after the party with Zoya","answer":{"items":[{"name":"Cab","amount":750,"category":"transport"}],"note":"Late night cab with Zoya","tags":["zoya"]}}
+{"merchant":"Delhi Metro","total":90,"note":"metro 90","answer":{"items":[{"name":"Metro","amount":90,"category":"transport"}],"note":"Metro fare","tags":[]}}
+{"merchant":"Rapido","total":135,"note":"rapido cab 135","answer":{"items":[{"name":"Rapido Cab","amount":135,"category":"transport"}],"note":"Rapido cab ride","tags":[]}}
+{"merchant":"Bharat Petroleum","total":3000,"note":"teen hazaar ka diesel truck ke liye","answer":{"items":[{"name":"Diesel","amount":3000,"category":"transport"}],"note":"Diesel for truck","tags":[]}}
+{"merchant":"Uber","total":260,"note":"office to metro uber 260 pricey","answer":{"items":[{"name":"Cab Ride","amount":260,"category":"transport"}],"note":"Uber from office to metro","tags":[]}}
+{"merchant":"Auto Driver","total":120,"note":"auto 120 sorry 130","answer":{"items":[{"name":"Auto","amount":130,"category":"transport"}],"note":"Auto ride","tags":[]}}
+{"merchant":"Indian Oil","total":500,"note":"पाँच सौ का पेट्रोल","answer":{"items":[{"name":"पेट्रोल","amount":500,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"IRCTC","total":690,"note":"train ticket 690","answer":{"items":[{"name":"Train Ticket","amount":690,"category":"transport"}],"note":"Train ticket","tags":[]}}
+{"merchant":"Uber","total":205,"note":"uber 205 for Isha","answer":{"items":[{"name":"Cab Ride","amount":205,"category":"transport"}],"note":"Cab for Isha","tags":["isha"]}}
+{"merchant":"Rapido","total":53,"note":"rapido 53","answer":{"items":[{"name":"Bike Taxi","amount":53,"category":"transport"}],"note":"Rapido ride","tags":[]}}
+{"merchant":"Reliance Petrol","total":2800,"note":"2800 petrol car","answer":{"items":[{"name":"Petrol","amount":2800,"category":"transport"}],"note":"Car petrol","tags":[]}}
+{"merchant":"Ola","total":330,"note":"ola 330","answer":{"items":[{"name":"Cab Ride","amount":330,"category":"transport"}],"note":"Ola ride","tags":[]}}
+{"merchant":"Toll Plaza","total":245,"note":"toll 245 aur khana alag","answer":{"items":[{"name":"Toll","amount":245,"category":"transport"}],"note":"Toll","tags":[]}}
+{"merchant":"Auto Stand","total":35,"note":"auto 35","answer":{"items":[{"name":"Auto","amount":35,"category":"transport"}],"note":"Auto ride","tags":[]}}
+{"merchant":"Uber","total":490,"note":"cab fare 490 to Rahul's wedding","answer":{"items":[{"name":"Cab","amount":490,"category":"transport"}],"note":"Cab to Rahul's wedding","tags":["rahul"]}}
+{"merchant":"Indian Oil","total":200,"note":"do sau ka petrol","answer":{"items":[{"name":"Petrol","amount":200,"category":"transport"}],"note":"Petrol","tags":[]}}
+{"merchant":"HP Petrol Pump","total":850,"note":"scooty petrol 850","answer":{"items":[{"name":"Petrol","amount":850,"category":"transport"}],"note":"Scooty petrol","tags":[]}}
+{"merchant":"Namma Metro","total":65,"note":"metro 65","answer":{"items":[{"name":"Metro","amount":65,"category":"transport"}],"note":"Metro fare","tags":[]}}
+{"merchant":"Rapido","total":92,"note":"rapido bike 92 hospital tak","answer":{"items":[{"name":"Bike Taxi","amount":92,"category":"transport"}],"note":"Bike taxi to hospital","tags":[]}}
