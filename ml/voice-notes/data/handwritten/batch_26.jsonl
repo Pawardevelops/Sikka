@@ -1,0 +1,100 @@
+{"merchant":"Zomato","total":780,"note":"farewell lunch for meera","answer":{"items":[],"note":"farewell lunch for Meera","tags":["meera"]}}
+{"merchant":"Swiggy","total":349,"note":"late night maggi craving","answer":{"items":[{"name":"Maggi","amount":null,"category":"dining"}],"note":"late night Maggi craving","tags":[]}}
+{"merchant":"Blinkit","total":512,"note":"haldi kumkum ka saman","answer":{"items":[{"name":"Haldi Kumkum","amount":null,"category":"other"}],"note":"haldi kumkum supplies","tags":[]}}
+{"merchant":"Indian Oil","total":2000,"note":"full tank before the trip","answer":{"items":[{"name":"Petrol","amount":null,"category":"transport"}],"note":"full tank before trip","tags":[]}}
+{"merchant":"Uber","total":286,"note":"cab to the railway station","answer":{"items":[{"name":"Cab","amount":null,"category":"transport"}],"note":"cab to railway station","tags":[]}}
+{"merchant":"Apollo Pharmacy","total":430,"note":"mummy ke liye bp ki dawai","answer":{"items":[{"name":"BP Dawai","amount":null,"category":"health"}],"note":"BP medicine for mummy","tags":["mummy"]}}
+{"merchant":"Amazon","total":1199,"note":"something for the kitchen","answer":{"items":[],"note":"kitchen purchase","tags":[]}}
+{"merchant":"Pooja Kirana","total":640,"note":"mahine ka kirana","answer":{"items":[],"note":"monthly kirana","tags":[]}}
+{"merchant":"Raju Chai Stall","total":40,"note":"bas do kadak chai","answer":{"items":[{"name":"Chai","amount":null,"category":"dining"}],"note":"two teas","tags":[]}}
+{"merchant":"BookMyShow","total":900,"note":"saturday night movie with ankit and tara","answer":{"items":[],"note":"Saturday movie with Ankit and Tara","tags":["ankit","tara"]}}
+{"merchant":"Myntra","total":1799,"note":"diwali party ke liye outfit","answer":{"items":[{"name":"Outfit","amount":null,"category":"shopping"}],"note":"outfit for Diwali party","tags":[]}}
+{"merchant":"Rapido","total":48,"note":"bike taxi office se metro","answer":{"items":[{"name":"Bike Taxi","amount":null,"category":"transport"}],"note":"bike taxi from office to metro","tags":[]}}
+{"merchant":"Zepto","total":415,"note":"dahi aur brown bread","answer":{"items":[{"name":"Dahi","amount":null,"category":"groceries"},{"name":"Brown Bread","amount":null,"category":"groceries"}],"note":"curd and brown bread","tags":[]}}
+{"merchant":"Sharma General Store","total":230,"note":"bas thoda saman","answer":{"items":[],"note":"some general items","tags":[]}}
+{"merchant":"Dominos","total":699,"note":"treating the kids after their exam","answer":{"items":[],"note":"treat for kids after exam","tags":[]}}
+{"merchant":"Airtel","total":299,"note":"recharge for the month","answer":{"items":[{"name":"Recharge","amount":null,"category":"utilities"}],"note":"monthly recharge","tags":[]}}
+{"merchant":"Ravi Kumar","total":1500,"note":"ravi ko wapas kiya jo usne parso bheja tha","answer":{"items":[],"note":"repaid Ravi","tags":["ravi"]}}
+{"merchant":"Third Wave Coffee","total":420,"note":"coffee date with nisha","answer":{"items":[{"name":"Coffee","amount":null,"category":"dining"}],"note":"coffee date with Nisha","tags":["nisha"]}}
+{"merchant":"DMart","total":2340,"note":"ghar ka mahine ka saman","answer":{"items":[],"note":"monthly household shopping","tags":[]}}
+{"merchant":"PhonePe Store","total":2100,"note":"shagun for cousin's engagement","answer":{"items":[],"note":"shagun for cousin's engagement","tags":[]}}
+{"merchant":"Jio","total":239,"note":"papa ka number recharge","answer":{"items":[{"name":"Recharge","amount":null,"category":"utilities"}],"note":"recharge for papa's number","tags":["papa"]}}
+{"merchant":"Subway","total":310,"note":"quick bite before the meeting","answer":{"items":[],"note":"quick bite before meeting","tags":[]}}
+{"merchant":"Big Bazaar","total":1450,"note":"pooja ka saman aur mithai","answer":{"items":[{"name":"Pooja Saman","amount":null,"category":"other"},{"name":"Mithai","amount":null,"category":"groceries"}],"note":"pooja items and sweets","tags":[]}}
+{"merchant":"Ola","total":175,"note":"ola ride","answer":{"items":[{"name":"Ola","amount":null,"category":"transport"}],"note":"Ola ride","tags":[]}}
+{"merchant":"MedPlus","total":260,"note":"cold and cough tablets for the kids","answer":{"items":[{"name":"Cough Tablets","amount":null,"category":"health"}],"note":"cold and cough tablets for kids","tags":[]}}
+{"merchant":"Zomato","total":1120,"note":"anniversary dinner with priya","answer":{"items":[],"note":"anniversary dinner with Priya","tags":["priya"]}}
+{"merchant":"Lenskart","total":2200,"note":"naya chashma","answer":{"items":[{"name":"Chashma","amount":null,"category":"shopping"}],"note":"new glasses","tags":[]}}
+{"merchant":"Swiggy Instamart","total":378,"note":"eggs and paneer","answer":{"items":[{"name":"Eggs","amount":null,"category":"groceries"},{"name":"Paneer","amount":null,"category":"groceries"}],"note":"eggs and paneer","tags":[]}}
+{"merchant":"Uber","total":520,"note":"airport pick up for my brother","answer":{"items":[],"note":"airport pickup for brother","tags":["brother"]}}
+{"merchant":"Bharat Gas","total":1103,"note":"cylinder","answer":{"items":[{"name":"Cylinder","amount":null,"category":"utilities"}],"note":"gas cylinder","tags":[]}}
+{"merchant":"Vishal Mega Mart","total":999,"note":"bachon ke school ka saman","answer":{"items":[],"note":"school supplies for kids","tags":[]}}
+{"merchant":"Cafe Coffee Day","total":295,"note":"snacks while waiting for the client","answer":{"items":[],"note":"snacks while waiting for client","tags":[]}}
+{"merchant":"Tata Power","total":1640,"note":"bijli ka bill is mahine ka","answer":{"items":[{"name":"Bijli Bill","amount":null,"category":"utilities"}],"note":"this month's electricity bill","tags":[]}}
+{"merchant":"Nykaa","total":1350,"note":"skincare stuff","answer":{"items":[{"name":"Skincare","amount":null,"category":"shopping"}],"note":"skincare items","tags":[]}}
+{"merchant":"Amit Sharma","total":800,"note":"cricket ground booking ka amit ko diya","answer":{"items":[],"note":"paid Amit for cricket ground","tags":["amit"]}}
+{"merchant":"Haldiram","total":560,"note":"namkeen and sweets for guests","answer":{"items":[{"name":"Namkeen","amount":null,"category":"groceries"},{"name":"Sweets","amount":null,"category":"groceries"}],"note":"namkeen and sweets for guests","tags":[]}}
+{"merchant":"IRCTC","total":845,"note":"train ticket for diwali ghar jaane ka","answer":{"items":[{"name":"Train Ticket","amount":null,"category":"transport"}],"note":"train ticket home for Diwali","tags":[]}}
+{"merchant":"Zepto","total":267,"note":"fruits","answer":{"items":[{"name":"Fruits","amount":null,"category":"groceries"}],"note":"fruits","tags":[]}}
+{"merchant":"Pizza Hut","total":1240,"note":"team ne promotion ki party maangi thi","answer":{"items":[],"note":"promotion party for the team","tags":[]}}
+{"merchant":"Hotstar","total":299,"note":"ipl dekhne ke liye subscription","answer":{"items":[{"name":"Subscription","amount":null,"category":"entertainment"}],"note":"subscription to watch IPL","tags":[]}}
+{"merchant":"Shree Sweets","total":450,"note":"laddoo for the temple","answer":{"items":[{"name":"Laddoo","amount":null,"category":"other"}],"note":"laddoo for temple","tags":[]}}
+{"merchant":"Rapido","total":92,"note":"bike taxi to college","answer":{"items":[{"name":"Bike Taxi","amount":null,"category":"transport"}],"note":"bike taxi to college","tags":[]}}
+{"merchant":"Decathlon","total":1899,"note":"sneha ke birthday ke liye gift","answer":{"items":[],"note":"birthday gift for Sneha","tags":["sneha"]}}
+{"merchant":"Local Tailor","total":350,"note":"darzi ko diya blouse ke liye","answer":{"items":[{"name":"Blouse Silai","amount":null,"category":"shopping"}],"note":"tailoring for blouse","tags":[]}}
+{"merchant":"Swiggy","total":589,"note":"sunday ka lunch ghar pe","answer":{"items":[],"note":"Sunday lunch at home","tags":[]}}
+{"merchant":"Reliance Fresh","total":735,"note":"sabzi aur fal liye","answer":{"items":[{"name":"Sabzi","amount":null,"category":"groceries"},{"name":"Fal","amount":null,"category":"groceries"}],"note":"vegetables and fruits","tags":[]}}
+{"merchant":"Kiran Medicals","total":180,"note":"sir dard ki goli","answer":{"items":[{"name":"Sir Dard Ki Goli","amount":null,"category":"health"}],"note":"headache tablet","tags":[]}}
+{"merchant":"Social","total":2600,"note":"drinks with the old college gang","answer":{"items":[],"note":"drinks with college friends","tags":[]}}
+{"merchant":"Namma Metro","total":200,"note":"metro card top up","answer":{"items":[{"name":"Metro Card Top Up","amount":null,"category":"transport"}],"note":"metro card top up","tags":[]}}
+{"merchant":"Flipkart","total":3499,"note":"mixer ordered for mom","answer":{"items":[{"name":"Mixer","amount":null,"category":"shopping"}],"note":"mixer for mom","tags":["mom"]}}
+{"merchant":"Cafe Madras","total":260,"note":"idli vada breakfast","answer":{"items":[{"name":"Idli","amount":null,"category":"dining"},{"name":"Vada","amount":null,"category":"dining"}],"note":"idli vada breakfast","tags":[]}}
+{"merchant":"Suresh Bhai","total":500,"note":"suresh bhai ka udhaar","answer":{"items":[],"note":"Suresh bhai's loan","tags":["suresh"]}}
+{"merchant":"Zomato","total":455,"note":"khana mangaya kyunki aaj ghar pe koi nahi tha","answer":{"items":[],"note":"ordered food, nobody home","tags":[]}}
+{"merchant":"HP Petrol Pump","total":1200,"note":"bike ka petrol","answer":{"items":[{"name":"Petrol","amount":null,"category":"transport"}],"note":"bike petrol","tags":[]}}
+{"merchant":"Urban Company","total":699,"note":"cleaning ke liye bulaya tha","answer":{"items":[{"name":"Cleaning","amount":null,"category":"other"}],"note":"home cleaning service","tags":[]}}
+{"merchant":"KFC","total":640,"note":"bucket meal for everyone at home","answer":{"items":[{"name":"Bucket Meal","amount":null,"category":"dining"}],"note":"bucket meal for family","tags":[]}}
+{"merchant":"Meesho","total":449,"note":"kurti","answer":{"items":[{"name":"Kurti","amount":null,"category":"shopping"}],"note":"kurti","tags":[]}}
+{"merchant":"Lakshmi Stores","total":310,"note":"chawal aur dal","answer":{"items":[{"name":"Chawal","amount":null,"category":"groceries"},{"name":"Dal","amount":null,"category":"groceries"}],"note":"rice and dal","tags":[]}}
+{"merchant":"Dr Mehta Clinic","total":600,"note":"consultation for fever","answer":{"items":[{"name":"Consultation","amount":null,"category":"health"}],"note":"doctor consultation for fever","tags":[]}}
+{"merchant":"Starbucks","total":510,"note":"catch up with my sister over coffee","answer":{"items":[{"name":"Coffee","amount":null,"category":"dining"}],"note":"coffee with sister","tags":["sister"]}}
+{"merchant":"Blinkit","total":199,"note":"midnight chips and cold drink","answer":{"items":[{"name":"Chips","amount":null,"category":"groceries"},{"name":"Cold Drink","amount":null,"category":"groceries"}],"note":"midnight chips and cold drink","tags":[]}}
+{"merchant":"Auto Driver","total":120,"note":"auto se aaya","answer":{"items":[{"name":"Auto","amount":null,"category":"transport"}],"note":"auto ride","tags":[]}}
+{"merchant":"Archies","total":850,"note":"valentine's day gift for rohit","answer":{"items":[],"note":"Valentine's gift for Rohit","tags":["rohit"]}}
+{"merchant":"BESCOM","total":970,"note":"light bill","answer":{"items":[{"name":"Light Bill","amount":null,"category":"utilities"}],"note":"electricity bill","tags":[]}}
+{"merchant":"McDonald's","total":370,"note":"kids ka happy meal aur coffee","answer":{"items":[{"name":"Happy Meal","amount":null,"category":"dining"},{"name":"Coffee","amount":null,"category":"dining"}],"note":"kids' happy meal and coffee","tags":[]}}
+{"merchant":"PVR","total":1100,"note":"movie with colleagues after the release","answer":{"items":[],"note":"movie with colleagues","tags":[]}}
+{"merchant":"Zepto","total":432,"note":"aata and cooking oil","answer":{"items":[{"name":"Aata","amount":null,"category":"groceries"},{"name":"Cooking Oil","amount":null,"category":"groceries"}],"note":"flour and cooking oil","tags":[]}}
+{"merchant":"Gupta Ji","total":3000,"note":"gupta ji ko kiraya ka advance","answer":{"items":[],"note":"rent advance to Gupta ji","tags":["gupta"]}}
+{"merchant":"Burger King","total":280,"note":"whopper meal for lunch","answer":{"items":[{"name":"Whopper Meal","amount":null,"category":"dining"}],"note":"Whopper meal for lunch","tags":[]}}
+{"merchant":"Ajio","total":2299,"note":"jacket for winter","answer":{"items":[{"name":"Jacket","amount":null,"category":"shopping"}],"note":"winter jacket","tags":[]}}
+{"merchant":"Vodafone Idea","total":399,"note":"wifi ka bill nahi mobile ka bill","answer":{"items":[{"name":"Mobile Bill","amount":null,"category":"utilities"}],"note":"mobile bill","tags":[]}}
+{"merchant":"Kamat Restaurant","total":1480,"note":"parents ke saath dinner jab wo aaye the","answer":{"items":[],"note":"dinner with parents","tags":["parents"]}}
+{"merchant":"Mother Dairy","total":134,"note":"doodh","answer":{"items":[{"name":"Doodh","amount":null,"category":"groceries"}],"note":"milk","tags":[]}}
+{"merchant":"Ticketmaster","total":3500,"note":"concert tickets for me and divya","answer":{"items":[{"name":"Concert Tickets","amount":null,"category":"entertainment"}],"note":"concert tickets for me and Divya","tags":["divya"]}}
+{"merchant":"Chai Sutta Bar","total":180,"note":"chai and bun maska with deepak","answer":{"items":[{"name":"Chai","amount":null,"category":"dining"},{"name":"Bun Maska","amount":null,"category":"dining"}],"note":"chai and bun maska with Deepak","tags":["deepak"]}}
+{"merchant":"Pharmeasy","total":890,"note":"dadi ki monthly dawai","answer":{"items":[{"name":"Dawai","amount":null,"category":"health"}],"note":"dadi's monthly medicines","tags":["dadi"]}}
+{"merchant":"Rahul Verma","total":450,"note":"petrol ka share rahul ko bheja","answer":{"items":[{"name":"Petrol Share","amount":null,"category":"transport"}],"note":"sent Rahul petrol share","tags":["rahul"]}}
+{"merchant":"Amazon","total":699,"note":"phone ka tempered glass","answer":{"items":[{"name":"Tempered Glass","amount":null,"category":"shopping"}],"note":"phone tempered glass","tags":[]}}
+{"merchant":"Barbeque Nation","total":3200,"note":"team outing lunch","answer":{"items":[],"note":"team outing lunch","tags":[]}}
+{"merchant":"Local Fruit Vendor","total":150,"note":"kele aur angoor","answer":{"items":[{"name":"Kele","amount":null,"category":"groceries"},{"name":"Angoor","amount":null,"category":"groceries"}],"note":"bananas and grapes","tags":[]}}
+{"merchant":"Paytm","total":999,"note":"fastag top up","answer":{"items":[{"name":"Fastag Top Up","amount":null,"category":"transport"}],"note":"Fastag top up","tags":[]}}
+{"merchant":"Salon Glamour","total":700,"note":"haircut and a little head massage","answer":{"items":[{"name":"Haircut","amount":null,"category":"other"},{"name":"Head Massage","amount":null,"category":"other"}],"note":"haircut and head massage","tags":[]}}
+{"merchant":"Swiggy","total":672,"note":"ordering for the whole flat since match was on","answer":{"items":[],"note":"food for the flat during match","tags":[]}}
+{"merchant":"Bata","total":1599,"note":"formal shoes for interview","answer":{"items":[{"name":"Formal Shoes","amount":null,"category":"shopping"}],"note":"formal shoes for interview","tags":[]}}
+{"merchant":"Anita Joshi","total":1000,"note":"anita ki shaadi mein diya","answer":{"items":[],"note":"gift for Anita's wedding","tags":["anita"]}}
+{"merchant":"Zepto","total":318,"note":"mushrooms and capsicum","answer":{"items":[{"name":"Mushrooms","amount":null,"category":"groceries"},{"name":"Capsicum","amount":null,"category":"groceries"}],"note":"mushrooms and capsicum","tags":[]}}
+{"merchant":"Uber","total":340,"note":"office ke baad ghar tak","answer":{"items":[{"name":"Cab","amount":null,"category":"transport"}],"note":"cab home after office","tags":[]}}
+{"merchant":"Cult Fit","total":1500,"note":"gym","answer":{"items":[{"name":"Gym","amount":null,"category":"health"}],"note":"gym","tags":[]}}
+{"merchant":"Bikanervala","total":720,"note":"kaju katli for the neighbours","answer":{"items":[{"name":"Kaju Katli","amount":null,"category":"groceries"}],"note":"kaju katli for neighbours","tags":[]}}
+{"merchant":"Crossword","total":560,"note":"novel for my niece","answer":{"items":[{"name":"Novel","amount":null,"category":"shopping"}],"note":"novel for niece","tags":["niece"]}}
+{"merchant":"Zomato","total":299,"note":"just lunch nothing special","answer":{"items":[],"note":"lunch","tags":[]}}
+{"merchant":"Ramesh Auto","total":250,"note":"ramesh bhaiya ko sawari ka diya","answer":{"items":[],"note":"paid Ramesh for ride","tags":["ramesh"]}}
+{"merchant":"Reliance Digital","total":1999,"note":"earphones kal ke liye","answer":{"items":[{"name":"Earphones","amount":null,"category":"shopping"}],"note":"earphones","tags":[]}}
+{"merchant":"Zomato","total":845,"note":"office mein sabne mil ke order kiya tha","answer":{"items":[],"note":"group food order at office","tags":[]}}
+{"merchant":"Swiggy","total":210,"note":"rainy evening pakode","answer":{"items":[{"name":"Pakode","amount":null,"category":"dining"}],"note":"pakode on rainy evening","tags":[]}}
+{"merchant":"Reliance Trends","total":1600,"note":"nephew ke birthday ka return gift","answer":{"items":[{"name":"Return Gift","amount":null,"category":"shopping"}],"note":"return gift for nephew's birthday","tags":["nephew"]}}
+{"merchant":"Mahesh Hardware","total":340,"note":"tap washer aur pipe tape","answer":{"items":[{"name":"Tap Washer","amount":null,"category":"other"},{"name":"Pipe Tape","amount":null,"category":"other"}],"note":"tap washer and pipe tape","tags":[]}}
+{"merchant":"Uber","total":395,"note":"late for the interview so took a cab","answer":{"items":[{"name":"Cab","amount":null,"category":"transport"}],"note":"cab to interview","tags":[]}}
+{"merchant":"Vikram Joshi","total":1200,"note":"vikram ne jo gift liya tha uska mera hissa","answer":{"items":[],"note":"my share of Vikram's gift","tags":["vikram"]}}
+{"merchant":"Nature's Basket","total":925,"note":"salad stuff for the diet week","answer":{"items":[{"name":"Salad Items","amount":null,"category":"groceries"}],"note":"salad items for diet week","tags":[]}}
